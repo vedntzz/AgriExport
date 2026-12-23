@@ -3,7 +3,7 @@
 Conference and registration website for AgriXport India 2027 — Building Global Trust: Safe Food, Global Reach.
 The event takes place on 26–27 February 2027 in Pune, Maharashtra, India.
 Plain HTML, CSS and vanilla JavaScript serve the site; Vercel Functions handle registrations and CSV downloads.
-Supabase stores registrations, Resend sends confirmations, and Vitest with jsdom tests the code.
+Neon Postgres stores registrations, Resend sends confirmations, and Vitest with jsdom tests the code.
 
 ## Folder structure
 
@@ -49,8 +49,7 @@ The complete variable list is in .env.example. Configure values in Vercel Projec
 
 | Variable | Value and purpose |
 | --- | --- |
-| SUPABASE_URL | Supabase project URL used by server functions. |
-| SUPABASE_SERVICE_KEY | Supabase server secret key, or service_role key, with privileged database access. |
+| DATABASE_URL | Neon Postgres connection string, added by the Neon integration in Vercel Storage. |
 | RESEND_API_KEY | Resend API key used to send confirmation emails. |
 | FROM_EMAIL | Sender address on a verified Resend domain; may include a display name. |
 | ADMIN_EXPORT_TOKEN | Long, randomly generated secret protecting the registration desk and CSV downloads. |
@@ -62,17 +61,14 @@ The complete variable list is in .env.example. Configure values in Vercel Projec
 Keep privileged keys and the export token in server environment variables, outside public/ and source control.
 The QR script reads SITE_URL from the shell environment; it does not automatically load .env files.
 
-## Create the Supabase schema
+## Create the database
 
-1. Create or select the intended Supabase project.
-2. Open its SQL Editor, start a query, and paste the complete contents of db/schema.sql.
-3. Run the query once in a new database; the script creates the table and is not designed for repeated execution.
-4. Confirm public.registrations exists and row-level security is enabled with no public policies.
-5. Set SUPABASE_URL and SUPABASE_SERVICE_KEY for the corresponding project in Vercel.
+1. In the Vercel project, open Storage and create a Neon database on the Free plan, connected to this project.
+2. Open the Neon SQL Editor and run the complete contents of db/schema.sql once.
+3. Confirm the integration added DATABASE_URL to the project's environment variables, then redeploy.
 
-The schema creates UUID registration IDs and timestamps. Public clients have no table policies;
-server functions use the privileged key for inserts and exports.
-See the [Supabase SQL Editor workflow](https://supabase.com/docs/guides/ai/examples/nextjs-vector-search#prepare-the-database).
+The schema creates UUID registration IDs and timestamps. Only server functions hold the connection string.
+The free database sleeps when idle and wakes on the next query, so the first request can take slightly longer.
 
 ## Deploy on Vercel
 
@@ -142,8 +138,8 @@ Regenerate both files whenever the canonical domain changes.
 
 - [ ] Scan the final QR on iOS; confirm it opens the deployed registration section.
 - [ ] Scan the final QR on Android; confirm the same destination.
-- [ ] Submit one Delegate registration and confirm the saved details in Supabase.
-- [ ] Submit one Sponsor registration and confirm the package and message in Supabase.
+- [ ] Submit one Delegate registration and confirm the saved details in the registration desk.
+- [ ] Submit one Sponsor registration and confirm the package and message in the registration desk.
 - [ ] Confirm both confirmation templates arrive in Gmail inboxes, not spam.
 - [ ] Confirm both confirmation templates arrive in Outlook inboxes, not junk; repeat submissions as needed for both providers.
 - [ ] Check names, enquiry details, event details and website links in the received emails.
