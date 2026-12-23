@@ -1,11 +1,11 @@
 const EASE = 'cubic-bezier(0.16, 1, 0.3, 1)';
-const STAGGER_MS = 80;
-const MAX_STAGGER_STEPS = 6;
+const STAGGER_MS = 55;
+const MAX_STAGGER_STEPS = 4;
 
 const EFFECTS = {
   title: {
     selector: '.organisers-heading, .objectives-heading, .sessions-heading, .speakers-heading, .who-heading, .gallery-heading, .sponsor-heading, .register-heading',
-    duration: 1100,
+    duration: 850,
     frames: [
       { clipPath: 'inset(0 -2% 100% -2%)', translate: '0 0.35em' },
       { clipPath: 'inset(-10% -2% -20% -2%)', translate: '0 0' },
@@ -13,13 +13,13 @@ const EFFECTS = {
   },
   photo: {
     selector: '#gallery figure',
-    duration: 1200,
+    duration: 900,
     frames: [{ clipPath: 'inset(100% 0 0 0 round 14px)' }, { clipPath: 'inset(0 0 0 0 round 14px)' }],
   },
   rise: {
     selector: '.hero-section-2, .hero-grid-3 > div, .hero-content-20, .hero-grid-6 > div, .about-copy > p, .objectives-text, .objectives-card, .objectives-text-2, .sessions-text, [data-agenda] > div, .speaker-announcement, .speakers-text, .who-label, .hero-content-31, .sponsor-grid-2 > div, .organisers-grid > div, .faq-column > *, .register-text, .registration-guidance, .register-form',
-    duration: 900,
-    frames: [{ opacity: 0, translate: '0 28px' }, { opacity: 1, translate: '0 0' }],
+    duration: 700,
+    frames: [{ opacity: 0, translate: '0 24px' }, { opacity: 1, translate: '0 0' }],
   },
 };
 
@@ -75,7 +75,7 @@ function startMotion() {
       observer.unobserve(target);
       reveal(target, targets.get(target), step);
     }
-  }, { rootMargin: '1000000px 0px -8% 0px' });
+  }, { rootMargin: '1000000px 0px -3% 0px' });
   for (const element of targets.keys()) {
     element.classList.add('motion-wait');
     observer.observe(element);
