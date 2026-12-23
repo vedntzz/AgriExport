@@ -1,22 +1,33 @@
 const dock = document.querySelector('.dock');
-const strip = dock.querySelector('.dock-links');
-const marker = strip.querySelector('.dock-marker');
-const links = [...strip.querySelectorAll('a')];
+const toggle = dock.querySelector('.dock-current');
+const links = [...dock.querySelectorAll('.dock-links a')];
 
-// Slides the marker to the section's link and keeps that link in view.
-// A section without a link leaves the last one marked.
+// Names the section being read. A section without a link keeps the last name.
 function markSection(id) {
-  if (!links.some((link) => link.hash === `#${id}`)) return;
-  for (const link of links) {
-    const current = link.hash === `#${id}`;
-    if (current) link.setAttribute('aria-current', 'true');
-    else link.removeAttribute('aria-current');
-    if (!current) continue;
-    marker.style.setProperty('--left', `${link.offsetLeft}px`);
-    marker.style.setProperty('--width', `${link.offsetWidth}px`);
-    strip.scrollLeft = link.offsetLeft - (strip.clientWidth - link.offsetWidth) / 2;
-  }
-  marker.classList.add('is-on');
+  const current = links.find((link) => link.hash === `#${id}`);
+  if (!current || current.hasAttribute('aria-current')) return;
+  links.forEach((link) => link.removeAttribute('aria-current'));
+  current.setAttribute('aria-current', 'true');
+  const name = document.createElement('span');
+  name.className = 'dock-name';
+  name.textContent = current.textContent;
+  toggle.replaceChildren(name);
+}
+
+function setOpen(open) {
+  dock.classList.toggle('is-open', open);
+  toggle.setAttribute('aria-expanded', String(open));
+}
+
+function bindPanel() {
+  toggle.addEventListener('click', () => setOpen(!dock.classList.contains('is-open')));
+  dock.addEventListener('click', (event) => { if (event.target.closest('a')) setOpen(false); });
+  document.addEventListener('pointerdown', (event) => { if (!dock.contains(event.target)) setOpen(false); });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !dock.classList.contains('is-open')) return;
+    setOpen(false);
+    toggle.focus();
+  });
 }
 
 // Calls back with the watched elements that are on screen, whenever that changes.
@@ -32,10 +43,14 @@ function watch(selector, options, callback) {
 function bindDock() {
   if (!('IntersectionObserver' in window)) return;
   dock.hidden = false;
+  bindPanel();
   // The dock arrives once the opening buttons, which already offer Register, have scrolled away.
   watch('.hero-content-2 .hero-link', {}, (visible) => dock.classList.toggle('is-opening', visible.size > 0));
   // The dock leaves while the form or footer is on screen, so it never covers a field.
-  watch('#register, .footer-grid', { rootMargin: '0px 0px -25% 0px' }, (visible) => dock.classList.toggle('is-away', visible.size > 0));
+  watch('#register, .footer-grid', { rootMargin: '0px 0px -25% 0px' }, (visible) => {
+    dock.classList.toggle('is-away', visible.size > 0);
+    if (visible.size > 0) setOpen(false);
+  });
   // The section crossing the middle of the screen is the current one.
   watch('[data-site] > section[id]', { rootMargin: '-45% 0px -55% 0px' }, (visible) => markSection([...visible].at(-1)?.id));
 }

@@ -16,18 +16,24 @@
 [data-site].site .header-links, [data-site].site .header-content-3 .header-link-5 { display: none; }
 [data-site].site .header-content-3 a[href="#sponsor"] { display: inline-flex !important; padding: 0 clamp(10px, 3.6vw, 16px); white-space: nowrap; }
 
-/* Dock: every section in a strip that follows the page, plus Register. It waits until the opening buttons have gone */
-.dock:not([hidden]) { position: fixed; z-index: 40; left: 12px; right: 12px; bottom: calc(14px + env(safe-area-inset-bottom)); display: flex; gap: 5px; max-width: 440px; margin: 0 auto; box-sizing: border-box; padding: 5px; border-radius: 16px; background: #101010; box-shadow: 0 14px 32px -12px rgba(16,16,16,0.55); transition: translate 0.6s cubic-bezier(0.3, 1.35, 0.5, 1), visibility 0s; }
-.dock.is-opening, .dock.is-away { translate: 0 160%; visibility: hidden; transition: translate 0.35s ease-in, visibility 0s 0.35s; }
-.dock-links { position: relative; display: flex; flex: 1 1 0; min-width: 0; box-sizing: border-box; padding: 0 24px 0 10px; overflow-x: auto; overscroll-behavior-x: contain; scroll-behavior: smooth; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12px, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(90deg, transparent, #000 12px, #000 calc(100% - 24px), transparent); }
-.dock-links::-webkit-scrollbar { display: none; }
-.dock a { position: relative; flex: none; display: flex; align-items: center; justify-content: center; min-height: 48px; box-sizing: border-box; padding: 0 13px; border-radius: 11px; color: #FFFFFF; font-size: 15px; font-weight: 600; white-space: nowrap; transition: scale 0.2s ease; }
-.dock a:hover { color: #FFFFFF; }
-.dock a:active { scale: 0.95; }
-.dock a:focus-visible { outline: 2px solid #9ED9C6; outline-offset: -3px; }
-.dock-marker { position: absolute; top: 0; left: 0; width: var(--width, 0); height: 48px; border-radius: 11px; background: #146C5C; opacity: 0; translate: var(--left, 0) 0; transition: translate 0.5s cubic-bezier(0.16, 1, 0.3, 1), width 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease; }
-.dock-marker.is-on { opacity: 1; }
+/* Dock: names the section being read and opens into all of them, beside Register. It waits until the opening buttons have gone */
+.dock:not([hidden]) { display: block; position: fixed; z-index: 40; left: 0; right: 0; bottom: calc(16px + env(safe-area-inset-bottom)); width: 252px; margin: 0 auto; box-sizing: border-box; padding: 4px; border-radius: 14px; background: #101010; color: #FFFFFF; box-shadow: 0 10px 24px -12px rgba(16,16,16,0.5); transition: translate 0.6s cubic-bezier(0.3, 1.25, 0.5, 1), width 0.45s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s; }
+.dock.is-open { width: min(340px, calc(100vw - 32px)); }
+.dock:is(.is-opening, .is-away) { translate: 0 calc(100% + 40px); visibility: hidden; transition: translate 0.35s ease-in, visibility 0s 0.35s; }
+.dock-bar { display: flex; gap: 4px; }
+.dock :is(a, button) { display: flex; align-items: center; min-height: 44px; box-sizing: border-box; border: 0; border-radius: 10px; color: #FFFFFF; font: 600 15px/1 'Archivo', sans-serif; white-space: nowrap; cursor: pointer; transition: scale 0.2s ease, background-color 0.25s ease; }
+.dock :is(a, button):active { scale: 0.97; }
+.dock :is(a, button):focus-visible { outline: 2px solid #9ED9C6; outline-offset: -3px; }
+.dock-current { flex: 1; justify-content: space-between; padding: 0 14px; background: none; }
+.dock-current::after { content: ''; width: 7px; height: 7px; margin-top: 4px; border: solid #9ED9C6; border-width: 2px 0 0 2px; rotate: 45deg; transition: rotate 0.35s cubic-bezier(0.16, 1, 0.3, 1), margin 0.35s ease; }
+.dock.is-open .dock-current::after { rotate: 225deg; margin-top: -4px; }
 .dock .dock-register { padding: 0 16px; background: #BC0A08; }
+.dock-panel { display: grid; grid-template-rows: 0fr; visibility: hidden; opacity: 0; transition: grid-template-rows 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease, visibility 0s 0.45s; }
+.dock.is-open .dock-panel { grid-template-rows: 1fr; visibility: visible; opacity: 1; transition: grid-template-rows 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease 0.08s, visibility 0s; }
+.dock-links { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 4px; min-height: 0; overflow: hidden; }
+.dock-links a { padding: 0 14px; }
+.dock-links a:last-child { margin-bottom: 8px; }
+.dock-links a[aria-current] { background: #146C5C; }
 
 /* Buttons and headings */
 [data-site].site :is(.hero-link, .hero-link-2, .why-register, .sponsor-enquire, .register-card) { min-height: 52px; font-size: 16px; }
@@ -125,6 +131,8 @@
 
 /* Motion made for a phone. The photos are revealed by js/motion.js, since most start below the first screen */
 @media (prefers-reduced-motion: no-preference) {
+  @keyframes dock-name { from { opacity: 0; translate: 0 10px; } }
+  .dock-name { animation: dock-name 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
   [data-site].site :is(.hero-content-3, .hero-image) { animation: none; }
   [data-site].site .hero-title { animation-duration: 1.15s; }
   [data-site].site :is(.hero-event-name, .hero-event-details, .hero-text, .hero-content-2) { animation-duration: 0.95s; }
@@ -141,6 +149,5 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .dock, .dock a, .dock-marker { transition: none !important; }
-  .dock-links { scroll-behavior: auto; }
+  .dock, .dock *, .dock-current::after { transition: none !important; }
 }
