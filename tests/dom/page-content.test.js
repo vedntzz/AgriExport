@@ -101,6 +101,11 @@ it('lists only Synergy Technofin and QuantumLeap as organising partners', () => 
   expect(document.querySelector('#organisers').textContent).not.toContain('Map My Crop');
 });
 
+it.each([['Synergy Technofin', 'synergy-technofin'], ['QuantumLeap (QLBS)', 'qlbs']])('shows the %s logo beside its own description', (name, file) => {
+  const card = [...pageDocument().querySelectorAll('#organisers .organisers-content')].find(element => element.querySelector('h3').textContent === name);
+  expect(card.querySelector('img').getAttribute('src')).toBe(`assets/logo/${file}.png`);
+});
+
 it('places the Associate Partner block directly after organising partners', () => {
   const nextBlock = pageDocument().querySelector('#organisers').nextElementSibling;
   expect(nextBlock.id).toBe('associate-partner');
