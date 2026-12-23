@@ -19,7 +19,6 @@
 
 /* One vertical rhythm */
 [data-site] .speakers-section { padding-top: var(--section); padding-bottom: 0; }
-[data-site] #speakers { padding-bottom: var(--section); }
 [data-site] #about, [data-site] #faq { padding-bottom: var(--section); }
 [data-site] .objectives-content { padding-top: var(--section); padding-bottom: 72px; }
 [data-site] .objectives-grid-3 { padding-top: 0; padding-bottom: var(--section); }
@@ -98,18 +97,38 @@
 [data-site] .objectives-label-5 { height: 2px; border-radius: 0; }
 [data-site] .objectives-text-2 { line-height: 1.42; font-size: clamp(22px, 2.1vw, 30px); }
 
-/* Programme: six equal rows, split by hairlines */
-[data-site] .sessions-content-3 { gap: 0; border-top: 2px solid #146C5C; }
+/* Programme: a full-width agenda of number, session and topics */
+[data-site] .programme-section { row-gap: 48px; }
+[data-site] .sessions-content { grid-column: 1 / -1; }
+[data-site] .sessions-content-2 { position: static; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px 24px; align-items: end; }
+[data-site] .sessions-label { grid-column: 1 / -1; }
+[data-site] .sessions-heading { grid-column: span 7; }
+[data-site] .sessions-text { grid-column: 8 / span 5; max-width: none; text-wrap: pretty; }
+[data-site] .sessions-content-3 { grid-column: 1 / -1; gap: 0; border-top: 2px solid #146C5C; }
 [data-site] :is(.sessions-grid, .sessions-grid-2), [data-site] :is(.sessions-grid, .sessions-grid-2):hover { background: transparent; box-shadow: none; border-radius: 0; }
-[data-site] :is(.sessions-grid, .sessions-grid-2) { padding: 36px 0; border-bottom: 1px solid var(--line); }
-[data-site] [data-agenda] > div:last-child { border-bottom: 0; padding-bottom: 0; }
-[data-site] :is(.sessions-label-2, .sessions-label-4) { font-size: 48px; letter-spacing: -0.02em; }
-[data-site] .sessions-subheading { font-size: 25px; }
-[data-site] .sessions-content-5 { gap: 8px; margin-top: 10px; }
-[data-site] .sessions-label-5 { padding: 7px 12px; border-radius: 6px; font-size: 14px; }
-[data-site] .speaker-announcement { padding: 44px 44px 48px; border-radius: 0 0 var(--radius-card) var(--radius-card); background: #F4F6F5; }
-[data-site] .speaker-announcement h3 { letter-spacing: -0.01em; }
-[data-site] .speakers-label { font-size: 13px; }
+[data-site] :is(.sessions-grid, .sessions-grid-2) { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; align-items: start; padding: 34px 0; border-bottom: 1px solid var(--line); }
+[data-site] :is(.sessions-label-2, .sessions-label-4) { grid-column: span 2; font-size: clamp(56px, 5vw, 72px); line-height: 0.86; letter-spacing: -0.03em; }
+[data-site] .sessions-content-4 { grid-column: 3 / span 10; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); grid-template-rows: auto 1fr; gap: 10px 24px; }
+[data-site] .sessions-label-3 { grid-column: span 5; line-height: 1.4; }
+[data-site] .sessions-subheading { grid-column: span 5; font-size: clamp(24px, 2.1vw, 30px); line-height: 1.15; }
+[data-site] :is(.sessions-text-2, .sessions-content-5) { grid-column: 6 / span 5; grid-row: 1 / span 2; margin: 0; }
+[data-site] .sessions-text-2 { max-width: none; line-height: 1.55; }
+[data-site] .sessions-content-5 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; align-content: start; }
+[data-site] .sessions-label-5 { position: relative; padding: 0 0 0 18px; border-radius: 0; background: none; color: #45454A; font-size: 15px; line-height: 1.4; }
+[data-site] .sessions-label-5::before { content: ''; position: absolute; left: 0; top: 0.5em; width: 6px; height: 6px; background: #146C5C; }
+[data-site] .sessions-grid-2:nth-child(odd) .sessions-label-5::before { background: #BC0A08; }
+
+/* Speakers: one panel carrying the event's globe */
+[data-site] #speakers { margin: var(--section) var(--gutter) 24px; padding: 72px 56px; row-gap: 56px; border-radius: var(--radius-panel); background: #E1ECE8 url("../assets/logo/globe-mark.webp") no-repeat right -70px center / auto 118%; }
+[data-site] #speakers .speakers-content { grid-column: 1 / span 6; }
+[data-site] #speakers .speakers-heading { font-size: clamp(56px, 6.4vw, 92px); line-height: 0.95; letter-spacing: -0.03em; }
+[data-site] #speakers .speakers-text { margin-top: 16px; font-size: 18px; color: #101010; }
+[data-site] .speaker-announcement { grid-column: 1 / span 6; display: block; padding: 28px 0 0; border-top: 2px solid #146C5C; border-radius: 0; background: none; }
+[data-site] .speaker-announcement .speakers-label { font-size: 13px; font-weight: 600; color: #146C5C; }
+[data-site] .speaker-announcement h3 { margin: 10px 0; font-size: clamp(26px, 2.6vw, 36px); letter-spacing: -0.01em; }
+[data-site] .speaker-announcement p { margin: 0 0 26px; }
+[data-site] .speaker-announcement a { background: #146C5C; border-color: #146C5C; color: #FFFFFF; }
+[data-site] .speaker-announcement a:hover { background: #101010; border-color: #101010; }
 
 /* Who you'll meet, and why attend */
 [data-site] .who-content-2 { border-bottom-color: rgba(255,255,255,0.5); padding-bottom: 14px; margin-bottom: 4px; }
@@ -123,13 +142,6 @@
 [data-site] .about-copy { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 40px; }
 [data-site] .about-copy .organisers-text { max-width: none; font-size: 16px; }
 [data-site] .about-copy .organisers-text:first-child { grid-column: 1 / -1; font-size: clamp(20px, 1.75vw, 25px); line-height: 1.5; letter-spacing: -0.01em; color: #101010; }
-
-/* Speakers: message on the left, action on the right */
-[data-site] .speaker-announcement { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 40px; align-items: center; }
-[data-site] .speaker-announcement p { margin-bottom: 0; }
-[data-site] .speaker-announcement > :not(a) { grid-column: 1; }
-[data-site] .speaker-announcement a { grid-column: 2; grid-row: 1 / span 3; background: #FFFFFF; }
-[data-site] .speaker-announcement a:hover { background: #101010; }
 
 /* Who you'll meet: three even columns under one heading line */
 [data-site] .audience-section { row-gap: 44px; }
@@ -235,6 +247,7 @@
 @media (max-width: 1280px) {
   [data-site] .hero-grid-2 { padding-top: 40px; }
   [data-site] .hero-content-3 { min-height: 480px; }
+  [data-site] #speakers { background-size: auto 86%; background-position: right -140px center; }
 }
 
 @media (max-width: 900px) {
@@ -247,7 +260,7 @@
   [data-site] .objectives-content { padding-bottom: 48px !important; }
   [data-site] .sponsor-section { padding-bottom: 0 !important; }
   [data-site] .speakers-section { padding-top: var(--section) !important; padding-bottom: 0 !important; }
-  [data-site] :is(#about, #speakers, #faq) { padding-bottom: var(--section) !important; }
+  [data-site] :is(#about, #faq) { padding-bottom: var(--section) !important; }
   [data-site] .hero-grid-2 { padding-top: 32px; padding-bottom: 32px; }
   [data-site] .hero-content-3 { min-height: 400px; }
   [data-site] .hero-title { padding: 0 !important; }
@@ -260,8 +273,6 @@
   [data-site][data-site] .hero-grid-6 { grid-template-columns: 1fr 1fr !important; }
   [data-site] :is(.hero-content-23, .hero-content-26, .hero-content-27, .hero-content-28) { padding-top: 24px; padding-bottom: 24px; }
   [data-site] :is(.hero-content-26, .hero-content-28) { padding-left: 20px; }
-  [data-site] [data-agenda] > div { padding: 28px 0 !important; }
-  [data-site] .speaker-announcement { padding: 28px 24px 32px; }
   [data-site] :is(.organisers-content, .organisers-content-2) { grid-template-columns: 180px minmax(0, 1fr); gap: 28px; }
   [data-site] .partner-logo { height: 128px; font-size: 24px; }
   [data-site] .partner-logo img { max-width: 128px; }
@@ -273,6 +284,15 @@
   [data-site] .faq-list { grid-template-columns: minmax(0, 1fr); }
   [data-site] .faq-column + .faq-column { border-top: 0; }
   [data-site] #register { margin-top: 24px; }
+  [data-site] .programme-section { row-gap: 32px !important; }
+  [data-site] .sessions-content-2 { grid-template-columns: minmax(0, 1fr); }
+  [data-site] :is(.sessions-heading, .sessions-text) { grid-column: 1 / -1; }
+  [data-site] [data-agenda] > div { grid-template-columns: 72px minmax(0, 1fr) !important; padding: 28px 0 !important; }
+  [data-site] [data-agenda] > div > span { grid-column: 1; font-size: 48px !important; }
+  [data-site] .sessions-content-4 { grid-column: 2; display: flex; }
+  [data-site] .sessions-content-5 { margin-top: 8px; }
+  [data-site] #speakers { margin: var(--section) 12px 14px; padding: 48px 24px !important; row-gap: 40px !important; background-size: auto 88%; background-position: right -150px center; }
+  [data-site] #speakers > * { max-width: 62%; }
   [data-site] .audience-section { row-gap: 32px !important; }
   [data-site] .hero-content-31 + .hero-content-31 { border-top: 1px solid var(--line); }
   [data-site] .who-label { min-height: 60px; font-size: 17px; }
@@ -294,11 +314,13 @@
   [data-site].site .hero-content-17 { border-radius: var(--radius-card); }
   [data-site] .objectives-card > img { height: 200px; }
   [data-site] :is(.hero-content-24, .hero-content-29) { font-size: 44px; }
-  [data-site] .sessions-label-5 { font-size: 13.5px; }
   [data-site] .register-content-3 { gap: 14px; }
+  [data-site] [data-agenda] > div { grid-template-columns: 52px minmax(0, 1fr) !important; }
+  [data-site] [data-agenda] > div > span { font-size: 40px !important; }
+  [data-site] .sessions-content-5 { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  [data-site] #speakers { padding: 232px 24px 40px !important; background-size: 260px auto; background-position: right -40px top -70px; }
+  [data-site] #speakers > * { max-width: none; }
   [data-site] .about-copy { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  [data-site] .speaker-announcement { grid-template-columns: minmax(0, 1fr); }
-  [data-site] .speaker-announcement a { grid-column: 1; grid-row: auto; margin-top: 22px; justify-self: start; }
   [data-site] .who-content .who-content-3 { display: flex; }
   [data-site] .who-label:nth-child(3n) { border-bottom: 1px solid rgba(255,255,255,0.18); }
   [data-site] .who-label:last-child { border-bottom: 0; }
