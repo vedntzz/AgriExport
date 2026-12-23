@@ -140,10 +140,14 @@
 [data-site] .hero-grid-8 { padding: 32px 0 32px 48px; gap: 32px 40px; align-content: center; }
 [data-site] :is(.hero-content-31, .hero-content-32) { padding-top: 18px; }
 
-/* About: a lead paragraph, then two supporting columns */
-[data-site] .about-copy { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 40px; }
-[data-site] .about-copy .organisers-text { max-width: none; font-size: 16px; }
-[data-site] .about-copy .organisers-text:first-child { grid-column: 1 / -1; font-size: clamp(20px, 1.75vw, 25px); line-height: 1.5; letter-spacing: -0.01em; color: #101010; }
+/* About: one large statement, supporting text below it, produce photo beside it */
+[data-site] #about { grid-template-rows: auto 1fr; row-gap: 32px; }
+[data-site] #about .organisers-heading { grid-column: 1 / span 6; font-size: clamp(40px, 4vw, 58px); line-height: 1; }
+[data-site] .about-copy { grid-column: 1 / span 6; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 32px; align-content: space-between; }
+[data-site] .about-copy .organisers-text { max-width: none; padding-top: 20px; border-top: 1px solid var(--line); font-size: 15.5px; line-height: 1.6; }
+[data-site] .about-copy .organisers-text:first-child { grid-column: 1 / -1; padding: 0; border: 0; font-size: 17px; }
+[data-site] .about-lead { display: block; margin-bottom: 20px; color: #101010; font-size: clamp(24px, 2.1vw, 30px); font-weight: 500; line-height: 1.32; letter-spacing: -0.015em; text-wrap: pretty; }
+[data-site] .about-photo { grid-column: 8 / span 5; grid-row: 1 / span 2; display: block; width: 100%; height: 100%; min-height: 560px; object-fit: cover; border-radius: var(--radius-panel); }
 
 /* Who you'll meet: three even columns under one heading line */
 [data-site] .audience-section { row-gap: 44px; }
@@ -287,6 +291,7 @@
   [data-site] .faq-column + .faq-column { border-top: 0; }
   [data-site] #register { margin-top: 24px; }
   [data-site] .programme-section { row-gap: 32px !important; }
+  [data-site] .about-photo { grid-row: auto; min-height: 0; height: 420px; }
   [data-site] .sessions-content-2 { grid-template-columns: minmax(0, 1fr); }
   [data-site] :is(.sessions-heading, .sessions-text) { grid-column: 1 / -1; }
   [data-site] [data-agenda] > div { grid-template-columns: 72px minmax(0, 1fr) !important; padding: 28px 0 !important; }
@@ -325,6 +330,7 @@
   [data-site] #speakers::after { right: -40px; top: -70px; height: 279px; }
   [data-site] #speakers > * { max-width: none; }
   [data-site] .about-copy { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  [data-site] .about-photo { height: 320px; border-radius: var(--radius-card); }
   [data-site] .who-content .who-content-3 { display: flex; }
   [data-site] .who-label:nth-child(3n) { border-bottom: 1px solid rgba(255,255,255,0.18); }
   [data-site] .who-label:last-child { border-bottom: 0; }
