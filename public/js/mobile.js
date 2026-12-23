@@ -1,42 +1,40 @@
-const phone = window.matchMedia('(max-width: 640px)');
 const site = document.querySelector('[data-site]');
-const toggle = document.querySelector('.menu-toggle');
-const menu = document.querySelector('#site-menu');
-const bar = document.querySelector('.mobile-bar');
-const header = document.querySelector('.header-content');
+const dock = document.querySelector('.dock');
+const marker = dock.querySelector('.dock-marker');
+const links = [...dock.querySelectorAll('a:not(.dock-register)')];
 
-function setMenu(open) {
-  site.classList.toggle('menu-open', open);
-  toggle.setAttribute('aria-expanded', String(open));
-  toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-  document.documentElement.style.overflow = open ? 'hidden' : '';
-  for (const element of site.children) if (element !== header) element.inert = open;
+function markSection(id) {
+  for (const link of links) {
+    const current = link.hash === `#${id}`;
+    if (current) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+    if (!current) continue;
+    marker.style.setProperty('--left', `${link.offsetLeft}px`);
+    marker.style.setProperty('--width', `${link.offsetWidth}px`);
+  }
+  marker.classList.toggle('is-on', links.some((link) => link.hash === `#${id}`));
 }
 
-function bindMenu() {
-  toggle.hidden = false;
-  menu.querySelector('.menu-extra').hidden = false;
-  site.classList.add('has-menu');
-  toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
-  menu.addEventListener('click', (event) => { if (event.target.closest('a')) setMenu(false); });
-  document.addEventListener('keydown', (event) => {
-    if (event.key !== 'Escape' || !site.classList.contains('menu-open')) return;
-    setMenu(false);
-    toggle.focus();
-  });
-  phone.addEventListener('change', () => setMenu(false));
-}
-
-// The bar shows only while neither the opening buttons nor the form are on screen.
-function bindRegisterBar() {
-  if (!('IntersectionObserver' in window)) return;
-  bar.hidden = false;
-  const onScreen = new Set();
+// Calls back with the watched elements that are on screen, whenever that changes.
+function watch(selector, options, callback) {
+  const visible = new Set();
   const observer = new IntersectionObserver((entries) => {
-    for (const { isIntersecting, target } of entries) onScreen[isIntersecting ? 'add' : 'delete'](target);
-    bar.classList.toggle('is-visible', onScreen.size === 0);
-  });
-  document.querySelectorAll('.hero-content-2, #register, .footer-grid').forEach((element) => observer.observe(element));
+    for (const { isIntersecting, target } of entries) visible[isIntersecting ? 'add' : 'delete'](target);
+    callback(visible);
+  }, options);
+  document.querySelectorAll(selector).forEach((element) => observer.observe(element));
+}
+
+function bindDock() {
+  if (!('IntersectionObserver' in window)) return;
+  dock.hidden = false;
+  site.classList.add('has-dock');
+  // The dock arrives once the opening buttons, which already offer Register, have scrolled away.
+  watch('.hero-content-2 .hero-link', {}, (visible) => dock.classList.toggle('is-opening', visible.size > 0));
+  // The dock leaves while the form or footer is on screen, so it never covers a field.
+  watch('#register, .footer-grid', { rootMargin: '0px 0px -25% 0px' }, (visible) => dock.classList.toggle('is-away', visible.size > 0));
+  // The section crossing the middle of the screen is the current one.
+  watch('[data-site] > section[id]', { rootMargin: '-45% 0px -55% 0px' }, (visible) => markSection([...visible].at(-1)?.id));
 }
 
 function bindSwipeProgress(row) {
@@ -57,6 +55,5 @@ function bindSwipeProgress(row) {
   draw();
 }
 
-bindMenu();
-bindRegisterBar();
+bindDock();
 document.querySelectorAll('.objectives-grid-2, .gallery-grid-2, .sponsor-grid-2').forEach(bindSwipeProgress);
