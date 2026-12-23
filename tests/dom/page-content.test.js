@@ -458,7 +458,7 @@ it('links privacy immediately before the existing required consent checkbox', ()
   expect(document.querySelector('link[href="css/form.css?v=41"]')).not.toBeNull();
 });
 
-it.each(['Vercel', 'Supabase', 'Google Gmail or Resend'])('identifies %s in the privacy notice', provider => {
+it.each(['Vercel', 'Neon', 'Google Gmail or Resend'])('identifies %s in the privacy notice', provider => {
   expect(pageDocument().querySelector('#privacy')?.textContent).toContain(provider);
 });
 
