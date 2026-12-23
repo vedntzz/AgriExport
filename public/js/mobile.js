@@ -44,8 +44,8 @@ function bindDock() {
   if (!('IntersectionObserver' in window)) return;
   dock.hidden = false;
   bindPanel();
-  // The dock arrives once the opening buttons, which already offer Register, have scrolled away.
-  watch('.hero-content-2 .hero-link', {}, (visible) => dock.classList.toggle('is-opening', visible.size > 0));
+  // The dock arrives once the opening text and its buttons, which already offer Register, have scrolled away.
+  watch('.hero-content', {}, (visible) => dock.classList.toggle('is-opening', visible.size > 0));
   // The dock leaves while the form or footer is on screen, so it never covers a field.
   watch('#register, .footer-grid', { rootMargin: '0px 0px -25% 0px' }, (visible) => {
     dock.classList.toggle('is-away', visible.size > 0);

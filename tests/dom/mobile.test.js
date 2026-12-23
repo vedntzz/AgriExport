@@ -37,10 +37,10 @@ it('links the dock to sections that exist', () => {
   expect(targets.every(target => document.querySelector(target))).toBe(true);
 });
 
-it('brings the dock in after the opening buttons scroll away', () => {
-  scrolled('.hero-content-2 .hero-link', true);
+it('brings the dock in after the opening text and buttons scroll away', () => {
+  scrolled('.hero-content', true);
   expect(dock().classList.contains('is-opening')).toBe(true);
-  scrolled('.hero-content-2 .hero-link', false);
+  scrolled('.hero-content', false);
   expect(dock().classList.contains('is-opening')).toBe(false);
 });
 
