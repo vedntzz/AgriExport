@@ -13,8 +13,9 @@ function showThankYou(form, emailSent) {
   const message = document.createElement('div');
   message.className = 'register-form';
   message.setAttribute('role', 'status');
-  message.textContent = emailSent === false ? 'Thank you. Your registration is saved, but we could not send your confirmation email. Please contact info@synergytechnofin.com if you need assistance.' : 'Thank you for your interest in AgriXport India 2027.';
+  message.textContent = emailSent === false ? 'Thank you. Your registration is saved, but we could not send your confirmation email. Please contact info@synergytechnofin.com if you need assistance.' : 'Thank you. We have received your details, and a confirmation email is on its way. If it does not arrive, please check your spam folder.';
   form.replaceWith(message);
+  message.scrollIntoView?.({ block: 'center' });
 }
 
 async function showServerErrors(form, response) {
