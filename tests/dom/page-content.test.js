@@ -109,7 +109,7 @@ it.each([['Synergy Technofin', 'synergy-technofin'], ['QuantumLeap (QLBS)', 'qlb
 it('places the Associate Partner block directly after organising partners', () => {
   const nextBlock = pageDocument().querySelector('#organisers').nextElementSibling;
   expect(nextBlock.id).toBe('associate-partner');
-  expect(nextBlock.querySelector('h2')?.textContent).toBe('Associate Partner');
+  expect(nextBlock.querySelector('h2')?.textContent).toBe('Associate partner');
 });
 
 it('places the Map My Crop card after the Associate Partner heading', () => {
@@ -349,7 +349,7 @@ it('does not promise stage or souvenir benefits to every sponsor tier', () => {
 
 it('refreshes the About stylesheet so cached layouts cannot collapse its copy', () => {
   const link = pageDocument().querySelector('link[href^="css/sections.css"]');
-  expect(link.getAttribute('href')).toBe('css/sections.css?v=40');
+  expect(link.getAttribute('href')).toBe('css/sections.css?v=41');
 });
 
 it('gives the About copy eight desktop grid columns', () => {
@@ -392,7 +392,7 @@ it('keeps a clear route from the speaker announcement to registration', () => {
 });
 
 it('refreshes the mobile navigation stylesheet after changing its layout', () => {
-  expect(pageDocument().querySelector('link[href="css/layout.css?v=39"]')).not.toBeNull();
+  expect(pageDocument().querySelector('link[href="css/layout.css?v=40"]')).not.toBeNull();
 });
 
 it.each([320, 390, 768])('keeps the Sponsorship navigation link available at %ipx', width => {
@@ -460,7 +460,7 @@ it('links privacy immediately before the existing required consent checkbox', ()
   const document = pageDocument();
   const label = document.querySelector('input[name="consent"]').closest('label');
   expect(label.previousElementSibling?.querySelector('a')?.getAttribute('href')).toBe('#privacy');
-  expect(document.querySelector('link[href="css/form.css?v=41"]')).not.toBeNull();
+  expect(document.querySelector('link[href="css/form.css?v=42"]')).not.toBeNull();
 });
 
 it.each(['Vercel', 'Neon', 'Google Gmail or Resend'])('identifies %s in the privacy notice', provider => {
