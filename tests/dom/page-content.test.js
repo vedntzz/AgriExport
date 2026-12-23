@@ -417,8 +417,8 @@ it('explains the delegate confirmation and sponsorship follow-up beside the form
 
 it('answers common visitor questions with native expandable FAQ items', () => {
   const faq = pageDocument().querySelector('#faq');
-  expect(faq?.querySelectorAll('details')).toHaveLength(5);
-  expect(faq?.querySelectorAll('details > summary')).toHaveLength(5);
+  expect(faq?.querySelectorAll('details')).toHaveLength(9);
+  expect(faq?.querySelectorAll('details > summary')).toHaveLength(9);
   expect(faq?.textContent).toContain('26–27 February 2027');
   expect(faq?.textContent).toContain('For delegate fees and attendance arrangements, contact the organising team');
 });
@@ -463,31 +463,34 @@ it.each(['Vercel', 'Supabase', 'Google Gmail or Resend'])('identifies %s in the 
 });
 
 const canonicalSite = 'https://www.agrixportindia.com/';
-const searchDescription = 'Join AgriXport India 2027 in Pune on 26–27 February 2027. Explore agricultural exports, food safety, traceability and global trade. Register or enquire about sponsorship.';
+const searchTitle = 'AgriXport India 2027: Agri Export Conference, 26–27 Feb, Pune';
+const searchDescription = 'AgriXport India 2027 is a two-day agricultural export conference in Pune on 26–27 February 2027, covering food safety, traceability and market access. Register now.';
 
 it('describes the event, date and location in search metadata', () => {
   const document = pageDocument();
-  expect(document.title).toBe('AgriXport India 2027 | 26–27 February | Pune');
+  expect(document.title).toBe(searchTitle);
   expect(document.querySelector('meta[name="description"]')?.content).toBe(searchDescription);
   expect(document.querySelector('link[rel="canonical"]')?.href).toBe(canonicalSite);
   expect(document.querySelector('meta[name="robots"]')?.content).toBe('index, follow, max-image-preview:large');
 });
 
-it.each([['og:title', 'AgriXport India 2027 | 26–27 February | Pune'], ['og:description', searchDescription], ['og:url', canonicalSite], ['og:type', 'website'], ['og:site_name', 'AgriXport India 2027'], ['og:image', `${canonicalSite}assets/logo/logo-mark.png`], ['og:image:alt', 'AgriXport India 2027 logo']])('provides the %s sharing metadata', (property, value) => {
+it.each([['og:title', searchTitle], ['og:description', searchDescription], ['og:url', canonicalSite], ['og:type', 'website'], ['og:site_name', 'AgriXport India 2027'], ['og:image', `${canonicalSite}assets/share-card.jpg`], ['og:image:alt', 'AgriXport India 2027, 26–27 February 2027, Pune']])('provides the %s sharing metadata', (property, value) => {
   expect(pageDocument().querySelector(`meta[property="${property}"]`)?.content).toBe(value);
 });
 
-it.each([['twitter:card', 'summary'], ['twitter:title', 'AgriXport India 2027 | 26–27 February | Pune'], ['twitter:description', searchDescription], ['twitter:image', `${canonicalSite}assets/logo/logo-mark.png`], ['twitter:image:alt', 'AgriXport India 2027 logo']])('provides the %s card metadata', (name, value) => {
+it.each([['twitter:card', 'summary_large_image'], ['twitter:title', searchTitle], ['twitter:description', searchDescription], ['twitter:image', `${canonicalSite}assets/share-card.jpg`], ['twitter:image:alt', 'AgriXport India 2027, 26–27 February 2027, Pune']])('provides the %s card metadata', (name, value) => {
   expect(pageDocument().querySelector(`meta[name="${name}"]`)?.content).toBe(value);
 });
 
 function structuredEvent() {
-  return JSON.parse(pageDocument().querySelector('script[type="application/ld+json"]')?.textContent || '{}');
+  const data = JSON.parse(pageDocument().querySelector('script[type="application/ld+json"]').textContent);
+  expect(data['@context']).toBe('https://schema.org');
+  return data['@graph'].find(item => item['@type'] === 'Event');
 }
 
 it('provides machine-readable confirmed event dates without invented times or prices', () => {
   const event = structuredEvent();
-  expect(event).toMatchObject({ '@context': 'https://schema.org', '@type': 'Event', name: 'AgriXport India 2027', startDate: '2027-02-26', endDate: '2027-02-27', url: canonicalSite });
+  expect(event).toMatchObject({ '@type': 'Event', name: 'AgriXport India 2027', startDate: '2027-02-26', endDate: '2027-02-27', url: canonicalSite });
   expect(event.eventAttendanceMode).toBe('https://schema.org/OfflineEventAttendanceMode');
   expect(event.eventStatus).toBe('https://schema.org/EventScheduled');
   expect(event.offers).toBeUndefined();
@@ -503,4 +506,26 @@ it('limits structured location to the confirmed city and identifies the organise
 it('keeps the admin page excluded from search results', () => {
   const document = new JSDOM(readFileSync(new URL('../../public/admin.html', import.meta.url), 'utf8')).window.document;
   expect(document.querySelector('meta[name="robots"]')?.content).toBe('noindex, nofollow');
+});
+
+it('defines the event in one plain sentence in the About section and the first FAQ', () => {
+  const definition = "AgriXport India 2027 is a two-day conference on India's agricultural exports, held on 26–27 February 2027 in Pune, Maharashtra.";
+  const document = pageDocument();
+  expect(document.querySelector('.about-copy p').textContent).toContain(definition);
+  expect(document.querySelector('#faq details p').textContent).toContain(definition);
+});
+
+it('ships the share card and icons referenced in the head', () => {
+  const document = pageDocument();
+  for (const file of ['assets/share-card.jpg', 'favicon.ico', 'favicon.png', 'apple-touch-icon.png']) {
+    expect(readFileSync(new URL(`../../public/${file}`, import.meta.url)).length).toBeGreaterThan(0);
+  }
+  expect(document.querySelector('link[rel="icon"]').getAttribute('href')).toBe('/favicon.ico');
+});
+
+it('reserves space for every image and lazy-loads those below the header and hero', () => {
+  const images = [...pageDocument().querySelectorAll('img')];
+  expect(images.every(image => image.hasAttribute('width') && image.hasAttribute('height'))).toBe(true);
+  const eager = images.filter(image => image.getAttribute('loading') !== 'lazy').map(image => image.className);
+  expect(eager).toEqual(['header-image', 'hero-image']);
 });
