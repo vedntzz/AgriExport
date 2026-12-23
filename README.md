@@ -105,7 +105,8 @@ Without these Gmail settings, keep EMAIL_PROVIDER=resend; onboarding@resend.dev 
 For production, verify agrixportindia.com in Resend, set EMAIL_PROVIDER=resend and set FROM_EMAIL to AgriXport India 2027 <registrations@agrixportindia.com>.
 Production Resend confirmations route replies to khurana.v@synergytechnofin.com.
 A 200 registration response includes email_sent: true when the mail service accepts it, or false if sending fails.
-Acceptance is not proof of inbox delivery. A send failure leaves the registration saved and the page explains that email was not sent.
+Acceptance is not proof of inbox delivery. Each saved registration also sends an alert with its details to info@synergytechnofin.com.
+A send failure leaves the registration saved and the page explains that email was not sent.
 Delegate packages/messages and Sponsor categories are excluded from saved payloads and from reads for existing admin/CSV records.
 Historical database rows are not rewritten; irrelevant values are suppressed when displayed or exported.
 The live website is the version with seven supplied conference photos in the previous-event gallery.

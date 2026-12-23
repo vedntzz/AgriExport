@@ -48,7 +48,13 @@ it.each(['1234567', '+1234567', '123456789012345', '+123456789012345'])('accepts
   expect(validateRegistration(delegate({ mobile })).ok).toBe(true);
 });
 
-it.each(['123456', '+1234567890123456', '123-4567', '123 4567', '++1234567', 'abcdefg'])('rejects invalid mobile %s', (mobile) => {
+it.each([['+971 50 123 4567', '+971501234567'], ['+91-98765-43210', '+919876543210'], ['(020) 1234.5678', '02012345678']])('stores mobile %s as %s', (mobile, stored) => {
+  const body = delegate({ mobile });
+  expect(validateRegistration(body).ok).toBe(true);
+  expect(body.mobile).toBe(stored);
+});
+
+it.each(['123456', '+1234567890123456', '12-34 56', '++1234567', 'abcdefg'])('rejects invalid mobile %s', (mobile) => {
   expectFieldError(delegate({ mobile }), 'mobile');
 });
 
