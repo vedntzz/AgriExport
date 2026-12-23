@@ -140,14 +140,18 @@
 [data-site] .hero-grid-8 { padding: 32px 0 32px 48px; gap: 32px 40px; align-content: center; }
 [data-site] :is(.hero-content-31, .hero-content-32) { padding-top: 18px; }
 
-/* About: one large statement, supporting text below it, produce photo beside it */
-[data-site] #about { grid-template-rows: auto 1fr; row-gap: 32px; }
-[data-site] #about .organisers-heading { grid-column: 1 / span 6; font-size: clamp(40px, 4vw, 58px); line-height: 1; }
-[data-site] .about-copy { grid-column: 1 / span 6; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 32px; align-content: space-between; }
-[data-site] .about-copy .organisers-text { max-width: none; padding-top: 20px; border-top: 1px solid var(--line); font-size: 15.5px; line-height: 1.6; }
-[data-site] .about-copy .organisers-text:first-child { grid-column: 1 / -1; padding: 0; border: 0; font-size: 17px; }
-[data-site] .about-lead { display: block; margin-bottom: 20px; color: #101010; font-size: clamp(24px, 2.1vw, 30px); font-weight: 500; line-height: 1.32; letter-spacing: -0.015em; text-wrap: pretty; }
-[data-site] .about-photo { grid-column: 8 / span 5; grid-row: 1 / span 2; display: block; width: 100%; height: 100%; min-height: 560px; object-fit: cover; border-radius: var(--radius-panel); }
+/* About: statement and photo on top, then three short lists */
+[data-site] #about { grid-template-rows: auto 1fr auto; row-gap: 28px; }
+[data-site] #about .organisers-heading { grid-column: 1 / span 6; align-self: end; font-size: clamp(40px, 4vw, 58px); line-height: 1; }
+[data-site] #about .about-copy { grid-column: 1 / span 6; display: block; }
+[data-site] .about-lead { margin: 0; color: #101010; font-size: clamp(22px, 2.1vw, 30px); font-weight: 500; line-height: 1.35; letter-spacing: -0.015em; text-wrap: pretty; }
+[data-site] .about-photo { grid-column: 8 / span 5; grid-row: 1 / span 2; display: block; width: 100%; height: clamp(300px, 25vw, 360px); object-fit: cover; border-radius: var(--radius-panel); }
+[data-site] .about-blocks { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 24px; margin-top: 28px; }
+[data-site] .about-block { display: grid; grid-template-rows: subgrid; grid-row: span 3; row-gap: 0; padding-top: 24px; border-top: 2px solid #146C5C; }
+[data-site] .about-block h3 { margin: 0 0 10px; font-size: 22px; font-weight: 600; line-height: 1.25; letter-spacing: -0.015em; }
+[data-site] .about-block p { margin: 0 0 18px; max-width: 46ch; color: #45454A; font-size: 15px; line-height: 1.55; text-wrap: pretty; }
+[data-site] .about-block ul { margin: 0; padding: 0; list-style: none; }
+[data-site] .about-block li { padding: 12px 0; border-top: 1px solid var(--line); font-size: 16px; font-weight: 500; line-height: 1.4; }
 
 /* Who you'll meet: three even columns under one heading line */
 [data-site] .audience-section { row-gap: 44px; }
@@ -291,7 +295,8 @@
   [data-site] .faq-column + .faq-column { border-top: 0; }
   [data-site] #register { margin-top: 24px; }
   [data-site] .programme-section { row-gap: 32px !important; }
-  [data-site] .about-photo { grid-row: auto; min-height: 0; height: 420px; }
+  [data-site] .about-photo { grid-row: auto; height: 340px; }
+  [data-site] .about-blocks { margin-top: 12px; }
   [data-site] .sessions-content-2 { grid-template-columns: minmax(0, 1fr); }
   [data-site] :is(.sessions-heading, .sessions-text) { grid-column: 1 / -1; }
   [data-site] [data-agenda] > div { grid-template-columns: 72px minmax(0, 1fr) !important; padding: 28px 0 !important; }
@@ -329,8 +334,8 @@
   [data-site] #speakers { padding: 232px 24px 40px !important; }
   [data-site] #speakers::after { right: -40px; top: -70px; height: 279px; }
   [data-site] #speakers > * { max-width: none; }
-  [data-site] .about-copy { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  [data-site] .about-photo { height: 320px; border-radius: var(--radius-card); }
+  [data-site] .about-photo { height: 240px; border-radius: var(--radius-card); }
+  [data-site] .about-blocks { grid-template-columns: minmax(0, 1fr); }
   [data-site] .who-content .who-content-3 { display: flex; }
   [data-site] .who-label:nth-child(3n) { border-bottom: 1px solid rgba(255,255,255,0.18); }
   [data-site] .who-label:last-child { border-bottom: 0; }
