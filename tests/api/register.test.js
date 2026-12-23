@@ -150,7 +150,8 @@ it.each(['Delegate', 'Sponsor'])('sends the %s confirmation to the registrant', 
   await submit(request(body));
   const builder = audience === 'Delegate' ? buildDelegateEmail : buildSponsorEmail;
   expect(builder).toHaveBeenCalledWith(expect.objectContaining({ audience }));
-  expect(sendEmail).toHaveBeenCalledExactlyOnceWith({ to: body.email, ...builder.mock.results[0].value });
+  expect(sendEmail).toHaveBeenCalledWith({ to: body.email, ...builder.mock.results[0].value });
+  expect(vi.mocked(sendEmail).mock.calls.filter(([email]) => email.to === body.email)).toHaveLength(1);
 });
 
 it('waits for the database save before sending an email', async () => {
@@ -194,4 +195,20 @@ it.each([true, false])('reports email submission as %s without losing registrati
   const res = await submit(request());
   expect(res.status).toHaveBeenCalledWith(200);
   expect(res.json).toHaveBeenCalledWith({ ok: true, email_sent: sent });
+});
+
+it.each([['Delegate', 'delegate registration'], ['Sponsor', 'sponsorship enquiry']])('alerts the team about a new %s', async (audience, kind) => {
+  await submit(request(validBody({ audience, package: 'Gold' })));
+  const alerts = vi.mocked(sendEmail).mock.calls.map(([email]) => email).filter(email => email.to === 'info@synergytechnofin.com');
+  expect(alerts).toHaveLength(1);
+  expect(alerts[0].subject).toBe(`New ${kind}: Test Organisation`);
+  expect(alerts[0].text).toContain('Email: delegate@example.com');
+});
+
+it('still confirms the registrant when the team alert fails', async () => {
+  vi.mocked(sendEmail).mockImplementation(async ({ to }) => { if (to === 'info@synergytechnofin.com') throw new Error('Alert failed'); return { id: 'email-123' }; });
+  const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+  const res = await submit(request());
+  expect(res.json).toHaveBeenCalledWith({ ok: true, email_sent: true });
+  expect(log).toHaveBeenCalledWith('Team alert email failed', 'registration-123', expect.any(Error));
 });

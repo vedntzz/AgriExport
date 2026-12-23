@@ -1,104 +1,73 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { saveRegistration, fetchRegistrations } from '../../lib/db.js';
 
-const { createClient, from, insert, select, single } = vi.hoisted(() => ({
-  createClient: vi.fn(), from: vi.fn(), insert: vi.fn(), select: vi.fn(), single: vi.fn(),
-}));
+const { neon, query } = vi.hoisted(() => ({ neon: vi.fn(), query: vi.fn() }));
 
-vi.mock('@supabase/supabase-js', () => ({ createClient }));
+vi.mock('@neondatabase/serverless', () => ({ neon }));
 
 const record = { audience: 'Delegate', full_name: 'Test Delegate', consent: true };
 
-function configureSupabaseMock() {
-  createClient.mockReturnValue({ from });
-  from.mockReturnValue({ insert });
-  insert.mockReturnValue({ select });
-  select.mockReturnValue({ single });
-  single.mockResolvedValue({ data: { id: 'registration-123' }, error: null });
-}
-
 beforeEach(() => {
   vi.resetAllMocks();
-  vi.stubEnv('SUPABASE_URL', 'https://database.example.test');
-  vi.stubEnv('SUPABASE_SERVICE_KEY', 'test-service-key');
-  configureSupabaseMock();
+  vi.stubEnv('DATABASE_URL', 'postgresql://database.example.test/db');
+  neon.mockReturnValue({ query });
+  query.mockResolvedValue([{ id: 'registration-123' }]);
 });
 
 afterEach(() => {
   vi.unstubAllEnvs();
 });
 
-it('inserts the record into registrations', async () => {
+it('connects using DATABASE_URL', async () => {
   await saveRegistration(record);
-  expect(from).toHaveBeenCalledWith('registrations');
-  expect(insert).toHaveBeenCalledWith(record);
-  expect(insert).toHaveBeenCalledTimes(1);
+  expect(neon).toHaveBeenCalledWith('postgresql://database.example.test/db');
 });
 
-it('creates the Supabase client using environment variables', async () => {
-  await saveRegistration(record);
-  expect(createClient).toHaveBeenCalledWith('https://database.example.test', 'test-service-key');
-});
-
-it('throws when Supabase returns an insertion error', async () => {
-  single.mockResolvedValue({ data: null, error: { message: 'Insert failed' } });
-  await expect(saveRegistration(record)).rejects.toThrow('Insert failed');
-});
-
-it('propagates a rejected Supabase request', async () => {
-  single.mockRejectedValue(new Error('Network unavailable'));
-  await expect(saveRegistration(record)).rejects.toThrow('Network unavailable');
+it('inserts values as parameters, never inside the SQL text', async () => {
+  await saveRegistration({ ...record, full_name: "O'Brien" });
+  const [sql, values] = query.mock.calls[0];
+  expect(sql).toMatch(/^insert into registrations/);
+  expect(sql).not.toContain('Brien');
+  expect(sql.match(/\$\d+/g)).toHaveLength(values.length);
+  expect(values).toEqual(['Delegate', null, "O'Brien", null, null, null, null, null, null, null, true]);
 });
 
 it('returns the saved registration id for delivery logging', async () => {
   await expect(saveRegistration(record)).resolves.toEqual({ id: 'registration-123' });
-  expect(select).toHaveBeenCalledWith('id');
-  expect(single).toHaveBeenCalledTimes(1);
 });
 
-function configureFetchMock(rows = []) {
-  const query = { select: vi.fn().mockReturnThis(), order: vi.fn().mockReturnThis(), eq: vi.fn().mockReturnThis(), range: vi.fn() };
-  query.range.mockResolvedValue({ data: rows, error: null });
-  from.mockReturnValue(query);
-  return query;
-}
+it('propagates a rejected insert', async () => {
+  query.mockRejectedValue(new Error('Insert failed'));
+  await expect(saveRegistration(record)).rejects.toThrow('Insert failed');
+});
 
 it('fetches registrations newest first without an audience filter', async () => {
-  const query = configureFetchMock([record]);
+  query.mockResolvedValue([record]);
   await expect(fetchRegistrations()).resolves.toEqual([record]);
-  expect(from).toHaveBeenCalledWith('registrations');
-  expect(query.order).toHaveBeenCalledWith('created_at', { ascending: false });
-  expect(query.eq).not.toHaveBeenCalled();
+  expect(query.mock.calls[0][0]).toContain('order by created_at desc');
+  expect(query.mock.calls[0][1]).toEqual([null, 1000, 0]);
 });
 
 it.each(['Delegate', 'Sponsor'])('filters fetched registrations by %s', async audience => {
-  const query = configureFetchMock([record]);
+  query.mockResolvedValue([record]);
   await fetchRegistrations(audience);
-  expect(query.eq).toHaveBeenCalledWith('audience', audience);
+  expect(query.mock.calls[0][1]).toEqual([audience, 1000, 0]);
 });
 
 it('fetches additional pages instead of truncating large exports', async () => {
   const page = Array.from({ length: 1000 }, () => record);
-  const query = configureFetchMock();
-  query.range.mockResolvedValueOnce({ data: page, error: null });
+  query.mockResolvedValueOnce(page).mockResolvedValueOnce([]);
   await expect(fetchRegistrations()).resolves.toEqual(page);
-  expect(query.range.mock.calls).toEqual([[0, 999], [1000, 1999]]);
+  expect(query.mock.calls.map(([, values]) => values[2])).toEqual([0, 1000]);
 });
 
-it('throws when fetching registrations returns an error', async () => {
-  const query = configureFetchMock();
-  query.range.mockResolvedValue({ data: null, error: { message: 'Fetch failed' } });
-  await expect(fetchRegistrations()).rejects.toThrow('Fetch failed');
-});
-
-it('propagates a rejected fetch request', async () => {
-  const query = configureFetchMock();
-  query.range.mockRejectedValue(new Error('Network unavailable'));
+it('propagates a rejected fetch', async () => {
+  query.mockRejectedValue(new Error('Network unavailable'));
   await expect(fetchRegistrations()).rejects.toThrow('Network unavailable');
 });
 
 it('cleans historical Delegate packages when fetching for admin and CSV', async () => {
-  configureFetchMock([{ ...record, category: 'Exporter', package: 'Silver', message: 'Stale' }]);
+  query.mockResolvedValue([{ ...record, category: 'Exporter', package: 'Silver', message: 'Stale' }]);
   const [row] = await fetchRegistrations();
   expect(row).not.toHaveProperty('package');
   expect(row).not.toHaveProperty('message');
@@ -106,7 +75,7 @@ it('cleans historical Delegate packages when fetching for admin and CSV', async 
 });
 
 it('cleans historical Sponsor categories while retaining the enquiry', async () => {
-  configureFetchMock([{ ...record, audience: 'Sponsor', category: 'Exporter', package: 'Gold', message: 'Hello' }]);
+  query.mockResolvedValue([{ ...record, audience: 'Sponsor', category: 'Exporter', package: 'Gold', message: 'Hello' }]);
   const [row] = await fetchRegistrations();
   expect(row).not.toHaveProperty('category');
   expect(row).toMatchObject({ package: 'Gold', message: 'Hello' });

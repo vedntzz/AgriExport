@@ -4,6 +4,9 @@ import { validateRegistration } from '../lib/validate.js';
 import { sendEmail } from '../lib/send-email.js';
 import { buildDelegateEmail } from '../lib/email-templates/delegate.js';
 import { buildSponsorEmail } from '../lib/email-templates/sponsor.js';
+import { buildTeamAlert } from '../lib/email-templates/team-alert.js';
+
+const TEAM_EMAIL = 'info@synergytechnofin.com';
 
 const REGISTRATION_FIELDS = [
   'audience', 'prefix', 'full_name', 'designation', 'mobile', 'email',
@@ -35,11 +38,16 @@ async function sendConfirmation(body, id) {
   } catch (error) { console.error('Registration email failed', id, error); return false; }
 }
 
+async function sendTeamAlert(body, id) {
+  try { await sendEmail({ to: TEAM_EMAIL, ...buildTeamAlert(body) }); }
+  catch (error) { console.error('Team alert email failed', id, error); }
+}
+
 async function saveAndRespond(body, res) {
   let saved;
   try { saved = await saveRegistration(databaseRecord(body)); }
-  catch { return res.status(500).json({ ok: false, message: 'Unable to save registration. Please try again.' }); }
-  const emailSent = await sendConfirmation(body, saved.id);
+  catch (error) { console.error('Registration save failed', error); return res.status(500).json({ ok: false, message: 'Unable to save registration. Please try again.' }); }
+  const [emailSent] = await Promise.all([sendConfirmation(body, saved.id), sendTeamAlert(body, saved.id)]);
   return res.status(200).json({ ok: true, email_sent: emailSent });
 }
 
