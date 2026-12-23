@@ -12,6 +12,9 @@
   --radius-control: 8px;
 }
 
+/* Phone-only controls, styled in mobile.css */
+.menu-toggle, .menu-extra, .mobile-bar, .swipe-progress { display: none; }
+
 /* One left and right edge for every section, panel and photo */
 [data-site] :is(.header-content-2, .header-navigation, .hero-grid-2, .hero-grid-3, .hero-grid-5, .hero-section-2, .objectives-content, .objectives-grid-3, .programme-section, .speakers-section, .gallery-section, .sponsor-section, .footer-grid) { padding-left: var(--gutter); padding-right: var(--gutter); }
 [data-site] :is(.audience-section, .register-section) { margin-left: var(--gutter); margin-right: var(--gutter); padding: 72px 56px; border-radius: var(--radius-panel); }
