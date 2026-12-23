@@ -4,8 +4,7 @@ import { expect, it } from 'vitest';
 
 const projectRoot = new URL('../', import.meta.url);
 const requiredVariables = [
-  'SUPABASE_URL',
-  'SUPABASE_SERVICE_KEY',
+  'DATABASE_URL',
   'RESEND_API_KEY',
   'FROM_EMAIL',
   'ADMIN_EXPORT_TOKEN',

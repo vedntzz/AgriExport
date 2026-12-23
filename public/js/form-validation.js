@@ -11,6 +11,10 @@ function trimRegistrationStrings(body) {
   }
 }
 
+function cleanMobile(body) {
+  if (typeof body.mobile === 'string') body.mobile = body.mobile.replace(/[\s().-]/g, '');
+}
+
 function checkRequiredFields(body, errors) {
   for (const field of REQUIRED_FIELDS) {
     if (typeof body[field] !== 'string' || !body[field]) errors[field] = 'This field is required.';
@@ -19,7 +23,7 @@ function checkRequiredFields(body, errors) {
 
 function checkContactFormats(body, errors) {
   if (typeof body.email === 'string' && body.email && !EMAIL_PATTERN.test(body.email)) errors.email = 'Enter a valid email address.';
-  if (typeof body.mobile === 'string' && body.mobile && !MOBILE_PATTERN.test(body.mobile)) errors.mobile = 'Use 7 to 15 digits with an optional leading +.';
+  if (typeof body.mobile === 'string' && body.mobile && !MOBILE_PATTERN.test(body.mobile)) errors.mobile = 'Enter 7 to 15 digits, with an optional leading +.';
 }
 
 function checkAudienceFields(body, errors) {
@@ -51,6 +55,7 @@ export function normalizeRegistration(body) {
 export function validateRegistration(body) {
   if (!body || typeof body !== 'object' || Array.isArray(body)) return { ok: false, errors: { body: 'Provide a registration object.' } };
   trimRegistrationStrings(body);
+  cleanMobile(body);
   const errors = registrationErrors(body);
   if (!Object.keys(errors).length) normalizeRegistration(body);
   return { ok: Object.keys(errors).length === 0, errors };
