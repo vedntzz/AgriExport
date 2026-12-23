@@ -10,7 +10,7 @@
 /* Header: logo and sponsor link. The dock replaces the section links */
 [data-site].site .header-content { position: sticky; top: 0; }
 [data-site].site .header-content-2 { display: none; }
-[data-site].site .header-navigation { flex-wrap: nowrap !important; gap: 12px; padding: 10px 20px !important; background: #FFFFFF; -webkit-backdrop-filter: none; backdrop-filter: none; }
+[data-site].site .header-navigation { flex-wrap: nowrap !important; gap: 12px; padding: 10px 20px !important; border-bottom: 0; background: rgba(255,255,255,0.94); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
 [data-site].site header img.header-image { width: clamp(118px, 38vw, 148px) !important; }
 [data-site].site .header-content-3 { margin-left: auto; }
 [data-site].site .header-links, [data-site].site .header-content-3 .header-link-5 { display: none; }
@@ -110,19 +110,49 @@
 [data-site].site .about-block li { padding: 11px 0; }
 [data-site].site .about-block:nth-child(3n+1) ul, [data-site].site .about-block:nth-child(3n) ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
 
-/* Programme */
-[data-site].site [data-agenda] > div { gap: 8px !important; padding: 24px 0 !important; }
-[data-site].site .sessions-subheading { font: 600 28px/1.05 'Archivo Narrow', sans-serif; letter-spacing: -0.015em; }
-[data-site].site .sessions-label-3 { font-size: 12px; letter-spacing: 0.07em; }
+/* Programme: one session per card. Each card stops under the header and the next slides over it */
+[data-site].site .programme-section { isolation: isolate; }
+[data-site].site [data-agenda] { border-top: 0; }
+[data-site].site [data-agenda] > :nth-child(2) { --step: 1; }
+[data-site].site [data-agenda] > :nth-child(3) { --step: 2; }
+[data-site].site [data-agenda] > :nth-child(4) { --step: 3; }
+[data-site].site [data-agenda] > :nth-child(5) { --step: 4; }
+[data-site].site [data-agenda] > :nth-child(6) { --step: 5; }
+[data-site].site [data-agenda] > div { display: flex; flex-direction: column; justify-content: space-between; gap: 32px !important; min-height: clamp(384px, 58svh, 470px); margin: 0 -8px 14px; padding: 24px 24px 28px !important; box-sizing: border-box; border: 0; border-radius: 26px; background: #D7E8E2; box-shadow: 0 -10px 30px -18px rgba(16,16,16,0.35); transform-origin: 50% 0; }
+[data-site].site [data-agenda] > div > span { color: #146C5C; font-size: 92px !important; line-height: 0.8; letter-spacing: -0.045em; }
+[data-site].site .sessions-content-4 { display: flex; flex-direction: column; gap: 10px; }
+[data-site].site .sessions-label-3 { color: #146C5C; font-size: 12px; font-weight: 600; letter-spacing: 0.07em; }
+[data-site].site .sessions-subheading, [data-site].site [data-agenda] > :nth-child(n):hover .sessions-subheading { color: inherit; font: 600 34px/1 'Archivo Narrow', sans-serif; letter-spacing: -0.02em; translate: 0 0; }
 [data-site].site .sessions-content-5 { gap: 7px; }
+[data-site].site :is(.sessions-label-5, .sessions-text-2) { color: inherit; font-size: 16px; }
+[data-site].site .sessions-label-5::before, [data-site].site .sessions-grid-2:nth-child(odd) .sessions-label-5::before { background: currentColor; }
+[data-site].site [data-agenda] > :nth-child(3n+2) { background: #146C5C; color: #FFFFFF; }
+[data-site].site [data-agenda] > :nth-child(3n) { background: #101010; color: #FFFFFF; }
+[data-site].site [data-agenda] > :is(:nth-child(3n+2), :nth-child(3n)) :is(.sessions-label-2, .sessions-label-4, .sessions-label-3) { color: #9ED9C6; }
+
+/* A pinned card must fit between the header and the dock, so the smallest screens scroll normally */
+@media (min-width: 360px) and (min-height: 660px) {
+  [data-site].site [data-agenda] > div { position: sticky; top: calc(76px + var(--step, 0) * 7px); }
+}
+
+/* Sheets: each change of colour is a rounded sheet laid over the section before it */
+[data-site].site :is(.objectives-objectives-section, .programme-section, #speakers, .audience-section, .hero-content-30, .hero-grid-8, #faq, #register, .footer-grid) { position: relative; margin-top: -28px; border-radius: 28px 28px 0 0; }
+[data-site].site .objectives-grid-3 { padding-bottom: calc(var(--section) + 28px); }
+[data-site].site .programme-section { padding-bottom: calc(var(--section) + 14px); }
+[data-site].site .audience-section { padding-bottom: 84px !important; }
+[data-site].site #speakers { padding-bottom: 72px !important; }
+[data-site].site .hero-grid-8 { background: #FFFFFF; }
+[data-site].site #associate-partner { padding-bottom: calc(var(--section) + 28px) !important; }
+[data-site].site #faq { padding-bottom: calc(var(--section) + 28px) !important; }
+[data-site].site .footer-grid { background: #FFFFFF; }
 
 /* Panels run edge to edge, so nothing floats in thin white strips */
-[data-site].site :is(#speakers, .audience-section, .register-section) { margin-left: 0; margin-right: 0; border-radius: 0; padding-left: 20px !important; padding-right: 20px !important; }
+[data-site].site :is(#speakers, .audience-section, .register-section) { margin-left: 0; margin-right: 0; padding-left: 20px !important; padding-right: 20px !important; }
 [data-site].site #speakers { margin-bottom: 0; }
 [data-site].site .hero-grid-7 { padding: 0; gap: 0 !important; }
-[data-site].site .hero-content-30 { border-radius: 0; padding: 48px 20px !important; gap: 24px; }
+[data-site].site .hero-content-30 { padding: 48px 20px 76px !important; gap: 24px; }
 [data-site].site .why-register { width: 100%; }
-[data-site].site .hero-grid-8 { padding: 20px 20px 0 !important; gap: 0; }
+[data-site].site .hero-grid-8 { padding: 28px 20px 0 !important; gap: 0; }
 [data-site].site .hero-grid-8 > div { padding: 18px 0; }
 [data-site].site .hero-grid-8 > div:first-child { border-top: 0; }
 [data-site].site .speaker-announcement a { width: 100%; }
@@ -132,7 +162,7 @@
 [data-site].site .organisers-contact a { padding: 6px 0; }
 
 /* Registration: the form comes straight after the heading */
-[data-site].site #register { margin-top: 0; padding-top: 56px !important; padding-bottom: 48px !important; }
+[data-site].site #register { padding-top: 64px !important; padding-bottom: 80px !important; }
 [data-site].site .register-content { display: contents; }
 [data-site].site .register-section > .register-form { order: 2; margin-bottom: 16px; }
 [data-site].site :is(.registration-guidance, .register-content-2, .registration-privacy) { order: 3; margin: 0; }
@@ -163,6 +193,20 @@
   @supports (animation-timeline: scroll()) {
     @keyframes dock-read { from { scale: 0 1; } }
     .dock::after { content: ''; position: absolute; left: 18px; right: 18px; bottom: 0; height: 1px; background: #9ED9C6; transform-origin: left; animation: dock-read linear both; animation-timeline: scroll(root); }
+  }
+
+  /* A session card steps back while the next one covers it */
+  @media (min-width: 360px) and (min-height: 660px) {
+    @supports (animation-timeline: view()) and (timeline-scope: --a) {
+      @keyframes card-back { to { transform: scale(0.92); filter: brightness(0.86); } }
+      [data-site].site [data-agenda] { timeline-scope: --card-2, --card-3, --card-4, --card-5, --card-6; }
+      [data-site].site [data-agenda] > :nth-child(1) { animation: card-back linear both; animation-timeline: --card-2; animation-range: entry 30% cover 60%; }
+      [data-site].site [data-agenda] > :nth-child(2) { view-timeline: --card-2; animation: card-back linear both; animation-timeline: --card-3; animation-range: entry 30% cover 60%; }
+      [data-site].site [data-agenda] > :nth-child(3) { view-timeline: --card-3; animation: card-back linear both; animation-timeline: --card-4; animation-range: entry 30% cover 60%; }
+      [data-site].site [data-agenda] > :nth-child(4) { view-timeline: --card-4; animation: card-back linear both; animation-timeline: --card-5; animation-range: entry 30% cover 60%; }
+      [data-site].site [data-agenda] > :nth-child(5) { view-timeline: --card-5; animation: card-back linear both; animation-timeline: --card-6; animation-range: entry 30% cover 60%; }
+      [data-site].site [data-agenda] > :nth-child(6) { view-timeline: --card-6; }
+    }
   }
 
   /* Photos move inside their frames with the finger, down the page and across the cards */
