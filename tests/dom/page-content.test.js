@@ -440,7 +440,7 @@ it('provides a persistent privacy notice outside the replaceable form', () => {
 it('explains registration data collection, purposes and service providers', () => {
   const text = pageDocument().querySelector('#privacy')?.textContent || '';
   expect(text).toContain('Synergy Technofin');
-  expect(text).toContain('name, designation, organisation, email address and mobile number');
+  expect(text).toContain('name, designation, organisation, country, email address and mobile number');
   expect(text).toContain('process registrations, send confirmations and event updates, and respond to sponsorship enquiries');
 
 });

@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { beforeEach, expect, it, vi } from 'vitest';
-import { DELEGATE_CATEGORIES, SPONSOR_PACKAGES } from '../../public/js/config.js';
+import { COUNTRIES, DELEGATE_CATEGORIES, SPONSOR_PACKAGES } from '../../public/js/config.js';
 
 const page = readFileSync(resolve('public/index.html'), 'utf8');
 
@@ -45,7 +45,7 @@ it.each([['Platinum', '20.00'], ['Diamond', '15.00'], ['Gold', '10.00'], ['Silve
 
 it.each([
   ['Prefix', 'prefix'], ['Full name', 'full_name'], ['Designation', 'designation'],
-  ['Mobile number', 'mobile'], ['Email address', 'email'], ['Organisation', 'organisation'],
+  ['Mobile number', 'mobile'], ['Email address', 'email'], ['Organisation', 'organisation'], ['Country', 'country'],
 ])('names the %s field %s', (label, name) => {
   const labels = [...document.querySelectorAll('#register label')];
   const field = labels.find((element) => element.querySelector('span')?.textContent === label);
@@ -102,4 +102,13 @@ it('positions the honeypot off-screen and hides it from assistive technology', (
   expect(field?.closest('label')?.getAttribute('aria-hidden')).toBe('true');
   expect(honeypotStyle().position).toBe('absolute');
   expect(honeypotStyle().left).toBe('-10000px');
+});
+
+it('asks for a country without preselecting one', () => {
+  const field = document.querySelector('select[name="country"]');
+  expect(field.required).toBe(true);
+  expect(field.value).toBe('');
+  expect(optionValues('country')).toEqual(['', ...COUNTRIES]);
+  expect(new Set(COUNTRIES).size).toBe(COUNTRIES.length);
+  for (const country of ['India', 'United Arab Emirates', 'Saudi Arabia', 'Kenya', 'Netherlands', 'Other']) expect(COUNTRIES).toContain(country);
 });

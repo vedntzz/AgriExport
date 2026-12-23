@@ -118,7 +118,7 @@ Sign in at /admin.html, choose All registrations, Delegate or Sponsor, and selec
 The download uses the same browser authentication as the registration desk.
 The old /api/export-csv endpoint returns 410 Gone. Use the registration desk for CSV downloads.
 The attachment is named registrations-YYYY-MM-DD.csv using the UTC download date, with newest registrations first.
-Columns are created_at, audience, prefix, full_name, designation, mobile, email, organisation, category, package, message.
+Columns are created_at, audience, prefix, full_name, designation, mobile, email, organisation, country, category, package, message.
 Timestamps in cells use IST (YYYY-MM-DD HH:mm). The CSV includes a UTF-8 BOM, quoted cells and formula protection.
 
 ## Regenerate the registration QR

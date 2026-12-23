@@ -4,7 +4,7 @@ import { validateRegistration as validateServerRegistration } from '../../lib/va
 
 function registration(overrides = {}) {
   return { audience: 'Delegate', full_name: 'Test Delegate', email: 'delegate@example.com',
-    mobile: '+1234567', organisation: 'Test Organisation', category: 'Exporter',
+    mobile: '+1234567', organisation: 'Test Organisation', country: 'India', category: 'Exporter',
     consent: true, ...overrides };
 }
 

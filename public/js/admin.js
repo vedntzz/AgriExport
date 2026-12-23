@@ -1,7 +1,7 @@
 let registrations = [];
 const field = selector => document.querySelector(selector);
 const dateFormat = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', dateStyle: 'short', timeStyle: 'short', hour12: false });
-const labels = ['Name', 'Audience', 'Organisation', 'Email', 'Mobile', 'Category / Package', 'Registered (IST)', 'Message'];
+const labels = ['Name', 'Audience', 'Organisation', 'Country', 'Email', 'Mobile', 'Category / Package', 'Registered (IST)', 'Message'];
 
 function registrationDate(value) {
   const date = new Date(value);
@@ -10,7 +10,7 @@ function registrationDate(value) {
 
 function displayValues(record) {
   const name = [record.prefix, record.full_name].filter(Boolean).join(' ');
-  return [name, record.audience, record.organisation, record.email, record.mobile,
+  return [name, record.audience, record.organisation, record.country, record.email, record.mobile,
     record.category || record.package, registrationDate(record.created_at), record.message];
 }
 

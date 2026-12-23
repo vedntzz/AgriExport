@@ -7,6 +7,7 @@ create table public.registrations (
   mobile text,
   email text,
   organisation text,
+  country text,
   category text,
   package text,
   message text,

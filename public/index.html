@@ -549,7 +549,7 @@
         <details id="privacy" class="registration-privacy">
           <summary>Registration privacy notice</summary>
           <p>The AgriXport India 2027 organising team, including Synergy Technofin, uses the information you submit to process registrations, send confirmations and event updates, and respond to sponsorship enquiries.</p>
-          <p>The form collects your registration type, name, designation, organisation, email address and mobile number, together with your delegate category or sponsorship package and message, where applicable. Your consent and registration date are also recorded.</p>
+          <p>The form collects your registration type, name, designation, organisation, country, email address and mobile number, together with your delegate category or sponsorship package and message, where applicable. Your consent and registration date are also recorded.</p>
           <p>The website is hosted on Vercel, registration records are stored in Neon, and confirmation emails are sent using Google Gmail or Resend, depending on the configured email service. Registration details are available to the organising team through a password-protected registration desk and CSV exports.</p>
           <p>To request a correction or deletion of your registration details, or withdraw consent to event-related contact, email <a href="mailto:info@synergytechnofin.com">info@synergytechnofin.com</a>. Include the email address used for registration so the team can locate your record.</p>
         </details>
@@ -565,6 +565,7 @@
           <input type="hidden" name="audience" value="Delegate">
         </div>
         <label class="register-field"><span class="register-label-3">Organisation</span><input type="text" name="organisation" class="register-input"></label>
+        <label class="register-field"><span class="register-label-3">Country</span><select name="country" class="register-select" autocomplete="country-name" required></select></label>
         <label class="register-field"><span class="register-label-3">Category</span><select name="category" class="register-select" required></select></label>
         <div class="register-grid"><label class="register-field"><span class="register-label-3">Prefix</span><select name="prefix" class="register-select"><option value="Mr.">Mr.</option><option value="Ms.">Ms.</option><option value="Mrs.">Mrs.</option><option value="Other">Other</option></select></label><label class="register-field"><span class="register-label-3">Full name</span><input type="text" name="full_name" class="register-input"></label></div>
         <div class="register-grid"><label class="register-field"><span class="register-label-3">Designation</span><input type="text" name="designation" class="register-input"></label><label class="register-field"><span class="register-label-3">Mobile number</span><input type="tel" name="mobile" class="register-input"></label></div>

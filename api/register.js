@@ -10,7 +10,7 @@ const TEAM_EMAIL = 'info@synergytechnofin.com';
 
 const REGISTRATION_FIELDS = [
   'audience', 'prefix', 'full_name', 'designation', 'mobile', 'email',
-  'organisation', 'category', 'package', 'message', 'consent',
+  'organisation', 'country', 'category', 'package', 'message', 'consent',
 ];
 
 function clientIp(req) {

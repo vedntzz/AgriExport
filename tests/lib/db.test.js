@@ -24,12 +24,12 @@ it('connects using DATABASE_URL', async () => {
 });
 
 it('inserts values as parameters, never inside the SQL text', async () => {
-  await saveRegistration({ ...record, full_name: "O'Brien" });
+  await saveRegistration({ ...record, full_name: "O'Brien", country: 'Kenya' });
   const [sql, values] = query.mock.calls[0];
   expect(sql).toMatch(/^insert into registrations/);
   expect(sql).not.toContain('Brien');
   expect(sql.match(/\$\d+/g)).toHaveLength(values.length);
-  expect(values).toEqual(['Delegate', null, "O'Brien", null, null, null, null, null, null, null, true]);
+  expect(values).toEqual(['Delegate', null, "O'Brien", null, null, null, null, 'Kenya', null, null, null, true]);
 });
 
 it('returns the saved registration id for delivery logging', async () => {
