@@ -7,24 +7,27 @@
 [data-site].site [id] { scroll-margin-top: 66px; }
 [data-site].site :is(a, button, summary) { -webkit-tap-highlight-color: transparent; }
 
-/* Header: logo and sponsor link. The dock replaces the section links (js/mobile.js adds .has-dock) */
+/* Header: logo and sponsor link. The dock replaces the section links */
 [data-site].site .header-content { position: sticky; top: 0; }
 [data-site].site .header-content-2 { display: none; }
 [data-site].site .header-navigation { flex-wrap: nowrap !important; gap: 12px; padding: 10px 20px !important; background: #FFFFFF; -webkit-backdrop-filter: none; backdrop-filter: none; }
 [data-site].site header img.header-image { width: clamp(118px, 38vw, 148px) !important; }
 [data-site].site .header-content-3 { margin-left: auto; }
-[data-site].site.has-dock .header-links, [data-site].site.has-dock .header-content-3 .header-link-5 { display: none; }
-[data-site].site.has-dock .header-content-3 a[href="#sponsor"] { display: inline-flex !important; padding: 0 clamp(10px, 3.6vw, 16px); white-space: nowrap; }
+[data-site].site .header-links, [data-site].site .header-content-3 .header-link-5 { display: none; }
+[data-site].site .header-content-3 a[href="#sponsor"] { display: inline-flex !important; padding: 0 clamp(10px, 3.6vw, 16px); white-space: nowrap; }
 
-/* Dock: section links with a marker that follows the page, plus Register. It waits until the opening buttons have gone */
-.dock:not([hidden]) { position: fixed; z-index: 40; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); display: flex; width: max-content; max-width: calc(100vw - 24px); box-sizing: border-box; padding: 5px; border-radius: 16px; background: #101010; box-shadow: 0 14px 32px -12px rgba(16,16,16,0.55); translate: -50% 0; transition: translate 0.45s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s; }
-.dock.is-opening, .dock.is-away { translate: -50% 160%; visibility: hidden; transition: translate 0.35s ease-in, visibility 0s 0.35s; }
-.dock a { position: relative; display: flex; align-items: center; justify-content: center; min-height: 48px; box-sizing: border-box; padding: 0 clamp(9px, 2.9vw, 16px); border-radius: 11px; color: #FFFFFF; font-size: clamp(14px, 3.7vw, 15px); font-weight: 600; white-space: nowrap; }
+/* Dock: every section in a strip that follows the page, plus Register. It waits until the opening buttons have gone */
+.dock:not([hidden]) { position: fixed; z-index: 40; left: 12px; right: 12px; bottom: calc(14px + env(safe-area-inset-bottom)); display: flex; gap: 5px; max-width: 440px; margin: 0 auto; box-sizing: border-box; padding: 5px; border-radius: 16px; background: #101010; box-shadow: 0 14px 32px -12px rgba(16,16,16,0.55); transition: translate 0.6s cubic-bezier(0.3, 1.35, 0.5, 1), visibility 0s; }
+.dock.is-opening, .dock.is-away { translate: 0 160%; visibility: hidden; transition: translate 0.35s ease-in, visibility 0s 0.35s; }
+.dock-links { position: relative; display: flex; flex: 1 1 0; min-width: 0; box-sizing: border-box; padding: 0 24px 0 10px; overflow-x: auto; overscroll-behavior-x: contain; scroll-behavior: smooth; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12px, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(90deg, transparent, #000 12px, #000 calc(100% - 24px), transparent); }
+.dock-links::-webkit-scrollbar { display: none; }
+.dock a { position: relative; flex: none; display: flex; align-items: center; justify-content: center; min-height: 48px; box-sizing: border-box; padding: 0 13px; border-radius: 11px; color: #FFFFFF; font-size: 15px; font-weight: 600; white-space: nowrap; transition: scale 0.2s ease; }
 .dock a:hover { color: #FFFFFF; }
+.dock a:active { scale: 0.95; }
 .dock a:focus-visible { outline: 2px solid #9ED9C6; outline-offset: -3px; }
-.dock-marker { position: absolute; top: 5px; left: 0; width: var(--width, 0); height: 48px; border-radius: 11px; background: #146C5C; opacity: 0; translate: var(--left, 0) 0; transition: translate 0.45s cubic-bezier(0.16, 1, 0.3, 1), width 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease; }
+.dock-marker { position: absolute; top: 0; left: 0; width: var(--width, 0); height: 48px; border-radius: 11px; background: #146C5C; opacity: 0; translate: var(--left, 0) 0; transition: translate 0.5s cubic-bezier(0.16, 1, 0.3, 1), width 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease; }
 .dock-marker.is-on { opacity: 1; }
-.dock .dock-register { margin-left: 5px; background: #BC0A08; }
+.dock .dock-register { padding: 0 16px; background: #BC0A08; }
 
 /* Buttons and headings */
 [data-site].site :is(.hero-link, .hero-link-2, .why-register, .sponsor-enquire, .register-card) { min-height: 52px; font-size: 16px; }
@@ -120,10 +123,24 @@
 [data-site].site .footer-grid > :is(.footer-content-2, .footer-content-3) { grid-column: auto !important; gap: 0; }
 [data-site].site .footer-grid > :is(.footer-content-2, .footer-content-3) a { padding: 9px 0; font-size: 16px; }
 
-/* Smallest phones: only three links fit */
-@media (max-width: 359px) {
-  .dock a[href="#speakers"] { display: none; }
+/* Motion made for a phone. The photos are revealed by js/motion.js, since most start below the first screen */
+@media (prefers-reduced-motion: no-preference) {
+  [data-site].site :is(.hero-content-3, .hero-image) { animation: none; }
+  [data-site].site .hero-title { animation-duration: 1.15s; }
+  [data-site].site :is(.hero-event-name, .hero-event-details, .hero-text, .hero-content-2) { animation-duration: 0.95s; }
+  [data-site].site .hero-text { animation-delay: 0.28s; }
+  [data-site].site .hero-content-2 { animation-delay: 0.42s; }
+
+  /* Photos move inside their frames with the finger, down the page and across the cards */
+  @supports (animation-timeline: view()) {
+    @keyframes phone-pan-down { from { object-position: 50% 0; } to { object-position: 50% 100%; } }
+    @keyframes phone-pan-across { from { object-position: 0 50%; } to { object-position: 100% 50%; } }
+    [data-site].site .hero-image { animation: phone-pan-down linear both; animation-timeline: view(); }
+    [data-site].site :is(.hero-image-2, .about-photo) { animation: phone-pan-across linear both; animation-timeline: view(); }
+    [data-site].site .objectives-card > img { animation: phone-pan-across linear both; animation-timeline: view(inline); }
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .dock, .dock-marker { transition: none !important; }
+  .dock, .dock a, .dock-marker { transition: none !important; }
+  .dock-links { scroll-behavior: auto; }
 }

@@ -1,9 +1,12 @@
-const site = document.querySelector('[data-site]');
 const dock = document.querySelector('.dock');
-const marker = dock.querySelector('.dock-marker');
-const links = [...dock.querySelectorAll('a:not(.dock-register)')];
+const strip = dock.querySelector('.dock-links');
+const marker = strip.querySelector('.dock-marker');
+const links = [...strip.querySelectorAll('a')];
 
+// Slides the marker to the section's link and keeps that link in view.
+// A section without a link leaves the last one marked.
 function markSection(id) {
+  if (!links.some((link) => link.hash === `#${id}`)) return;
   for (const link of links) {
     const current = link.hash === `#${id}`;
     if (current) link.setAttribute('aria-current', 'true');
@@ -11,8 +14,9 @@ function markSection(id) {
     if (!current) continue;
     marker.style.setProperty('--left', `${link.offsetLeft}px`);
     marker.style.setProperty('--width', `${link.offsetWidth}px`);
+    strip.scrollLeft = link.offsetLeft - (strip.clientWidth - link.offsetWidth) / 2;
   }
-  marker.classList.toggle('is-on', links.some((link) => link.hash === `#${id}`));
+  marker.classList.add('is-on');
 }
 
 // Calls back with the watched elements that are on screen, whenever that changes.
@@ -28,7 +32,6 @@ function watch(selector, options, callback) {
 function bindDock() {
   if (!('IntersectionObserver' in window)) return;
   dock.hidden = false;
-  site.classList.add('has-dock');
   // The dock arrives once the opening buttons, which already offer Register, have scrolled away.
   watch('.hero-content-2 .hero-link', {}, (visible) => dock.classList.toggle('is-opening', visible.size > 0));
   // The dock leaves while the form or footer is on screen, so it never covers a field.
