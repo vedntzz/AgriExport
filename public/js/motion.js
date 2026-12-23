@@ -1,12 +1,11 @@
 const EASE = 'cubic-bezier(0.16, 1, 0.3, 1)';
 const MAX_STAGGER_STEPS = 4;
 
-// A phone shows less at once and moves faster under a thumb, so its reveals
-// start higher up the screen, travel further and take longer.
+// A phone shows less at once, so its reveals start higher up the screen.
 const isPhone = window.matchMedia('(max-width: 640px)').matches;
 const PACE = isPhone
-  ? { stagger: 90, stretch: 1.35, rise: '0 48px', startLine: '-13%' }
-  : { stagger: 55, stretch: 1.1, rise: '0 28px', startLine: '-8%' };
+  ? { stagger: 60, stretch: 1.2, startLine: '-12%' }
+  : { stagger: 55, stretch: 1.1, startLine: '-8%' };
 
 const EFFECTS = {
   title: {
@@ -25,13 +24,10 @@ const EFFECTS = {
   rise: {
     selector: '.hero-section-2, .hero-grid-3 > div, .hero-content-20, .hero-grid-6 > div, .about-lead, .about-photo, .about-block, .objectives-text, .objectives-card, .objectives-text-2, .sessions-text, [data-agenda] > div, .speaker-announcement, .speakers-text, .who-label, .hero-content-31, .sponsor-grid-2 > div, .organisers-grid > div, .faq-column > *, .register-text, .registration-guidance, .register-form',
     duration: 700,
-    frames: [{ opacity: 0, translate: PACE.rise }, { opacity: 1, translate: '0 0' }],
+    frames: [{ opacity: 0, translate: '0 28px' }, { opacity: 1, translate: '0 0' }],
   },
 };
 
-const WIPE = [{ clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0 0 0 0)' }];
-const SETTLE = [{ scale: 1.25 }, { scale: 1 }];
-const SLIDE = [{ opacity: 0, translate: '72px 0' }, { opacity: 1, translate: '0 0' }];
 const PHONE_PHOTOS = '.hero-content-3, .hero-section-2, .about-photo';
 
 const COUNTERS = '.hero-content-24, .hero-content-29';
@@ -53,24 +49,15 @@ function countUp(element, delay) {
 }
 
 function play(element, frames, duration, delay = 0) {
-  return element.animate(frames, { duration: duration * PACE.stretch, delay, easing: EASE, fill: 'backwards' });
+  element.animate(frames, { duration: duration * PACE.stretch, delay, easing: EASE, fill: 'backwards' });
 }
 
-// The photo is uncovered from below while it settles back into its frame.
+// The photo fades in while it settles into its frame.
 function revealPhoto(element) {
   element.classList.remove('motion-wait');
-  play(element, WIPE, 950);
+  play(element, [{ opacity: 0 }, { opacity: 1 }], 700);
   const image = element.querySelector('img');
-  if (image) play(image, SETTLE, 1300);
-}
-
-// Cards in a swipe row arrive together from the side they are swiped from.
-// Snapping waits for them, or the row would settle on a card that is still moving.
-function revealRow(row) {
-  row.classList.remove('motion-wait');
-  row.style.scrollSnapType = 'none';
-  const cards = [...row.children].map((card, index) => play(card, SLIDE, 800, Math.min(index, MAX_STAGGER_STEPS) * PACE.stagger));
-  Promise.allSettled(cards.map((card) => card.finished)).then(() => { row.style.scrollSnapType = ''; });
+  if (image) play(image, [{ scale: 1.06 }, { scale: 1 }], 1200);
 }
 
 function reveal(element, effect, step) {
@@ -78,7 +65,7 @@ function reveal(element, effect, step) {
   element.classList.remove('motion-wait');
   play(element, effect.frames, effect.duration, delay);
   const counter = element.querySelector(COUNTERS);
-  if (counter) countUp(counter, delay);
+  if (counter && !isPhone) countUp(counter, delay);
 }
 
 function collectTargets() {
@@ -86,12 +73,15 @@ function collectTargets() {
   const fold = window.innerHeight;
   for (const effect of Object.values(EFFECTS)) {
     for (const element of document.querySelectorAll(effect.selector)) {
+      // Cards in a swipe row arrive together, so none is blank when swiped to.
       const row = element.parentElement;
       const swipes = window.getComputedStyle(row).overflowX === 'auto';
       const target = swipes ? row : element;
       const box = target.getBoundingClientRect();
       if (box.height > 0 && box.top >= fold) {
-        targets.set(target, swipes ? revealRow : (node, step) => reveal(node, effect, step));
+        // Phones use one movement throughout.
+        const chosen = isPhone ? EFFECTS.rise : effect;
+        targets.set(target, (node, step) => reveal(node, chosen, step));
       }
     }
   }
