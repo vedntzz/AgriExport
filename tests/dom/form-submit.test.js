@@ -145,3 +145,12 @@ it('explains email failure after a successful registration without inviting dupl
   expect(document.querySelector('#register [role="status"]').textContent).toContain('registration is saved');
   expect(document.querySelector('#register [role="status"]').textContent).toContain('could not send');
 });
+
+it('scrolls to the thank-you message, which replaces a much taller form', async () => {
+  const scrollIntoView = vi.fn();
+  window.HTMLElement.prototype.scrollIntoView = scrollIntoView;
+  submitForm();
+  await vi.waitFor(() => expect(scrollIntoView).toHaveBeenCalledTimes(1));
+  expect(scrollIntoView.mock.instances[0].getAttribute('role')).toBe('status');
+  delete window.HTMLElement.prototype.scrollIntoView;
+});
