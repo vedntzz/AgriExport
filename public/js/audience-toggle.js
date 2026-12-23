@@ -50,12 +50,20 @@ function bindAudienceOptions(form) {
     button.addEventListener('click', () => selectAudience(form, button.dataset.audience)));
 }
 
+function bindPackageLinks(form) {
+  document.querySelectorAll('[data-sponsor-package]').forEach((link) => link.addEventListener('click', () => {
+    selectAudience(form, 'Sponsor');
+    form.querySelector('select[name="package"]').value = link.dataset.sponsorPackage;
+  }));
+}
+
 function initializeAudienceToggle() {
   const form = document.querySelector('#register form');
   if (!form) return;
   renderRegistrationOptions(form);
   selectAudience(form, 'Delegate');
   bindAudienceOptions(form);
+  bindPackageLinks(form);
 }
 
 initializeAudienceToggle();

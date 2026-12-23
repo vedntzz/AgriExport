@@ -75,6 +75,14 @@ it('switches back to Delegate', () => {
   expect(new FormData(form).getAll('audience')).toEqual(['Delegate']);
 });
 
+it.each(['Platinum', 'Diamond', 'Gold', 'Silver'])('opens a sponsor enquiry with %s selected from its package card', (name) => {
+  const link = document.querySelector(`#sponsor [data-sponsor-package="${name}"]`);
+  expect(link.getAttribute('href')).toBe('#register');
+  link.click();
+  expectActiveAudience('Sponsor', true);
+  expect(form.querySelector('select[name="package"]').value).toBe(name);
+});
+
 it('uses the default delegate submit label', () => {
   expect(form.querySelector('[type="submit"]').textContent).toBe('Register as delegate');
 });
