@@ -417,8 +417,8 @@ it('explains the delegate confirmation and sponsorship follow-up beside the form
 
 it('answers common visitor questions with native expandable FAQ items', () => {
   const faq = pageDocument().querySelector('#faq');
-  expect(faq?.querySelectorAll('details')).toHaveLength(9);
-  expect(faq?.querySelectorAll('details > summary')).toHaveLength(9);
+  expect(faq?.querySelectorAll('details')).toHaveLength(10);
+  expect(faq?.querySelectorAll('details > summary')).toHaveLength(10);
   expect(faq?.textContent).toContain('26–27 February 2027');
   expect(faq?.textContent).toContain('For delegate fees and attendance arrangements, contact the organising team');
 });
