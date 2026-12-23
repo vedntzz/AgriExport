@@ -1,0 +1,45 @@
+import { readFileSync } from 'node:fs';
+import { JSDOM } from 'jsdom';
+import { expect, it, vi } from 'vitest';
+
+const read = path => readFileSync(new URL(`../../public/${path}`, import.meta.url), 'utf8');
+
+function runMotion({ reduce = false, supported = true } = {}) {
+  const { window } = new JSDOM(read('index.html'), { runScripts: 'outside-only', pretendToBeVisual: true });
+  let notify;
+  const observed = new Set();
+  window.matchMedia = () => ({ matches: reduce });
+  window.Element.prototype.getBoundingClientRect = () => ({ top: 5000, height: 100 });
+  if (supported) {
+    window.Element.prototype.animate = vi.fn();
+    window.IntersectionObserver = class {
+      constructor(callback) { notify = callback; }
+      observe(element) { observed.add(element); }
+      unobserve(element) { observed.delete(element); }
+    };
+  }
+  window.eval(read('js/motion.js'));
+  return { document: window.document, observed, show: elements => notify(elements.map(target => ({ target, isIntersecting: true }))) };
+}
+
+it('loads the motion files last and keeps the page usable without them', () => {
+  const document = new JSDOM(read('index.html')).window.document;
+  const styles = [...document.querySelectorAll('link[rel="stylesheet"]')].map(link => link.getAttribute('href'));
+  expect(styles.at(-1)).toBe('css/motion.css?v=1');
+  expect(document.querySelector('script[src="js/motion.js"]').type).toBe('module');
+  expect(document.querySelector('.motion-wait')).toBeNull();
+});
+
+it.each([{ reduce: true }, { supported: false }])('hides nothing when motion is unwanted or unsupported: %o', options => {
+  expect(runMotion(options).document.querySelector('.motion-wait')).toBeNull();
+});
+
+it('hides content below the fold only until it is reached', () => {
+  const { document, observed, show } = runMotion();
+  const waiting = [...document.querySelectorAll('.motion-wait')];
+  expect(waiting.length).toBeGreaterThan(30);
+  expect(waiting.every(element => observed.has(element))).toBe(true);
+  show(waiting);
+  expect(document.querySelector('.motion-wait')).toBeNull();
+  expect(observed.size).toBe(0);
+});
