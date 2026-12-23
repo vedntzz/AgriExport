@@ -4,11 +4,11 @@ import { expect, it, vi } from 'vitest';
 
 const read = path => readFileSync(new URL(`../../public/${path}`, import.meta.url), 'utf8');
 
-function runMotion({ reduce = false, supported = true } = {}) {
+function runMotion({ reduce = false, phone = false, supported = true } = {}) {
   const { window } = new JSDOM(read('index.html'), { runScripts: 'outside-only', pretendToBeVisual: true });
   let notify;
   const observed = new Set();
-  window.matchMedia = () => ({ matches: reduce });
+  window.matchMedia = query => ({ matches: query.includes('reduce') ? reduce : phone });
   window.Element.prototype.getBoundingClientRect = () => ({ top: 5000, height: 100 });
   if (supported) {
     window.Element.prototype.animate = vi.fn();
@@ -25,8 +25,8 @@ function runMotion({ reduce = false, supported = true } = {}) {
 it('loads the motion files last and keeps the page usable without them', () => {
   const document = new JSDOM(read('index.html')).window.document;
   const styles = [...document.querySelectorAll('link[rel="stylesheet"]')].map(link => link.getAttribute('href'));
-  expect(styles.at(-1)).toBe('css/motion.css?v=2');
-  expect(document.querySelector('script[src="js/motion.js?v=2"]').type).toBe('module');
+  expect(styles.at(-1)).toBe('css/motion.css?v=3');
+  expect(document.querySelector('script[src="js/motion.js?v=3"]').type).toBe('module');
   expect(document.querySelector('.motion-wait')).toBeNull();
 });
 
@@ -34,8 +34,8 @@ it.each([{ reduce: true }, { supported: false }])('hides nothing when motion is 
   expect(runMotion(options).document.querySelector('.motion-wait')).toBeNull();
 });
 
-it('hides content below the fold only until it is reached', () => {
-  const { document, observed, show } = runMotion();
+it.each([{ phone: false }, { phone: true }])('hides content below the fold only until it is reached: %o', options => {
+  const { document, observed, show } = runMotion(options);
   const waiting = [...document.querySelectorAll('.motion-wait')];
   expect(waiting.length).toBeGreaterThan(30);
   expect(waiting.every(element => observed.has(element))).toBe(true);

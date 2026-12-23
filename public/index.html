@@ -78,16 +78,18 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-narrow-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/base.css?v=38">
 <link rel="stylesheet" href="css/layout.css?v=39">
 <link rel="stylesheet" href="css/sections.css?v=40">
 <link rel="stylesheet" href="css/form.css?v=41">
 <link rel="stylesheet" href="css/refine.css?v=8">
-<link rel="stylesheet" href="css/mobile.css?v=2" media="(max-width: 640px)">
-<link rel="stylesheet" href="css/motion.css?v=2">
+<link rel="stylesheet" href="css/mobile.css?v=3" media="(max-width: 640px)">
+<link rel="stylesheet" href="css/motion.css?v=3">
 <script src="js/carousel.js" defer></script>
 <script src="js/mobile.js" type="module"></script>
-<script src="js/motion.js?v=2" type="module"></script>
+<script src="js/motion.js?v=3" type="module"></script>
 <script src="js/audience-toggle.js" type="module" defer></script>
 <script src="js/form-submit.js" type="module"></script>
 </head>
@@ -605,11 +607,19 @@
       <div class="footer-content-4">+91-11-41669393<br>info@synergytechnofin.com<br>© 2027</div>
     </footer>
 
-    <nav class="dock is-opening" aria-label="Quick links" hidden>
-      <span class="dock-marker" aria-hidden="true"></span>
-      <a href="#objectives">Focus</a>
-      <a href="#programme">Programme</a>
-      <a href="#speakers">Speakers</a>
+    <nav class="dock is-opening" aria-label="Sections" hidden>
+      <div class="dock-links">
+        <span class="dock-marker" aria-hidden="true"></span>
+        <a href="#about">About</a>
+        <a href="#objectives">Focus areas</a>
+        <a href="#programme">Programme</a>
+        <a href="#speakers">Speakers</a>
+        <a href="#who">Who attends</a>
+        <a href="#gallery">Last event</a>
+        <a href="#sponsor">Sponsorship</a>
+        <a href="#organisers">Organisers</a>
+        <a href="#faq">FAQs</a>
+      </div>
       <a href="#register" class="dock-register">Register</a>
     </nav>
 </div>

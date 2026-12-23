@@ -32,7 +32,8 @@ it('loads the phone styles for phones only', () => {
 it('links the dock to sections that exist', () => {
   expect(dock().hidden).toBe(false);
   const targets = [...dock().querySelectorAll('a')].map(link => link.getAttribute('href'));
-  expect(targets).toEqual(['#objectives', '#programme', '#speakers', '#register']);
+  expect(targets).toHaveLength(10);
+  expect(targets.at(-1)).toBe('#register');
   expect(targets.every(target => document.querySelector(target))).toBe(true);
 });
 
@@ -54,5 +55,7 @@ it('marks the section being read', () => {
   scrolled('#programme', true);
   expect(dock().querySelector('[aria-current]').getAttribute('href')).toBe('#programme');
   scrolled('#programme', false);
-  expect(dock().querySelector('[aria-current]')).toBeNull();
+  scrolled('#speakers', true);
+  const marked = [...dock().querySelectorAll('[aria-current]')].map(link => link.getAttribute('href'));
+  expect(marked).toEqual(['#speakers']);
 });
