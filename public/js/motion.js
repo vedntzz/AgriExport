@@ -54,8 +54,12 @@ function collectTargets() {
   const fold = window.innerHeight;
   for (const effect of Object.values(EFFECTS)) {
     for (const element of document.querySelectorAll(effect.selector)) {
-      const box = element.getBoundingClientRect();
-      if (box.height > 0 && box.top >= fold) targets.set(element, effect);
+      // Cards in a swipe row arrive together, so none is blank when swiped to.
+      const row = element.parentElement;
+      const swipes = window.getComputedStyle(row).overflowX === 'auto';
+      const target = swipes ? row : element;
+      const box = target.getBoundingClientRect();
+      if (box.height > 0 && box.top >= fold) targets.set(target, swipes ? EFFECTS.rise : effect);
     }
   }
   return targets;

@@ -82,9 +82,11 @@
 <link rel="stylesheet" href="css/layout.css?v=39">
 <link rel="stylesheet" href="css/sections.css?v=40">
 <link rel="stylesheet" href="css/form.css?v=41">
-<link rel="stylesheet" href="css/refine.css?v=7">
+<link rel="stylesheet" href="css/refine.css?v=8">
+<link rel="stylesheet" href="css/mobile.css?v=1" media="(max-width: 640px)">
 <link rel="stylesheet" href="css/motion.css?v=2">
 <script src="js/carousel.js" defer></script>
+<script src="js/mobile.js" type="module"></script>
 <script src="js/motion.js?v=2" type="module"></script>
 <script src="js/audience-toggle.js" type="module" defer></script>
 <script src="js/form-submit.js" type="module"></script>
@@ -97,8 +99,8 @@
         <span class="header-label"><a href="tel:+911141669393" class="header-link">+91-11-41669393</a><a href="mailto:info@synergytechnofin.com" class="header-link">info@synergytechnofin.com</a></span>
       </div>
       <header class="header-navigation">
-        <a href="#top" class="header-link-2"><img src="assets/logo/logo-mark.png" alt="AgriXport India 2027" class="header-image" width="890" height="254"></a>
-        <nav class="header-links">
+        <a href="#top" class="header-link-2"><img src="assets/logo/logo-mark.png" srcset="assets/logo/logo-mark-500.webp 500w, assets/logo/logo-mark.png 890w" sizes="240px" alt="AgriXport India 2027" class="header-image" width="890" height="254"></a>
+        <nav class="header-links" id="site-menu">
           <a href="#objectives" class="header-link-3">Focus areas</a>
           <a href="#programme" class="header-link-3">Programme</a>
           <a href="#speakers" class="header-link-3">Speakers</a>
@@ -106,11 +108,17 @@
           <a href="#sponsor" class="header-link-3">Sponsorship</a>
           <a hidden href="#partners" class="header-link-3">Partners</a>
           <a href="#organisers" class="header-link-3">Organisers</a>
+          <div class="menu-extra" hidden>
+            <p><a href="tel:+911141669393">+91-11-41669393</a><a href="mailto:info@synergytechnofin.com">info@synergytechnofin.com</a></p>
+            <a href="#register" class="hero-link">Register as a delegate</a>
+            <a href="#sponsor" class="hero-link-2">Become a sponsor</a>
+          </div>
         </nav>
         <div class="header-content-3">
           <a href="#sponsor" class="header-link-4">Become a sponsor</a>
           <a href="#register" class="header-link-5">Register</a>
         </div>
+        <button type="button" class="menu-toggle" aria-controls="site-menu" aria-expanded="false" aria-label="Open menu" hidden><span></span></button>
       </header>
     </div>
 
@@ -143,7 +151,7 @@
           </div>
         </div>
         <div class="hero-content-3">
-          <img src="assets/produce-market.jpg" alt="Crates of grapes, oranges and apples at a produce market" class="hero-image" width="1325" height="1600" fetchpriority="high">
+          <img src="assets/produce-market.jpg" srcset="assets/produce-market-900.webp 900w, assets/produce-market.jpg 1325w" sizes="(max-width: 640px) 300px, (max-width: 900px) 100vw, 45vw" alt="Crates of grapes, oranges and apples at a produce market" class="hero-image" width="1325" height="1600" fetchpriority="high">
           <div class="hero-content-4">
             <div class="hero-content-5">Fresh &amp; processed horticulture</div>
             <div class="hero-content-6">Fourteen export categories on the sourcing floor</div>
@@ -183,7 +191,7 @@
 
     <!-- full-bleed origin band -->
     <section class="hero-section-2">
-      <img src="assets/watermelon-cargo.jpg" alt="Aerial view of a cargo boat loaded with watermelons" class="hero-image-2" width="1600" height="1018" loading="lazy" decoding="async">
+      <img src="assets/watermelon-cargo.jpg" srcset="assets/watermelon-cargo-900.webp 900w, assets/watermelon-cargo.jpg 1600w" sizes="(max-width: 640px) 300px, 100vw" alt="Aerial view of a cargo boat loaded with watermelons" class="hero-image-2" width="1600" height="1018" loading="lazy" decoding="async">
       <div class="hero-content-17">
         <div class="hero-content-18">Export logistics</div>
         <div class="hero-content-19">India as a preferred sourcing destination for agricultural products</div>
@@ -211,7 +219,7 @@
       <div class="about-copy">
         <p class="about-lead">AgriXport India 2027 is a two-day conference on India's agricultural exports, held on 26–27 February 2027 in Pune, Maharashtra.</p>
       </div>
-      <img src="assets/indian-produce-wide.jpg" alt="Mangoes, chillies, bitter gourd, okra and other fresh produce" class="about-photo" width="1400" height="900" loading="lazy" decoding="async">
+      <img src="assets/indian-produce-wide.jpg" srcset="assets/indian-produce-wide-900.webp 900w, assets/indian-produce-wide.jpg 1400w" sizes="(max-width: 640px) 300px, (max-width: 900px) 100vw, 45vw" alt="Mangoes, chillies, bitter gourd, okra and other fresh produce" class="about-photo" width="1400" height="900" loading="lazy" decoding="async">
       <div class="about-blocks">
         <div class="about-block"><h3>Who it brings together</h3><p>To shape the future of India's agricultural exports:</p><ul><li>Policymakers and industry leaders</li><li>Exporters</li><li>International buyers</li><li>Technology providers</li><li>Financial institutions</li><li>Certification and quality assurance bodies</li></ul></div>
         <div class="about-block"><h3>What it will explore</h3><p>As global markets place increasing emphasis on food safety, quality assurance, traceability and sustainability, how India can:</p><ul><li>Strengthen its export competitiveness</li><li>Build trusted value chains</li><li>Position itself as a preferred sourcing destination for agricultural products</li></ul></div>
@@ -227,35 +235,35 @@
         </div>
         <div class="objectives-grid-2">
         <div class="objectives-card">
-          <img src="assets/export-container-ship.jpg" alt="Container ship carrying export cargo" class="objectives-image" width="1280" height="1600" loading="lazy" decoding="async">
+          <img src="assets/export-container-ship.jpg" srcset="assets/export-container-ship-900.webp 900w, assets/export-container-ship.jpg 1280w" sizes="(max-width: 640px) 300px, 50vw" alt="Container ship carrying export cargo" class="objectives-image" width="1280" height="1600" loading="lazy" decoding="async">
           <div class="objectives-content-2">
           <div class="objectives-content-3"><span class="objectives-label-2">Focus 01</span><span class="objectives-label-3"></span></div>
           <h3 class="objectives-subheading">Global Trade Shifts &amp; Emerging Export Opportunities</h3>
           </div>
         </div>
         <div class="objectives-card">
-          <img src="assets/produce-market.jpg" alt="Crates of grapes, oranges and apples at a produce market" class="objectives-image-2" width="1325" height="1600" loading="lazy" decoding="async">
+          <img src="assets/produce-market.jpg" srcset="assets/produce-market-900.webp 900w, assets/produce-market.jpg 1325w" sizes="(max-width: 640px) 300px, 50vw" alt="Crates of grapes, oranges and apples at a produce market" class="objectives-image-2" width="1325" height="1600" loading="lazy" decoding="async">
           <div class="objectives-content-2">
           <div class="objectives-content-3"><span class="objectives-label-2">Focus 02</span><span class="objectives-label-4"></span></div>
           <h3 class="objectives-subheading">Buyer Expectations and Market Access</h3>
           </div>
         </div>
         <div class="objectives-card">
-          <img src="assets/fresh-vegetables.jpg" alt="Fresh tomatoes, chillies and garlic" class="objectives-image-3" width="1600" height="963" loading="lazy" decoding="async">
+          <img src="assets/fresh-vegetables.jpg" srcset="assets/fresh-vegetables-900.webp 900w, assets/fresh-vegetables.jpg 1600w" sizes="(max-width: 640px) 300px, 50vw" alt="Fresh tomatoes, chillies and garlic" class="objectives-image-3" width="1600" height="963" loading="lazy" decoding="async">
           <div class="objectives-content-2">
           <div class="objectives-content-3"><span class="objectives-label-2">Focus 03</span><span class="objectives-label-3"></span></div>
           <h3 class="objectives-subheading">Quality, Safety and Traceability</h3>
           </div>
         </div>
         <div class="objectives-card">
-          <img src="assets/produce-processing.jpg" alt="Quality sorting of produce on a processing line" class="objectives-image-4" width="1600" height="900" loading="lazy" decoding="async">
+          <img src="assets/produce-processing.jpg" srcset="assets/produce-processing-900.webp 900w, assets/produce-processing.jpg 1600w" sizes="(max-width: 640px) 300px, 50vw" alt="Quality sorting of produce on a processing line" class="objectives-image-4" width="1600" height="900" loading="lazy" decoding="async">
           <div class="objectives-content-2">
           <div class="objectives-content-3"><span class="objectives-label-2">Focus 04</span><span class="objectives-label-4"></span></div>
           <h3 class="objectives-subheading">Certification and Export Readiness</h3>
           </div>
         </div>
         <div class="objectives-card">
-          <img src="assets/punjab-farmland.jpg" alt="Aerial view of farmland in Punjab" class="objectives-image-5" width="1600" height="900" loading="lazy" decoding="async">
+          <img src="assets/punjab-farmland.jpg" srcset="assets/punjab-farmland-900.webp 900w, assets/punjab-farmland.jpg 1600w" sizes="(max-width: 640px) 300px, 50vw" alt="Aerial view of farmland in Punjab" class="objectives-image-5" width="1600" height="900" loading="lazy" decoding="async">
           <div class="objectives-content-2">
           <div class="objectives-content-3"><span class="objectives-label-2">Focus 05</span><span class="objectives-label-3"></span></div>
           <h3 class="objectives-subheading">Technology &amp; Digital Innovation</h3>
@@ -401,31 +409,31 @@
       </div>
       <div data-gallery="" class="gallery-grid-2">
         <figure class="gallery-figure">
-          <img src="assets/event-delegates.jpg" alt="Group photograph of delegates and speakers" class="gallery-card" loading="lazy" decoding="async" width="1600" height="1066">
+          <img src="assets/event-delegates.jpg" srcset="assets/event-delegates-900.webp 900w, assets/event-delegates.jpg 1600w" sizes="(max-width: 640px) 300px, (max-width: 900px) 100vw, 45vw" alt="Group photograph of delegates and speakers" class="gallery-card" loading="lazy" decoding="async" width="1600" height="1066">
           <figcaption class="gallery-figcaption">Delegates</figcaption>
         </figure>
         <figure class="gallery-figure-2">
-          <img src="assets/event-inaugural-ceremony.jpg" alt="Lamp lighting at the inaugural ceremony" class="gallery-card-2" loading="lazy" decoding="async" width="1600" height="1066">
+          <img src="assets/event-inaugural-ceremony.jpg" srcset="assets/event-inaugural-ceremony-900.webp 900w, assets/event-inaugural-ceremony.jpg 1600w" sizes="(max-width: 640px) 300px, (max-width: 900px) 100vw, 45vw" alt="Lamp lighting at the inaugural ceremony" class="gallery-card-2" loading="lazy" decoding="async" width="1600" height="1066">
           <figcaption class="gallery-figcaption">Inaugural ceremony</figcaption>
         </figure>
         <figure class="gallery-figure-3">
-          <img src="assets/event-technical-session.jpg" alt="Technical session panel on stage" class="gallery-card-3" loading="lazy" decoding="async" width="1600" height="1066">
+          <img src="assets/event-technical-session.jpg" srcset="assets/event-technical-session-900.webp 900w, assets/event-technical-session.jpg 1600w" sizes="(max-width: 640px) 300px, 50vw" alt="Technical session panel on stage" class="gallery-card-3" loading="lazy" decoding="async" width="1600" height="1066">
           <figcaption class="gallery-figcaption">Technical session</figcaption>
         </figure>
         <figure class="gallery-figure-3">
-          <img src="assets/event-audience-question.jpg" alt="Delegate asking a question from the audience" class="gallery-card-4" loading="lazy" decoding="async" width="1600" height="1066">
+          <img src="assets/event-audience-question.jpg" srcset="assets/event-audience-question-900.webp 900w, assets/event-audience-question.jpg 1600w" sizes="(max-width: 640px) 300px, 50vw" alt="Delegate asking a question from the audience" class="gallery-card-4" loading="lazy" decoding="async" width="1600" height="1066">
           <figcaption class="gallery-figcaption">Audience Q&amp;A</figcaption>
         </figure>
         <figure class="gallery-figure-2">
-          <img src="assets/event-panel-discussion.jpg" alt="Panel discussion on stage" class="gallery-card-5" loading="lazy" decoding="async" width="1600" height="1066">
+          <img src="assets/event-panel-discussion.jpg" srcset="assets/event-panel-discussion-900.webp 900w, assets/event-panel-discussion.jpg 1600w" sizes="(max-width: 640px) 300px, (max-width: 900px) 100vw, 45vw" alt="Panel discussion on stage" class="gallery-card-5" loading="lazy" decoding="async" width="1600" height="1066">
           <figcaption class="gallery-figcaption">Panel discussion</figcaption>
         </figure>
         <figure class="gallery-figure-3">
-          <img src="assets/event-keynote.jpg" alt="Speaker addressing delegates from the podium" class="gallery-card-6" loading="lazy" decoding="async" width="1600" height="1066">
+          <img src="assets/event-keynote.jpg" srcset="assets/event-keynote-900.webp 900w, assets/event-keynote.jpg 1600w" sizes="(max-width: 640px) 300px, 50vw" alt="Speaker addressing delegates from the podium" class="gallery-card-6" loading="lazy" decoding="async" width="1600" height="1066">
           <figcaption class="gallery-figcaption">Keynote</figcaption>
         </figure>
         <figure class="gallery-figure-3">
-          <img src="assets/event-keynote-2.jpg" alt="Speaker presenting at the podium" class="gallery-card-7" loading="lazy" decoding="async" width="1600" height="1066">
+          <img src="assets/event-keynote-2.jpg" srcset="assets/event-keynote-2-900.webp 900w, assets/event-keynote-2.jpg 1600w" sizes="(max-width: 640px) 300px, 50vw" alt="Speaker presenting at the podium" class="gallery-card-7" loading="lazy" decoding="async" width="1600" height="1066">
           <figcaption class="gallery-figcaption">Keynote</figcaption>
         </figure>
       </div>
@@ -577,12 +585,12 @@
           </div>
           <input type="hidden" name="audience" value="Delegate">
         </div>
-        <label class="register-field"><span class="register-label-3">Organisation</span><input type="text" name="organisation" class="register-input"></label>
+        <label class="register-field"><span class="register-label-3">Organisation</span><input type="text" name="organisation" autocomplete="organization" class="register-input"></label>
         <label class="register-field"><span class="register-label-3">Country</span><select name="country" class="register-select" autocomplete="country-name" required></select></label>
         <label class="register-field"><span class="register-label-3">Category</span><select name="category" class="register-select" required></select></label>
-        <div class="register-grid"><label class="register-field"><span class="register-label-3">Prefix</span><select name="prefix" class="register-select"><option value="Mr.">Mr.</option><option value="Ms.">Ms.</option><option value="Mrs.">Mrs.</option><option value="Other">Other</option></select></label><label class="register-field"><span class="register-label-3">Full name</span><input type="text" name="full_name" class="register-input"></label></div>
-        <div class="register-grid"><label class="register-field"><span class="register-label-3">Designation</span><input type="text" name="designation" class="register-input"></label><label class="register-field"><span class="register-label-3">Mobile number</span><input type="tel" name="mobile" class="register-input"></label></div>
-        <label class="register-field"><span class="register-label-3">Email address</span><input type="email" name="email" class="register-input"></label>
+        <div class="register-grid"><label class="register-field"><span class="register-label-3">Prefix</span><select name="prefix" class="register-select"><option value="Mr.">Mr.</option><option value="Ms.">Ms.</option><option value="Mrs.">Mrs.</option><option value="Other">Other</option></select></label><label class="register-field"><span class="register-label-3">Full name</span><input type="text" name="full_name" autocomplete="name" autocapitalize="words" class="register-input"></label></div>
+        <div class="register-grid"><label class="register-field"><span class="register-label-3">Designation</span><input type="text" name="designation" autocomplete="organization-title" class="register-input"></label><label class="register-field"><span class="register-label-3">Mobile number</span><input type="tel" name="mobile" autocomplete="tel" class="register-input"></label></div>
+        <label class="register-field"><span class="register-label-3">Email address</span><input type="email" name="email" autocomplete="email" autocapitalize="off" spellcheck="false" class="register-input"></label>
         <div hidden="" data-sponsor-fields="">
         <label class="register-field"><span class="register-label-3">Package of interest</span><select name="package" class="register-select"></select></label>
         </div>
@@ -597,11 +605,16 @@
     </section>
 
     <footer class="footer-grid">
-      <div class="footer-content"><img src="assets/logo/logo-mark.png" alt="AgriXport India 2027" class="footer-image" width="890" height="254" loading="lazy" decoding="async"><p class="footer-text">Building Global Trust: Safe Food, Global Reach. 26–27 February 2027. Convened by <a href="https://www.synergytechnofin.com" target="_blank" rel="noopener" class="footer-link">Synergy Technofin</a>.</p></div>
+      <div class="footer-content"><img src="assets/logo/logo-mark.png" srcset="assets/logo/logo-mark-500.webp 500w, assets/logo/logo-mark.png 890w" sizes="240px" alt="AgriXport India 2027" class="footer-image" width="890" height="254" loading="lazy" decoding="async"><p class="footer-text">Building Global Trust: Safe Food, Global Reach. 26–27 February 2027. Convened by <a href="https://www.synergytechnofin.com" target="_blank" rel="noopener" class="footer-link">Synergy Technofin</a>.</p></div>
       <div class="footer-content-2"><a href="#objectives">Focus areas</a><a href="#programme">Programme</a><a href="#who">Who attends</a><a href="#faq">FAQs</a><a href="#privacy">Privacy</a></div>
       <div class="footer-content-3"><a href="#speakers">Speakers</a><a href="#sponsor">Sponsorship</a><a hidden href="#partners">Partners</a><a href="#organisers">Organisers</a><a href="#register">Register</a></div>
       <div class="footer-content-4">+91-11-41669393<br>info@synergytechnofin.com<br>© 2027</div>
     </footer>
+
+    <div class="mobile-bar" hidden>
+      <p><strong>26–27 February 2027</strong>Pune, Maharashtra</p>
+      <a href="#register" class="hero-link">Register</a>
+    </div>
 </div>
 </body>
 </html>
