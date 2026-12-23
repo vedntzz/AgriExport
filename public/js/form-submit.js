@@ -13,6 +13,7 @@ function showThankYou(form, emailSent) {
   const message = document.createElement('div');
   message.className = 'register-form';
   message.setAttribute('role', 'status');
+  message.style.alignSelf = 'start';
   message.textContent = emailSent === false ? 'Thank you. Your registration is saved, but we could not send your confirmation email. Please contact info@synergytechnofin.com if you need assistance.' : 'Thank you. We have received your details, and a confirmation email is on its way. If it does not arrive, please check your spam folder.';
   form.replaceWith(message);
   message.scrollIntoView?.({ block: 'center' });
