@@ -51,6 +51,22 @@ it('moves the dock away while the form is on screen', () => {
   expect(dock().classList.contains('is-away')).toBe(false);
 });
 
+it('opens into all sections and closes after a choice, a tap outside or Escape', () => {
+  const button = dock().querySelector('.dock-current');
+  const isOpen = () => dock().classList.contains('is-open') && button.getAttribute('aria-expanded') === 'true';
+  const closers = [
+    () => dock().querySelector('a[href="#faq"]').click(),
+    () => document.body.dispatchEvent(new window.Event('pointerdown', { bubbles: true })),
+    () => document.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Escape' })),
+  ];
+  for (const close of closers) {
+    button.click();
+    expect(isOpen()).toBe(true);
+    close();
+    expect(isOpen()).toBe(false);
+  }
+});
+
 it('marks the section being read', () => {
   scrolled('#programme', true);
   expect(dock().querySelector('[aria-current]').getAttribute('href')).toBe('#programme');
@@ -58,4 +74,5 @@ it('marks the section being read', () => {
   scrolled('#speakers', true);
   const marked = [...dock().querySelectorAll('[aria-current]')].map(link => link.getAttribute('href'));
   expect(marked).toEqual(['#speakers']);
+  expect(dock().querySelector('.dock-current').textContent).toBe('Speakers');
 });

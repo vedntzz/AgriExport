@@ -85,7 +85,7 @@
 <link rel="stylesheet" href="css/sections.css?v=40">
 <link rel="stylesheet" href="css/form.css?v=41">
 <link rel="stylesheet" href="css/refine.css?v=8">
-<link rel="stylesheet" href="css/mobile.css?v=3" media="(max-width: 640px)">
+<link rel="stylesheet" href="css/mobile.css?v=4" media="(max-width: 640px)">
 <link rel="stylesheet" href="css/motion.css?v=3">
 <script src="js/carousel.js" defer></script>
 <script src="js/mobile.js" type="module"></script>
@@ -608,19 +608,23 @@
     </footer>
 
     <nav class="dock is-opening" aria-label="Sections" hidden>
-      <div class="dock-links">
-        <span class="dock-marker" aria-hidden="true"></span>
-        <a href="#about">About</a>
-        <a href="#objectives">Focus areas</a>
-        <a href="#programme">Programme</a>
-        <a href="#speakers">Speakers</a>
-        <a href="#who">Who attends</a>
-        <a href="#gallery">Last event</a>
-        <a href="#sponsor">Sponsorship</a>
-        <a href="#organisers">Organisers</a>
-        <a href="#faq">FAQs</a>
+      <div class="dock-panel" id="dock-panel">
+        <div class="dock-links">
+          <a href="#about">About</a>
+          <a href="#objectives">Focus areas</a>
+          <a href="#programme">Programme</a>
+          <a href="#speakers">Speakers</a>
+          <a href="#who">Who attends</a>
+          <a href="#gallery">Last event</a>
+          <a href="#sponsor">Sponsorship</a>
+          <a href="#organisers">Organisers</a>
+          <a href="#faq">FAQs</a>
+        </div>
       </div>
-      <a href="#register" class="dock-register">Register</a>
+      <div class="dock-bar">
+        <button type="button" class="dock-current" aria-expanded="false" aria-controls="dock-panel"><span class="dock-name">Explore</span></button>
+        <a href="#register" class="dock-register">Register</a>
+      </div>
     </nav>
 </div>
 </body>
