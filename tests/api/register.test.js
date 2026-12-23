@@ -15,7 +15,7 @@ vi.mock('../../lib/rate-limit.js', () => ({ isRateLimited: vi.fn() }));
 
 function validBody(overrides = {}) {
   return { audience: 'Delegate', full_name: 'Test Delegate', email: 'delegate@example.com',
-    mobile: '+919876543210', organisation: 'Test Organisation', category: 'Exporter',
+    mobile: '+919876543210', organisation: 'Test Organisation', country: 'India', category: 'Exporter',
     consent: true, website: '', ...overrides };
 }
 
@@ -203,6 +203,7 @@ it.each([['Delegate', 'delegate registration'], ['Sponsor', 'sponsorship enquiry
   expect(alerts).toHaveLength(1);
   expect(alerts[0].subject).toBe(`New ${kind}: Test Organisation`);
   expect(alerts[0].text).toContain('Email: delegate@example.com');
+  expect(alerts[0].text).toContain('Country: India');
 });
 
 it('still confirms the registrant when the team alert fails', async () => {

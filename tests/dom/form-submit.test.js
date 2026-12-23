@@ -6,7 +6,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 const page = readFileSync(resolve('public/index.html'), 'utf8');
 const failureMessage = 'Something went wrong, please try again or email info@synergytechnofin.com';
 const validFields = { full_name: ' Test Delegate ', email: 'delegate@example.com',
-  mobile: '+919876543210', organisation: 'Test Organisation', category: 'Exporter' };
+  mobile: '+919876543210', organisation: 'Test Organisation', country: 'India', category: 'Exporter' };
 let form;
 let button;
 

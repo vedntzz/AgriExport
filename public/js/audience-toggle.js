@@ -1,4 +1,4 @@
-import { DELEGATE_CATEGORIES, SPONSOR_PACKAGES } from './config.js';
+import { COUNTRIES, DELEGATE_CATEGORIES, SPONSOR_PACKAGES } from './config.js';
 
 function sponsorPackageLabel(name) {
   const cards = [...document.querySelectorAll('#sponsor .sponsor-grid-2 > div')];
@@ -12,6 +12,7 @@ function renderSelectOptions(form, name, values, label = (value) => value) {
 }
 
 function renderRegistrationOptions(form) {
+  renderSelectOptions(form, 'country', ['', ...COUNTRIES], (value) => value || 'Select your country');
   renderSelectOptions(form, 'category', DELEGATE_CATEGORIES);
   renderSelectOptions(form, 'package', SPONSOR_PACKAGES, sponsorPackageLabel);
 }

@@ -4,7 +4,7 @@ import { validateRegistration } from '../../lib/validate.js';
 
 function delegate(overrides = {}) {
   return { audience: 'Delegate', full_name: 'Test Delegate', email: 'delegate@example.com',
-    mobile: '+919876543210', organisation: 'Test Organisation', category: 'Exporter',
+    mobile: '+919876543210', organisation: 'Test Organisation', country: 'India', category: 'Exporter',
     consent: true, ...overrides };
 }
 
@@ -93,7 +93,7 @@ it('checks lengths after trimming surrounding whitespace', () => {
 
 it('trims all string fields on the supplied record', () => {
   const body = sponsor({ audience: ' Sponsor ', full_name: ' Test Sponsor ', email: ' sponsor@example.com ',
-    mobile: ' +1234567 ', organisation: ' Test Organisation ', package: ' Gold ',
+    mobile: ' +1234567 ', organisation: ' Test Organisation ', country: ' India ', package: ' Gold ',
     prefix: ' Ms. ', designation: ' Director ', category: ' ', message: ' Hello ' });
   expect(validateRegistration(body)).toEqual({ ok: true, errors: {} });
   expect(Object.values(body).filter((value) => typeof value === 'string').every((value) => value === value.trim())).toBe(true);
@@ -101,7 +101,7 @@ it('trims all string fields on the supplied record', () => {
 
 it('returns all missing-field errors together', () => {
   expect(Object.keys(validateRegistration({ audience: 'Delegate' }).errors).sort()).toEqual([
-    'category', 'consent', 'email', 'full_name', 'mobile', 'organisation',
+    'category', 'consent', 'country', 'email', 'full_name', 'mobile', 'organisation',
   ]);
 });
 
@@ -111,4 +111,8 @@ it.each([null, undefined, [], 'invalid', 123])('rejects a malformed body: %j', (
 
 it('rejects a non-string message', () => {
   expectFieldError(sponsor({ message: 123 }), 'message');
+});
+
+it.each([undefined, '', 'Atlantis'])('rejects country %j', (country) => {
+  expectFieldError(delegate({ country }), 'country');
 });

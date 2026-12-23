@@ -1,4 +1,4 @@
-import { DELEGATE_CATEGORIES, SPONSOR_PACKAGES } from './config.js';
+import { COUNTRIES, DELEGATE_CATEGORIES, SPONSOR_PACKAGES } from './config.js';
 
 const REQUIRED_FIELDS = ['full_name', 'email', 'mobile', 'organisation'];
 const MAX_LENGTHS = { full_name: 120, organisation: 120, message: 1000 };
@@ -28,6 +28,7 @@ function checkContactFormats(body, errors) {
 
 function checkAudienceFields(body, errors) {
   if (!['Delegate', 'Sponsor'].includes(body.audience)) errors.audience = 'Choose Delegate or Sponsor.';
+  if (!COUNTRIES.includes(body.country)) errors.country = 'Choose your country.';
   if (body.audience === 'Delegate' && !DELEGATE_CATEGORIES.includes(body.category)) errors.category = 'Choose a valid delegate category.';
   if (body.audience === 'Sponsor' && !SPONSOR_PACKAGES.includes(body.package)) errors.package = 'Choose a valid sponsor package.';
 }
