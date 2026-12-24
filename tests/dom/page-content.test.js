@@ -535,9 +535,9 @@ it('reserves space for every image and lazy-loads those below the header and her
   expect(eager).toEqual(['header-image', 'hero-image']);
 });
 
-it('gives visitors phone, email, LinkedIn and brochure links in the footer', () => {
+it('gives visitors phone, email, LinkedIn, brochure and FAQ links in the footer', () => {
   const links = [...pageDocument().querySelectorAll('footer .footer-contact a')].map((link) => link.getAttribute('href'));
-  expect(links).toEqual(['mailto:info@synergytechnofin.com', 'tel:+911141669393', 'https://www.linkedin.com/company/agrixport-india/', 'assets/agrixport-india-2027-brochure.pdf']);
+  expect(links).toEqual(['mailto:info@synergytechnofin.com', 'tel:+911141669393', 'https://www.linkedin.com/company/agrixport-india/', 'assets/agrixport-india-2027-brochure.pdf', '#faq']);
 });
 
 it('points every section link in the footer at a section that exists', () => {

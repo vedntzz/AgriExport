@@ -1,9 +1,18 @@
 /* Closing screen: an invitation and the links on green, then the logo in its own colours from edge to edge */
-[data-site] .site-footer { margin-top: var(--section); padding-top: 56px; background: #146C5C; color: #FFFFFF; font-family: 'Archivo', sans-serif; }
+[data-site] .site-footer {
+  --fade-in: 220px;
+  --fade-out: 250px;
+  /* The green melts into the white page on both sides, in even, eased steps so no edge or band shows. */
+  --melt: #146C5C 0%, #196F5F 8.3%, #257767 16.7%, #378473 25%, #4C9383 33.3%, #65A596 41.7%, #81B7AA 50%, #9ECABE 58.3%, #BBDBD2 66.7%, #D5E9E4 75%, #EBF5F2 83.3%, #FAFCFC 91.7%, #FFFFFF 100%;
+  padding-top: calc(var(--fade-in) + 40px);
+  color: #FFFFFF;
+  font-family: 'Archivo', sans-serif;
+  background: linear-gradient(to top, var(--melt)) top / 100% var(--fade-in) no-repeat, linear-gradient(#146C5C, #146C5C) 0 var(--fade-in) / 100% 100% no-repeat;
+}
 [data-site] .site-footer p { margin: 0; }
 
-[data-site] .footer-top { display: grid; padding: 0 var(--gutter) 32px; grid-template-columns: minmax(0, 6fr) minmax(0, 2fr) minmax(0, 2.4fr) minmax(0, 2.8fr); gap: 24px; }
-[data-site] .site-footer .footer-title { margin-bottom: 24px; font-size: clamp(56px, 4.9vw, 88px); font-weight: 600; letter-spacing: -0.045em; line-height: 0.94; }
+[data-site] .footer-top { display: grid; padding: 0 var(--gutter) 8px; grid-template-columns: minmax(0, 6fr) minmax(0, 2fr) minmax(0, 2.4fr) minmax(0, 2.8fr); gap: 24px; }
+[data-site] .site-footer .footer-title { margin-bottom: 24px; font-size: clamp(56px, 5.2vw, 78px); font-weight: 600; letter-spacing: -0.045em; line-height: 0.94; }
 [data-site] :is(.footer-date, .footer-countdown) { font-size: 20px; font-weight: 500; line-height: 1.45; }
 [data-site] .footer-when { display: flex; flex-wrap: wrap; gap: 0 18px; }
 [data-site] .footer-countdown { color: #9ED9C6; }
@@ -20,12 +29,16 @@
 [data-site] .site-footer .footer-button-quiet { background: transparent; border-color: rgba(255, 255, 255, 0.5); color: #FFFFFF; }
 [data-site] .site-footer .footer-button-quiet:hover { background: #FFFFFF; border-color: #FFFFFF; color: #101010; }
 
-[data-site] .footer-base { padding: 32px var(--gutter) 22px; background: #FFFFFF; }
+[data-site] .footer-base { padding: 112px var(--gutter) 22px; background: linear-gradient(to bottom, var(--melt)) top / 100% var(--fade-out) no-repeat, linear-gradient(#FFFFFF, #FFFFFF) 0 var(--fade-out) / 100% 100% no-repeat; }
 [data-site] .footer-image { display: block; width: 100%; height: auto; }
 [data-site] .site-footer .footer-legal { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 22px; font-size: 14px; line-height: 1.5; color: #45454A; }
 [data-site] .footer-legal span { margin-right: auto; }
 [data-site] .site-footer .footer-legal a { font-size: 14px; color: #101010; }
 [data-site] .site-footer .footer-legal a:focus-visible { outline-color: #146C5C; }
+
+@media (min-width: 1001px) {
+  [data-site] .footer-title br { display: none; }
+}
 
 @media (max-width: 1000px) {
   [data-site] .footer-top { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px 24px; }
@@ -33,14 +46,14 @@
 }
 
 @media (max-width: 640px) {
-  [data-site] .site-footer { margin-top: 72px; padding-top: 64px; }
-  [data-site] .footer-top { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 20px; padding: 0 20px 48px; }
+  [data-site] .site-footer { --fade-in: 160px; --fade-out: 200px; padding-top: calc(var(--fade-in) + 40px); }
+  [data-site] .footer-top { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 20px; padding: 0 20px 16px; }
   [data-site] .site-footer .footer-title { font-size: clamp(60px, 19vw, 88px); }
   [data-site] .site-footer .footer-button { flex: 1 1 auto; text-align: center; }
   [data-site] .footer-column { gap: 0; padding-top: 0; }
   [data-site] .footer-column a { padding: 9px 0; }
   [data-site] .footer-contact { grid-column: 1 / -1; }
-  [data-site] .footer-base { padding: 40px 20px 28px; }
+  [data-site] .footer-base { padding: 136px 20px 28px; }
   [data-site] .site-footer .footer-legal { margin-top: 28px; }
   [data-site] .footer-legal span { flex-basis: 100%; }
 }
