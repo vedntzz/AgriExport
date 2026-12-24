@@ -132,7 +132,7 @@ it('shows the 2027 copyright year instead of 2026', () => {
 
 const restoredImages = [
   ['.header-image', 'assets/logo/logo-mark.png'],
-  ['.footer-image', 'assets/logo/logo-white.png'],
+  ['.footer-image', 'assets/logo/logo-wide.png'],
   ['.hero-image', 'assets/produce-market.jpg'],
   ['.hero-image-2', 'assets/watermelon-cargo.jpg'],
   ['.objectives-image', 'assets/export-container-ship.jpg'],
