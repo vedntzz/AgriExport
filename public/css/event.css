@@ -8,7 +8,7 @@
 
 /* Programme: choose a session on the left, read it on the right */
 [data-site] .programme-intro { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px 24px; align-items: end; }
-[data-site] .session-picker { position: relative; grid-column: 1 / -1; display: grid; grid-template-rows: repeat(6, minmax(92px, auto)); padding-right: calc(50% + 8px); font-family: 'Archivo', sans-serif; }
+[data-site] .session-picker { position: relative; isolation: isolate; grid-column: 1 / -1; display: grid; grid-template-rows: repeat(6, minmax(92px, auto)); padding-right: calc(50% + 8px); font-family: 'Archivo', sans-serif; }
 [data-site] .session { border-bottom: 1px solid var(--line); }
 [data-site] .session:last-child { border-bottom: 0; }
 [data-site] .session summary { display: flex; align-items: center; gap: 24px; height: 92px; list-style: none; cursor: pointer; color: #5E6461; transition: color 0.25s ease; }
@@ -60,7 +60,12 @@
 [data-site] .partner-wide .partner-image { height: 72px; margin: 0; }
 
 @media (min-width: 901px) {
-  [data-site] .session summary::before, [data-site] .session summary::after { display: none; }
+  /* One steady panel stays behind the list, so only its words change */
+  [data-site] .session-picker::after { content: ''; position: absolute; z-index: -1; inset: 0 0 0 auto; width: calc(50% - 32px); border-radius: var(--radius-panel); background: #146C5C; }
+  [data-site] .session-panel { background: none; }
+  [data-site] .session summary::before { display: none; }
+  [data-site] .session summary::after { inset: auto 0 -1px 0; width: auto; height: 2px; margin: 0; background: #146C5C; transform: scaleX(0); transform-origin: left; }
+  [data-site] .session[open] > summary::after { transform: scaleX(1); }
 }
 
 @media (max-width: 900px) {
