@@ -44,9 +44,24 @@
   [data-site] .objectives-card > img { clip-path: inset(0); transition: scale 0.8s cubic-bezier(0.16, 1, 0.3, 1), clip-path 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
   [data-site] .objectives-card:hover > img { scale: 1.05; clip-path: inset(2.38%); }
 
+  /* Programme: the marker line draws under the chosen session and its details arrive in order */
+  @keyframes motion-topic { from { opacity: 0; translate: 0 14px; } }
+  [data-site] .session[open] :is(.session-theme, .session-summary, .session-topics li) { animation: motion-topic 0.55s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+  [data-site] .session[open] .session-summary { animation-delay: 0.09s; }
+  [data-site] .session[open] .session-topics li { animation-delay: calc(0.06s + 0.05s * var(--order, 0)); }
+  [data-site] .session-topics li:nth-child(2) { --order: 1; }
+  [data-site] .session-topics li:nth-child(3) { --order: 2; }
+  [data-site] .session-topics li:nth-child(4) { --order: 3; }
+  [data-site] .session-topics li:nth-child(5) { --order: 4; }
+  @media (min-width: 901px) {
+    [data-site] .session summary::after { transition: none; }
+    [data-site] .session[open] > summary::after { transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+  }
+
   /* Questions open smoothly where the browser supports it */
   @supports (interpolate-size: allow-keywords) {
     [data-site] details::details-content { block-size: 0; overflow: clip; opacity: 0; transition: block-size 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease, content-visibility 0.45s allow-discrete; }
     [data-site] details[open]::details-content { block-size: auto; opacity: 1; }
+    @media (min-width: 901px) { [data-site] .session::details-content { transition: none; } }
   }
 }

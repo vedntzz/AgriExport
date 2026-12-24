@@ -25,8 +25,8 @@ function runMotion({ reduce = false, phone = false, supported = true } = {}) {
 it('loads the motion files last and keeps the page usable without them', () => {
   const document = new JSDOM(read('index.html')).window.document;
   const styles = [...document.querySelectorAll('link[rel="stylesheet"]')].map(link => link.getAttribute('href'));
-  expect(styles.at(-1)).toBe('css/motion.css?v=4');
-  expect(document.querySelector('script[src="js/motion.js?v=7"]').type).toBe('module');
+  expect(styles.at(-1)).toBe('css/motion.css?v=5');
+  expect(document.querySelector('script[src="js/motion.js?v=8"]').type).toBe('module');
   expect(document.querySelector('.motion-wait')).toBeNull();
 });
 
@@ -42,4 +42,15 @@ it.each([{ phone: false }, { phone: true }])('hides content below the fold only 
   show(waiting);
   expect(document.querySelector('.motion-wait')).toBeNull();
   expect(observed.size).toBe(0);
+});
+
+it('lights up the audience one by one, on phones too', () => {
+  const { document, show } = runMotion({ phone: true });
+  const row = document.querySelector('.meet-row');
+  show([row]);
+  const items = [...row.querySelectorAll('li')];
+  const { calls, contexts } = row.animate.mock;
+  const delays = items.map(item => calls[contexts.indexOf(item)][1].delay);
+  expect(items.length).toBeGreaterThan(1);
+  expect(delays).toEqual([...new Set(delays)].sort((a, b) => a - b));
 });
