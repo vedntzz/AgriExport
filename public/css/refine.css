@@ -46,7 +46,7 @@
 [data-site] :is(.objectives-text, .sessions-text, .speakers-text, .organisers-text, .organisers-text-2) { font-size: 16px; line-height: 1.65; }
 [data-site] :is(.objectives-text, .about-copy .organisers-text) { max-width: 68ch; text-wrap: pretty; }
 [data-site] .about-copy .organisers-text { font-size: 17px; }
-[data-site] :is(.hero-content-12, .hero-content-24, .hero-content-29, .sessions-label-2, .sessions-label-4, .sponsor-content-3) { font-variant-numeric: tabular-nums lining-nums; }
+[data-site] :is(.hero-content-12, .hero-content-24, .hero-content-29, .sessions-label-2, .sessions-label-4) { font-variant-numeric: tabular-nums lining-nums; }
 
 /* Header */
 [data-site] .header-content-2 { font-size: 12px; padding-top: 8px; padding-bottom: 8px; }
@@ -182,20 +182,9 @@
 
 /* Sponsorship */
 [data-site] .sponsor-grid { margin-bottom: 40px; }
-[data-site] .sponsor-grid-2 { gap: 16px; }
-[data-site] :is(.sponsor-content, .sponsor-content-4, .sponsor-content-5, .sponsor-content-7) { border-radius: var(--radius-card); box-shadow: none; padding: 30px 26px 34px; }
-[data-site] :is(.sponsor-content-2, .sponsor-content-6) { font-weight: 600; }
-[data-site] .sponsor-content-3 { font-size: clamp(32px, 2.8vw, 40px); letter-spacing: -0.02em; line-height: 1.1; margin: 10px 0 22px; padding-bottom: 22px; border-bottom: 1px solid rgba(16,16,16,0.14); }
-[data-site] .sponsor-ul { list-style: none; padding-left: 0; gap: 11px; font-size: 14.5px; line-height: 1.45; }
-[data-site] .sponsor-ul li { position: relative; padding-left: 20px; }
-[data-site] .sponsor-ul li::before { content: ''; position: absolute; left: 1px; top: 0.36em; width: 9px; height: 5px; border: solid #146C5C; border-width: 0 0 1.5px 1.5px; transform: rotate(-45deg); }
 
-[data-site] .sponsor-grid-2 > div { display: flex; flex-direction: column; }
-[data-site] .sponsor-ul { margin-bottom: 30px; }
 [data-site] .sponsor-enquire { margin-top: auto; min-height: 46px; padding: 0 14px; border: 1px solid rgba(16,16,16,0.32); color: #101010; font-size: 14px; }
 [data-site] .sponsor-enquire:hover { background: #101010; color: #FFFFFF; }
-[data-site] .sponsor-content .sponsor-enquire { background: #146C5C; border-color: #146C5C; color: #FFFFFF; }
-[data-site] .sponsor-content .sponsor-enquire:hover { background: #101010; border-color: #101010; }
 [data-site] .sponsor-enquire:focus-visible { outline: 2px solid #146C5C; outline-offset: 3px; }
 
 /* Partners: one row each, logo beside the description */
@@ -248,7 +237,6 @@
 [data-site] .register-content-2 { gap: 10px; line-height: 1.5; }
 
 @media (max-width: 1100px) {
-  [data-site] .sponsor-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 1280px) {
@@ -351,7 +339,6 @@
 [data-site].site .hero-content-21 { font-size: clamp(52px, 5.2vw, 76px); letter-spacing: -0.045em; }
 [data-site].site :is(.hero-content-24, .hero-content-29) { font-size: clamp(38px, 3.1vw, 46px); letter-spacing: -0.035em; }
 [data-site].site :is(.sessions-label-2, .sessions-label-4) { font-size: clamp(44px, 4vw, 56px); letter-spacing: -0.045em; }
-[data-site].site .sponsor-content-3 { font-size: clamp(27px, 2.2vw, 32px); letter-spacing: -0.03em; }
 [data-site].site .speaker-announcement h3 { font-size: clamp(22px, 2vw, 29px); font-weight: 600; letter-spacing: -0.025em; }
 [data-site].site .partner-logo { font-size: 23px; letter-spacing: -0.02em; }
-[data-site].site :is(.hero-content-5, .hero-content-8, .hero-content-11, .hero-content-18, .hero-label-4, .objectives-label-2, .objectives-label-6, .sessions-label, .sessions-label-3, .speakers-label, .who-content-2, .gallery-figcaption, .sponsor-content-2, .sponsor-content-6, .register-label-3) { font-size: 12px; letter-spacing: 0.05em; }
+[data-site].site :is(.hero-content-5, .hero-content-8, .hero-content-11, .hero-content-18, .hero-label-4, .objectives-label-2, .objectives-label-6, .sessions-label, .sessions-label-3, .speakers-label, .who-content-2, .gallery-figcaption, .register-label-3) { font-size: 12px; letter-spacing: 0.05em; }

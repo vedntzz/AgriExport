@@ -1,0 +1,53 @@
+/* Sponsorship: what each tier adds in four cards, then the branding every sponsor gets, written once */
+[data-site] .tier-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+[data-site] .tier { display: flex; flex-direction: column; box-sizing: border-box; min-height: 480px; padding: 30px 28px 28px; border-radius: var(--radius-card); background: #F2F3F2; color: #101010; font-family: 'Archivo', sans-serif; }
+[data-site] .tier p { margin: 0; }
+[data-site] .tier-name { margin: 0 0 32px; font-size: 20px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.2; }
+[data-site] .tier .tier-price { font-size: clamp(36px, 3.3vw, 48px); font-weight: 600; letter-spacing: -0.045em; line-height: 1; white-space: nowrap; }
+[data-site] .tier .tier-inr { margin-top: 10px; font-size: 14px; font-variant-numeric: tabular-nums; color: #4C524F; }
+[data-site] .tier-list { display: grid; gap: 12px; margin: 30px 0 32px; padding: 0; list-style: none; font-size: 15.5px; line-height: 1.4; }
+[data-site] .tier-list li { position: relative; padding-left: 24px; text-wrap: balance; }
+[data-site] .tier-list li::before { content: ''; position: absolute; left: 1px; top: 0.4em; width: 10px; height: 5px; border: solid #146C5C; border-width: 0 0 1.75px 1.75px; transform: rotate(-45deg); }
+[data-site] .tier .sponsor-enquire { margin-top: auto; }
+
+[data-site] .tier-diamond { background: #C6E5DB; }
+[data-site] .tier-gold { background: #E4EFEB; }
+[data-site] .tier-diamond .tier-inr { color: #2F4B43; }
+[data-site] .tier-platinum { background: #146C5C; color: #FFFFFF; }
+[data-site] .tier-platinum .tier-inr { color: #C6E5DB; }
+[data-site] .tier-platinum .tier-list li::before { border-color: #9ED9C6; }
+[data-site] .tier-platinum .sponsor-enquire { background: #FFFFFF; border-color: #FFFFFF; color: #101010; }
+[data-site] .tier-platinum .sponsor-enquire:hover { background: #101010; border-color: #101010; color: #FFFFFF; }
+[data-site] .tier-platinum .sponsor-enquire:focus-visible { outline-color: #FFFFFF; }
+
+[data-site] .tier-shared { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 16px; margin-top: 16px; padding: 36px 28px 38px; border-radius: var(--radius-card); box-shadow: inset 0 0 0 1px var(--line); font-family: 'Archivo', sans-serif; }
+[data-site] .tier-shared-title { margin: 0; max-width: 9em; font-size: 24px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.15; }
+[data-site] .tier-shared-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px 24px; margin: 0; padding: 0; list-style: none; font-size: 14.5px; line-height: 1.45; }
+[data-site] .tier-shared-list strong { display: block; margin-bottom: 4px; font-size: 15.5px; font-weight: 600; }
+[data-site] .tier-shared-list span { color: #4C524F; }
+
+@media (max-width: 1100px) {
+  [data-site] .tier-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  [data-site] .tier { min-height: 420px; }
+  [data-site] .tier-shared { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  [data-site] .tier-shared-title { max-width: none; }
+}
+
+@media (max-width: 760px) {
+  [data-site] .tier-shared-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Phones: a swipe row like the other cards on the site */
+@media (max-width: 640px) {
+  [data-site] .tier-grid { display: flex; gap: 12px; margin: 0 -20px; padding: 2px 20px 6px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding: 0 20px; scrollbar-width: none; }
+  [data-site] .tier-grid::-webkit-scrollbar { display: none; }
+  [data-site] .tier { flex: 0 0 82%; min-height: 0; padding: 26px 22px 22px; scroll-snap-align: start; scroll-snap-stop: always; }
+  [data-site] .tier .tier-price { font-size: 42px; }
+  [data-site] .tier-list { font-size: 16px; }
+  [data-site] .tier-shared { margin-top: 28px; padding: 28px 22px 30px; }
+  [data-site] .tier-shared-list { gap: 24px 18px; }
+}
+
+@media (max-width: 359px) {
+  [data-site] .tier-shared-list { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+}

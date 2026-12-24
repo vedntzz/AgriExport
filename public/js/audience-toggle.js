@@ -1,9 +1,9 @@
 import { COUNTRIES, DELEGATE_CATEGORIES, SPONSOR_PACKAGES } from './config.js';
 
 function sponsorPackageLabel(name) {
-  const cards = [...document.querySelectorAll('#sponsor .sponsor-grid-2 > div')];
+  const cards = [...document.querySelectorAll('#sponsor .tier')];
   const card = cards.find((element) => element.firstElementChild.textContent === name);
-  return `${name} — ${card.querySelector('.sponsor-content-3').textContent}`;
+  return `${name} — ${card.querySelector('.tier-price').textContent}`;
 }
 
 function renderSelectOptions(form, name, values, label = (value) => value) {

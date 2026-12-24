@@ -280,33 +280,27 @@ it('hides navigation links to the temporarily hidden partners block', () => {
 });
 
 const brochureTiers = [['Platinum', '20.00'], ['Diamond', '15.00'], ['Gold', '10.00'], ['Silver', '5.00']];
-const brochureCommonBenefits = [
-  'Prominent branding across all event marketing & communication collaterals',
-  'Special acknowledgment during Inaugural and Valedictory Ceremonies',
-  'Logo placement on Main Stage Backdrop',
-  'Branding on event website, delegate kits, lanyards & registration counter',
-  'Logo inclusion in all sponsor creatives and official press releases',
-  'Logo on knowledge paper', 'Complimentary delegate passes',
-];
-const brochureKeynote = 'Keynote address during Inaugural or Valedictory Session';
-const brochurePanel = 'Participation in one high-level panel discussion';
-const brochureModerator = 'Moderator role for one panel discussion';
-const brochureCover = 'Back cover page of the official Event Souvenir';
+const everyPackage = ['Full event branding', 'Complimentary delegate passes'];
+const panelBenefits = ['Seat on one high-level panel', 'Moderator of one panel'];
+const topTierBenefits = ['Keynote at the inaugural or valedictory session', 'Back cover of the event souvenir'];
+const tierBenefits = {
+  Platinum: [...everyPackage, ...panelBenefits, ...topTierBenefits],
+  Diamond: [...everyPackage, ...panelBenefits, ...topTierBenefits],
+  Gold: [...everyPackage, ...panelBenefits],
+  Silver: everyPackage,
+};
 
-function brochureCard(name) {
-  return [...pageDocument().querySelectorAll('#sponsor .sponsor-grid-2 > div')].find(card => card.firstElementChild.textContent === name);
-}
+it.each([['Platinum', '20', '2,000,000'], ['Diamond', '15', '1,500,000'], ['Gold', '10', '1,000,000'], ['Silver', '5', '500,000']])('matches the brochure %s price and benefits', (name, lakh, rupees) => {
+  const card = pageDocument().querySelector(`#sponsor .tier-${name.toLowerCase()}`);
+  expect(card.querySelector('.tier-name').textContent).toBe(name);
+  expect(card.querySelector('.tier-price').textContent).toBe(`₹${lakh} lakh`);
+  expect(card.querySelector('.tier-inr').textContent).toBe(`INR ${rupees}`);
+  expect([...card.querySelectorAll('li')].map(item => item.textContent)).toEqual(tierBenefits[name]);
+});
 
-function brochureBenefits(name) {
-  const stage = name === 'Silver' ? [] : [brochurePanel, brochureModerator];
-  const premium = ['Platinum', 'Diamond'].includes(name) ? [brochureKeynote, ...stage, brochureCover] : stage;
-  return [`Official designation as ${name} Sponsor`, ...brochureCommonBenefits.slice(0, 2), ...premium, ...brochureCommonBenefits.slice(2)];
-}
-
-it.each(brochureTiers)('matches the brochure %s price and benefits', (name, price) => {
-  const card = brochureCard(name);
-  expect(card.querySelector('.sponsor-content-3').textContent).toBe(`Rs. ${price} Lakhs`);
-  expect([...card.querySelectorAll('li')].map(item => item.textContent)).toEqual(brochureBenefits(name));
+it('lists the eight brochure benefits that every sponsor receives once', () => {
+  const benefits = [...pageDocument().querySelectorAll('#sponsor .tier-shared-list strong')].map(item => item.textContent);
+  expect(benefits).toEqual(['Sponsor title', 'Main stage', 'Ceremonies', 'Marketing', 'Website and venue', 'Press', 'Knowledge paper', 'Delegate passes']);
 });
 
 it('keeps the hidden partner prices consistent with the brochure', () => {
@@ -349,7 +343,7 @@ it('does not promise stage or souvenir benefits to every sponsor tier', () => {
 
 it('refreshes the About stylesheet so cached layouts cannot collapse its copy', () => {
   const link = pageDocument().querySelector('link[href^="css/sections.css"]');
-  expect(link.getAttribute('href')).toBe('css/sections.css?v=41');
+  expect(link.getAttribute('href')).toBe('css/sections.css?v=42');
 });
 
 it('gives the About copy eight desktop grid columns', () => {
@@ -392,7 +386,7 @@ it('keeps a clear route from the speaker announcement to registration', () => {
 });
 
 it('refreshes the mobile navigation stylesheet after changing its layout', () => {
-  expect(pageDocument().querySelector('link[href="css/layout.css?v=41"]')).not.toBeNull();
+  expect(pageDocument().querySelector('link[href="css/layout.css?v=42"]')).not.toBeNull();
 });
 
 it.each([320, 390, 768])('keeps the Sponsorship navigation link available at %ipx', width => {
