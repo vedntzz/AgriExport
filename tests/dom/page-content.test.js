@@ -132,7 +132,7 @@ it('shows the 2027 copyright year instead of 2026', () => {
 
 const restoredImages = [
   ['.header-image', 'assets/logo/logo-mark.png'],
-  ['.footer-image', 'assets/logo/logo-mark.png'],
+  ['.footer-image', 'assets/logo/logo-white-2700.webp'],
   ['.hero-image', 'assets/produce-market.jpg'],
   ['.hero-image-2', 'assets/watermelon-cargo.jpg'],
   ['.objectives-image', 'assets/export-container-ship.jpg'],
@@ -535,9 +535,9 @@ it('reserves space for every image and lazy-loads those below the header and her
   expect(eager).toEqual(['header-image', 'hero-image']);
 });
 
-it('gives visitors a working phone, email and LinkedIn link in the footer', () => {
+it('gives visitors phone, email, LinkedIn and brochure links in the footer', () => {
   const links = [...pageDocument().querySelectorAll('footer .footer-contact a')].map((link) => link.getAttribute('href'));
-  expect(links).toEqual(['mailto:info@synergytechnofin.com', 'tel:+911141669393', 'https://www.linkedin.com/company/agrixport-india/']);
+  expect(links).toEqual(['mailto:info@synergytechnofin.com', 'tel:+911141669393', 'https://www.linkedin.com/company/agrixport-india/', 'assets/agrixport-india-2027-brochure.pdf']);
 });
 
 it('points every section link in the footer at a section that exists', () => {

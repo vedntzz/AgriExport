@@ -89,7 +89,8 @@
 <link rel="stylesheet" href="css/motion.css?v=3">
 <script src="js/carousel.js" defer></script>
 <script src="js/mobile.js" type="module"></script>
-<script src="js/motion.js?v=4" type="module"></script>
+<script src="js/footer.js?v=1" type="module"></script>
+<script src="js/motion.js?v=5" type="module"></script>
 <script src="js/audience-toggle.js" type="module" defer></script>
 <script src="js/form-submit.js" type="module"></script>
 </head>
@@ -601,25 +602,23 @@
     </section>
 
     <footer class="site-footer">
-      <div class="footer-lead">
-        <p class="footer-date">26–27 February 2027</p>
-        <p class="footer-place">Pune, Maharashtra, India</p>
-      </div>
-      <div class="footer-columns">
+      <div class="footer-top">
+        <div class="footer-lead">
+          <p class="footer-title">See you<br>in Pune.</p>
+          <p class="footer-date">26–27 February 2027</p>
+          <p class="footer-countdown" data-event-day="2027-02-26" hidden></p>
+          <div class="footer-actions">
+            <a href="#register" class="footer-button">Register</a>
+            <a href="#sponsor" class="footer-button footer-button-quiet">Become a sponsor</a>
+          </div>
+        </div>
         <nav class="footer-column" aria-labelledby="footer-event">
-          <h2 class="footer-label" id="footer-event">The event</h2>
+          <h2 class="footer-label" id="footer-event">Event</h2>
           <a href="#about">About</a>
           <a href="#objectives">Focus areas</a>
           <a href="#programme">Programme</a>
           <a href="#speakers">Speakers</a>
-          <a href="#gallery">Previous event</a>
-        </nav>
-        <nav class="footer-column" aria-labelledby="footer-join">
-          <h2 class="footer-label" id="footer-join">Take part</h2>
-          <a href="#register">Register</a>
-          <a href="#sponsor">Sponsorship</a>
           <a href="#who">Who attends</a>
-          <a href="assets/agrixport-india-2027-brochure.pdf" download="AgriXport-India-2027-Brochure.pdf">Brochure (PDF)</a>
           <a href="#faq">FAQs</a>
         </nav>
         <div class="footer-column">
@@ -633,12 +632,11 @@
           <a href="mailto:info@synergytechnofin.com">info@synergytechnofin.com</a>
           <a href="tel:+911141669393">+91-11-41669393</a>
           <a href="https://www.linkedin.com/company/agrixport-india/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="assets/agrixport-india-2027-brochure.pdf" download="AgriXport-India-2027-Brochure.pdf">Brochure (PDF)</a>
         </div>
       </div>
-      <div class="footer-base">
-        <img src="assets/logo/logo-mark.png" srcset="assets/logo/logo-mark-500.webp 500w, assets/logo/logo-mark.png 890w" sizes="200px" alt="AgriXport India 2027" class="footer-image" width="890" height="254" loading="lazy" decoding="async">
-        <p class="footer-legal"><span>© 2027 AgriXport India. Convened by Synergy Technofin, with QuantumLeap.</span> <a href="#privacy">Privacy</a> <a href="#top">Back to top</a></p>
-      </div>
+      <img src="assets/logo/logo-white-2700.webp" srcset="assets/logo/logo-white-1000.webp 1000w, assets/logo/logo-white-2700.webp 2700w" sizes="(max-width: 640px) calc(100vw - 40px), calc(100vw - 96px)" alt="AgriXport India 2027" class="footer-image" width="2700" height="743" loading="lazy" decoding="async">
+      <p class="footer-legal"><span>© 2027 AgriXport India. Convened by Synergy Technofin, with QuantumLeap.</span> <a href="#privacy">Privacy</a> <a href="#top">Back to top</a></p>
     </footer>
 
     <nav class="dock is-opening" aria-label="Sections" hidden>
