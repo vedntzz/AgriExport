@@ -1,6 +1,7 @@
 import { saveRegistration } from '../lib/db.js';
 import { isRateLimited } from '../lib/rate-limit.js';
 import { validateRegistration } from '../lib/validate.js';
+import { LEAD_SOURCE_FIELDS } from '../public/js/lead-source.js';
 import { sendEmail } from '../lib/send-email.js';
 import { buildDelegateEmail } from '../lib/email-templates/delegate.js';
 import { buildSponsorEmail } from '../lib/email-templates/sponsor.js';
@@ -11,6 +12,7 @@ const TEAM_EMAIL = 'info@synergytechnofin.com';
 const REGISTRATION_FIELDS = [
   'audience', 'prefix', 'full_name', 'designation', 'mobile', 'email',
   'organisation', 'country', 'category', 'package', 'message', 'consent',
+  ...LEAD_SOURCE_FIELDS,
 ];
 
 function clientIp(req) {

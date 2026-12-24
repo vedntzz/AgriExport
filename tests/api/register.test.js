@@ -213,3 +213,13 @@ it('still confirms the registrant when the team alert fails', async () => {
   expect(res.json).toHaveBeenCalledWith({ ok: true, email_sent: true });
   expect(log).toHaveBeenCalledWith('Team alert email failed', 'registration-123', expect.any(Error));
 });
+
+it('saves the lead source, drops unusable tags and tells the team', async () => {
+  const res = await submit(request(validBody({ partner_code: ' MCCIA ', utm_source: '<script>' })));
+  expectSuccess(res);
+  const record = vi.mocked(saveRegistration).mock.calls[0][0];
+  expect(record.partner_code).toBe('mccia');
+  expect(record).not.toHaveProperty('utm_source');
+  const alert = vi.mocked(sendEmail).mock.calls.map(([email]) => email).find(email => email.to === 'info@synergytechnofin.com');
+  expect(alert.text).toContain('Came from: Partner: mccia');
+});

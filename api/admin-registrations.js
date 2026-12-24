@@ -1,8 +1,9 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { fetchRegistrations } from '../lib/db.js';
 import { toCsv } from '../lib/csv.js';
+import { LEAD_SOURCE_FIELDS } from '../public/js/lead-source.js';
 
-const columns = ['created_at', 'audience', 'prefix', 'full_name', 'designation', 'mobile', 'email', 'organisation', 'country', 'category', 'package', 'message'];
+const columns = ['created_at', 'audience', 'prefix', 'full_name', 'designation', 'mobile', 'email', 'organisation', 'country', 'category', 'package', 'message', ...LEAD_SOURCE_FIELDS];
 
 function digest(value) {
   return createHash('sha256').update(value).digest();

@@ -1,4 +1,5 @@
 import { COUNTRIES, DELEGATE_CATEGORIES, SPONSOR_PACKAGES } from './config.js';
+import { cleanLeadSource } from './lead-source.js';
 
 const REQUIRED_FIELDS = ['full_name', 'email', 'mobile', 'organisation'];
 const MAX_LENGTHS = { full_name: 120, organisation: 120, message: 1000 };
@@ -57,6 +58,7 @@ export function validateRegistration(body) {
   if (!body || typeof body !== 'object' || Array.isArray(body)) return { ok: false, errors: { body: 'Provide a registration object.' } };
   trimRegistrationStrings(body);
   cleanMobile(body);
+  cleanLeadSource(body);
   const errors = registrationErrors(body);
   if (!Object.keys(errors).length) normalizeRegistration(body);
   return { ok: Object.keys(errors).length === 0, errors };

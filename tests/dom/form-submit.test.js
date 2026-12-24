@@ -154,3 +154,14 @@ it('scrolls to the thank-you message, which replaces a much taller form', async 
   expect(scrollIntoView.mock.instances[0].getAttribute('role')).toBe('status');
   delete window.HTMLElement.prototype.scrollIntoView;
 });
+
+it('sends the partner code from the link the visitor followed', async () => {
+  window.history.replaceState(null, '', '/?ref=mccia#register');
+  vi.resetModules();
+  prepareForm();
+  await loadFormModules();
+  window.history.replaceState(null, '', '/');
+  fillValidForm();
+  submitForm();
+  expect(JSON.parse(fetch.mock.calls[0][1].body).partner_code).toBe('mccia');
+});

@@ -12,6 +12,11 @@ create table public.registrations (
   package text,
   message text,
   consent boolean,
+  partner_code text,
+  utm_source text,
+  utm_medium text,
+  utm_campaign text,
+  referrer text,
   created_at timestamptz default now()
 );
 

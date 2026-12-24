@@ -1,6 +1,8 @@
 import { clearFormErrors, showFieldErrors, showFormError, validateField, validateForm } from './form-validation.js';
+import { readLeadSource } from './lead-source.js';
 
 const FAILURE_MESSAGE = 'Something went wrong, please try again or email info@synergytechnofin.com';
+const leadSource = readLeadSource(window.location.href, document.referrer);
 
 function setSending(form, sending) {
   const button = form.querySelector('[type="submit"]');
@@ -45,7 +47,7 @@ function submitRegistration(form, event) {
   event.preventDefault();
   if (form.dataset.sending === 'true') return;
   const result = validateForm(form);
-  if (result.ok) return sendRegistration(form, result.body);
+  if (result.ok) return sendRegistration(form, { ...result.body, ...leadSource });
 }
 
 function bindInstantFeedback(form) {
