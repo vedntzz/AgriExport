@@ -164,13 +164,6 @@
 [data-site].site .register-label-4 input { width: 22px; height: 22px; }
 [data-site].site .register-content-2 a { display: inline-block; padding: 4px 0; }
 
-/* Footer */
-[data-site].site .footer-text { font-size: 15px; line-height: 1.55; }
-[data-site].site .footer-content-4 { font-family: 'Archivo', sans-serif; font-size: 14px; letter-spacing: 0; line-height: 1.8; text-transform: none; }
-[data-site].site .footer-grid { grid-template-columns: 1fr 1fr !important; gap: 28px 20px !important; padding-top: 44px; padding-bottom: 40px; }
-[data-site].site .footer-grid > :is(.footer-content-2, .footer-content-3) { grid-column: auto !important; gap: 0; }
-[data-site].site .footer-grid > :is(.footer-content-2, .footer-content-3) a { padding: 9px 0; font-size: 16px; }
-
 /* One quiet movement for the whole page: js/motion.js fades each part up as it arrives, and photos settle into place */
 @media (prefers-reduced-motion: no-preference) {
   @keyframes dock-name { from { opacity: 0; } }

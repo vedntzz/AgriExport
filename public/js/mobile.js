@@ -47,7 +47,7 @@ function bindDock() {
   // The dock arrives once the opening text and its buttons, which already offer Register, have scrolled away.
   watch('.hero-content', {}, (visible) => dock.classList.toggle('is-opening', visible.size > 0));
   // The dock leaves while the form or footer is on screen, so it never covers a field.
-  watch('#register, .footer-grid', { rootMargin: '0px 0px -25% 0px' }, (visible) => {
+  watch('#register, .site-footer', { rootMargin: '0px 0px -25% 0px' }, (visible) => {
     dock.classList.toggle('is-away', visible.size > 0);
     if (visible.size > 0) setOpen(false);
   });

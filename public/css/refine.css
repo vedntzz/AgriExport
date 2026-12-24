@@ -16,7 +16,7 @@
 .dock, .swipe-progress { display: none; }
 
 /* One left and right edge for every section, panel and photo */
-[data-site] :is(.header-content-2, .header-navigation, .hero-grid-2, .hero-grid-3, .hero-grid-5, .hero-section-2, .objectives-content, .objectives-grid-3, .programme-section, .speakers-section, .gallery-section, .sponsor-section, .footer-grid) { padding-left: var(--gutter); padding-right: var(--gutter); }
+[data-site] :is(.header-content-2, .header-navigation, .hero-grid-2, .hero-grid-3, .hero-grid-5, .hero-section-2, .objectives-content, .objectives-grid-3, .programme-section, .speakers-section, .gallery-section, .sponsor-section) { padding-left: var(--gutter); padding-right: var(--gutter); }
 [data-site] :is(.audience-section, .register-section) { margin-left: var(--gutter); margin-right: var(--gutter); padding: 72px 56px; border-radius: var(--radius-panel); }
 [data-site] .hero-grid-7 { padding: 24px var(--gutter) 0; gap: 24px; }
 
@@ -247,12 +247,6 @@
 [data-site] .register-label-4:has(input) { display: flex; gap: 10px; align-items: flex-start; line-height: 1.4; }
 [data-site] .register-content-2 { gap: 10px; line-height: 1.5; }
 
-/* Footer: contact details sit on the same row as the links */
-[data-site] .footer-grid { padding-top: 64px; padding-bottom: 64px; }
-[data-site] .footer-content-4 { grid-column: 10 / span 3; }
-[data-site] .footer-image { height: 44px; margin-bottom: 16px; }
-[data-site] :is(.footer-content-2, .footer-content-3) { gap: 10px; }
-
 @media (max-width: 1100px) {
   [data-site] .sponsor-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -361,4 +355,3 @@
 [data-site].site .speaker-announcement h3 { font-size: clamp(22px, 2vw, 29px); font-weight: 600; letter-spacing: -0.025em; }
 [data-site].site .partner-logo { font-size: 23px; letter-spacing: -0.02em; }
 [data-site].site :is(.hero-content-5, .hero-content-8, .hero-content-11, .hero-content-18, .hero-label-4, .objectives-label-2, .objectives-label-6, .sessions-label, .sessions-label-3, .speakers-label, .who-content-2, .gallery-figcaption, .sponsor-content-2, .sponsor-content-6, .register-label-3) { font-size: 12px; letter-spacing: 0.05em; }
-[data-site].site .footer-content-4 { font-size: 14px; letter-spacing: 0; text-transform: none; }
