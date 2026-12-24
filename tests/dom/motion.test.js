@@ -25,7 +25,7 @@ function runMotion({ reduce = false, phone = false, supported = true } = {}) {
 it('loads the motion files last and keeps the page usable without them', () => {
   const document = new JSDOM(read('index.html')).window.document;
   const styles = [...document.querySelectorAll('link[rel="stylesheet"]')].map(link => link.getAttribute('href'));
-  expect(styles.at(-1)).toBe('css/motion.css?v=5');
+  expect(styles.at(-1)).toBe('css/motion.css?v=6');
   expect(document.querySelector('script[src="js/motion.js?v=8"]').type).toBe('module');
   expect(document.querySelector('.motion-wait')).toBeNull();
 });
