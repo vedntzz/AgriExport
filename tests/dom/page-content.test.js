@@ -95,14 +95,13 @@ it('removes the pending announcement while preserving the Pune venue', () => {
 
 it('lists only Synergy Technofin and QuantumLeap as organising partners', () => {
   const document = pageDocument();
-  const descriptions = [...document.querySelectorAll('#organisers .organisers-text')];
-  const names = descriptions.map((text) => text.parentElement.querySelector('h3').textContent);
+  const names = [...document.querySelectorAll('#organisers .partner h3')].map((heading) => heading.textContent);
   expect(names).toEqual(['Synergy Technofin', 'QuantumLeap (QLBS)']);
   expect(document.querySelector('#organisers').textContent).not.toContain('Map My Crop');
 });
 
 it.each([['Synergy Technofin', 'synergy-technofin'], ['QuantumLeap (QLBS)', 'qlbs']])('shows the %s logo beside its own description', (name, file) => {
-  const card = [...pageDocument().querySelectorAll('#organisers .organisers-content')].find(element => element.querySelector('h3').textContent === name);
+  const card = [...pageDocument().querySelectorAll('#organisers .partner')].find(element => element.querySelector('h3').textContent === name);
   expect(card.querySelector('img').getAttribute('src')).toBe(`assets/logo/${file}.png`);
 });
 
@@ -114,7 +113,7 @@ it('places the Associate Partner block directly after organising partners', () =
 
 it('places the Map My Crop card after the Associate Partner heading', () => {
   const heading = pageDocument().querySelector('#associate-partner h2');
-  const card = heading?.nextElementSibling?.querySelector('.organisers-content-2');
+  const card = heading?.nextElementSibling;
   expect(card?.querySelector('h3')?.textContent).toBe('Map My Crop');
   expect(card?.querySelector('p')?.textContent).toContain('satellite AI-driven agriculture technology company');
 });
@@ -335,6 +334,17 @@ it('uses the brochure inaugural description and GlobalG.A.P. spelling', () => {
   expect(programme.textContent).toContain('GlobalG.A.P. Certification systems');
 });
 
+it('lists the six programme sessions and opens only the first', () => {
+  const sessions = [...pageDocument().querySelectorAll('#programme .session')];
+  expect(sessions.map((session) => session.querySelector('h3').textContent)).toEqual([
+    'Inaugural session', 'The global trust imperative', 'Certification, quality and assurance',
+    'Technology for trust', 'Supply chain integrity', 'Policy and institutional capability',
+  ]);
+  expect(sessions.map((session) => session.open)).toEqual([true, false, false, false, false, false]);
+  expect(sessions.every((session) => session.getAttribute('name') === 'session')).toBe(true);
+  expect(sessions.every((session) => session.querySelector('.session-theme').textContent)).toBe(true);
+});
+
 it('does not promise stage or souvenir benefits to every sponsor tier', () => {
   const introduction = pageDocument().querySelector('#sponsor .objectives-text').textContent;
   expect(introduction).not.toContain('each carrying stage presence');
@@ -343,7 +353,7 @@ it('does not promise stage or souvenir benefits to every sponsor tier', () => {
 
 it('refreshes the About stylesheet so cached layouts cannot collapse its copy', () => {
   const link = pageDocument().querySelector('link[href^="css/sections.css"]');
-  expect(link.getAttribute('href')).toBe('css/sections.css?v=42');
+  expect(link.getAttribute('href')).toBe('css/sections.css?v=43');
 });
 
 it('gives the About copy eight desktop grid columns', () => {
@@ -386,7 +396,7 @@ it('keeps a clear route from the speaker announcement to registration', () => {
 });
 
 it('refreshes the mobile navigation stylesheet after changing its layout', () => {
-  expect(pageDocument().querySelector('link[href="css/layout.css?v=42"]')).not.toBeNull();
+  expect(pageDocument().querySelector('link[href="css/layout.css?v=43"]')).not.toBeNull();
 });
 
 it.each([320, 390, 768])('keeps the Sponsorship navigation link available at %ipx', width => {
