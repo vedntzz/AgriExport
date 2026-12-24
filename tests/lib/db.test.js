@@ -80,3 +80,24 @@ it('cleans historical Sponsor categories while retaining the enquiry', async () 
   expect(row).not.toHaveProperty('category');
   expect(row).toMatchObject({ package: 'Gold', message: 'Hello' });
 });
+
+it('saves the lead source with the registration', async () => {
+  await saveRegistration({ ...record, partner_code: 'mccia', referrer: 'google.com' });
+  const [sql, values] = query.mock.calls[0];
+  expect(sql).toContain('consent, partner_code, referrer)');
+  expect(values.slice(-3)).toEqual([true, 'mccia', 'google.com']);
+});
+
+it('keeps the registration when the lead source columns do not exist yet', async () => {
+  query.mockRejectedValueOnce(Object.assign(new Error('column does not exist'), { code: '42703' }));
+  const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+  await expect(saveRegistration({ ...record, partner_code: 'mccia' })).resolves.toEqual({ id: 'registration-123' });
+  expect(query.mock.calls[1][0]).not.toContain('partner_code');
+  expect(log).toHaveBeenCalledOnce();
+});
+
+it('does not retry other failures of a tagged registration', async () => {
+  query.mockRejectedValue(new Error('Insert failed'));
+  await expect(saveRegistration({ ...record, partner_code: 'mccia' })).rejects.toThrow('Insert failed');
+  expect(query).toHaveBeenCalledOnce();
+});

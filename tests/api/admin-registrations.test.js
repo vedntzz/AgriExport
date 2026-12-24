@@ -68,3 +68,10 @@ it('fails closed when the admin password is not configured', async () => {
   expect((await request()).status).toHaveBeenCalledWith(401);
   expect(fetchRegistrations).not.toHaveBeenCalled();
 });
+
+it('includes the lead source in the CSV', async () => {
+  vi.mocked(fetchRegistrations).mockResolvedValue([{ ...record, partner_code: 'mccia', referrer: 'google.com' }]);
+  const [csv] = (await request({ format: 'csv' })).send.mock.calls[0];
+  expect(csv).toContain('"partner_code","utm_source","utm_medium","utm_campaign","referrer"');
+  expect(csv).toMatch(/"mccia","","","","google\.com"$/);
+});

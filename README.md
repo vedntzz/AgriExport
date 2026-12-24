@@ -11,12 +11,12 @@ Neon Postgres stores registrations, Resend sends confirmations, and Vitest with 
 public/
   index.html
   css/ base.css, layout.css, sections.css, form.css
-  js/ config.js, carousel.js, audience-toggle.js, form-validation.js, form-submit.js
+  js/ config.js, carousel.js, audience-toggle.js, form-validation.js, form-submit.js, lead-source.js
   assets/ logo/, qr/
 api/ register.js, export-csv.js
 lib/ db.js, validate.js, rate-limit.js, send-email.js, csv.js
   email-templates/ escape-html.js, delegate.js, sponsor.js
-db/ schema.sql
+db/ schema.sql, add-lead-source.sql
 scripts/ generate-qr.js
 tests/
   setup.test.js
@@ -118,8 +118,20 @@ Sign in at /admin.html, choose All registrations, Delegate or Sponsor, and selec
 The download uses the same browser authentication as the registration desk.
 The old /api/export-csv endpoint returns 410 Gone. Use the registration desk for CSV downloads.
 The attachment is named registrations-YYYY-MM-DD.csv using the UTC download date, with newest registrations first.
-Columns are created_at, audience, prefix, full_name, designation, mobile, email, organisation, country, category, package, message.
+Columns are created_at, audience, prefix, full_name, designation, mobile, email, organisation, country, category, package, message, partner_code, utm_source, utm_medium, utm_campaign, referrer.
 Timestamps in cells use IST (YYYY-MM-DD HH:mm). The CSV includes a UTF-8 BOM, quoted cells and formula protection.
+
+## Track where registrations come from
+
+Share tagged links; the tag is saved with the registration and appears in the registration desk, CSV and team alert.
+
+- Partner: `https://www.agrixportindia.com/register?ref=mccia` (one short code per partner).
+- Campaign: `https://www.agrixportindia.com/register?utm_source=linkedin&utm_medium=ad&utm_campaign=uae-buyers`.
+
+Values are lowercased and may use letters, digits, spaces, dots, hyphens and underscores, up to 80 characters.
+Unusable values are dropped and never block a registration. Without a tag, only the referring website's name is kept.
+Nothing is stored in the visitor's browser, so a visitor who returns later without the tagged link is not matched.
+For a database created before this feature, run db/add-lead-source.sql once in the Neon SQL Editor before deploying.
 
 ## Regenerate the registration QR
 

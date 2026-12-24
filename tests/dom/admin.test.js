@@ -86,3 +86,10 @@ it('shows an empty audience and restores the complete list', async () => {
   field('#audience').value = ''; field('#audience').dispatchEvent(new Event('change'));
   expect(field('tbody').children).toHaveLength(1);
 });
+
+it('shows where each registration came from', async () => {
+  vi.mocked(fetch).mockResolvedValue({ ok: true, json: async () => ({ rows: [{ ...rows[0], partner_code: 'mccia' }, rows[1]] }) });
+  await load();
+  expect([...document.querySelectorAll('tbody td[data-label="Came from"]')].map(cell => cell.textContent)).toEqual(['Partner: mccia', '—']);
+  expect([...document.querySelectorAll('thead th')].map(cell => cell.textContent)).toEqual([...field('tbody tr').children].map(cell => cell.dataset.label));
+});
