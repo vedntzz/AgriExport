@@ -138,7 +138,7 @@ const restoredImages = [
   ['.objectives-image-2', 'assets/produce-market.jpg'],
   ['.objectives-image-3', 'assets/pomegranate-traceability.jpg'],
   ['.objectives-image-4', 'assets/india-tomato-sorting.jpg'],
-  ['.objectives-image-5', 'assets/punjab-farmland.jpg'],
+  ['.objectives-image-5', 'assets/farm-drone.jpg'],
   ['.objectives-image-6', 'assets/port-terminal.jpg'],
 ];
 
