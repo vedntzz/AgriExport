@@ -392,7 +392,7 @@ it('keeps a clear route from the speaker announcement to registration', () => {
 });
 
 it('refreshes the mobile navigation stylesheet after changing its layout', () => {
-  expect(pageDocument().querySelector('link[href="css/layout.css?v=40"]')).not.toBeNull();
+  expect(pageDocument().querySelector('link[href="css/layout.css?v=41"]')).not.toBeNull();
 });
 
 it.each([320, 390, 768])('keeps the Sponsorship navigation link available at %ipx', width => {
@@ -533,4 +533,15 @@ it('reserves space for every image and lazy-loads those below the header and her
   expect(images.every(image => image.hasAttribute('width') && image.hasAttribute('height'))).toBe(true);
   const eager = images.filter(image => image.getAttribute('loading') !== 'lazy').map(image => image.className);
   expect(eager).toEqual(['header-image', 'hero-image']);
+});
+
+it('gives visitors a working phone, email and LinkedIn link in the footer', () => {
+  const links = [...pageDocument().querySelectorAll('footer .footer-contact a')].map((link) => link.getAttribute('href'));
+  expect(links).toEqual(['mailto:info@synergytechnofin.com', 'tel:+911141669393', 'https://www.linkedin.com/company/agrixport-india/']);
+});
+
+it('points every section link in the footer at a section that exists', () => {
+  const document = pageDocument();
+  const targets = [...document.querySelectorAll('footer a[href^="#"]')].map((link) => link.getAttribute('href'));
+  expect(targets.filter((target) => !document.querySelector(target))).toEqual([]);
 });
