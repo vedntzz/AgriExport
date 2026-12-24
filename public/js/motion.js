@@ -22,7 +22,7 @@ const EFFECTS = {
     frames: [{ clipPath: 'inset(100% 0 0 0 round 14px)' }, { clipPath: 'inset(0 0 0 0 round 14px)' }],
   },
   rise: {
-    selector: '.hero-section-2, .hero-grid-3 > div, .hero-content-20, .hero-grid-6 > div, .about-lead, .about-photo, .about-block, .objectives-text, .objectives-card, .objectives-text-2, .sessions-text, [data-agenda] > div, .speaker-announcement, .speakers-text, .who-label, .hero-content-31, .sponsor-grid-2 > div, .organisers-grid > div, .faq-column > *, .register-text, .registration-guidance, .register-form',
+    selector: '.hero-section-2, .hero-grid-3 > div, .hero-content-20, .hero-grid-6 > div, .about-lead, .about-photo, .about-block, .objectives-text, .objectives-card, .objectives-text-2, .sessions-text, [data-agenda] > div, .speaker-announcement, .speakers-text, .who-label, .hero-content-31, .sponsor-grid-2 > div, .organisers-grid > div, .faq-column > *, .register-text, .registration-guidance, .register-form, .footer-lead, .footer-column, .footer-image',
     duration: 700,
     frames: [{ opacity: 0, translate: '0 28px' }, { opacity: 1, translate: '0 0' }],
   },
