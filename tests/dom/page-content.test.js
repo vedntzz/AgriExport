@@ -133,7 +133,7 @@ const restoredImages = [
   ['.header-image', 'assets/logo/logo-mark.png'],
   ['.footer-image', 'assets/logo/logo-wide.png'],
   ['.hero-image', 'assets/produce-market.jpg'],
-  ['.hero-image-2', 'assets/nagpur-strawberry-farmer.jpg'],
+  ['.hero-image-2', 'assets/cargo-ship-overhead.jpg'],
   ['.objectives-image', 'assets/export-container-ship.jpg'],
   ['.objectives-image-2', 'assets/produce-market.jpg'],
   ['.objectives-image-3', 'assets/pomegranate-traceability.jpg'],
@@ -153,7 +153,7 @@ it.each(restoredImages)('loads the final-design photo or logo for %s', (selector
 it('describes the final-design hero and agricultural photos accurately', () => {
   const document = pageDocument();
   expect(document.querySelector('.hero-image').alt).toBe('Crates of grapes, oranges and apples at a produce market');
-  expect(document.querySelector('.hero-image-2').alt).toBe('Farmer in Nagpur, India, holding two punnets of fresh strawberries');
+  expect(document.querySelector('.hero-image-2').alt).toBe('Cargo ship at sea, seen from directly above');
   expect(document.querySelector('.objectives-image-4').alt).toBe('Women in hairnets and gloves sorting cherry tomatoes at a packhouse');
 });
 
@@ -353,7 +353,7 @@ it('does not promise stage or souvenir benefits to every sponsor tier', () => {
 
 it('refreshes the About stylesheet so cached layouts cannot collapse its copy', () => {
   const link = pageDocument().querySelector('link[href^="css/sections.css"]');
-  expect(link.getAttribute('href')).toBe('css/sections.css?v=43');
+  expect(link.getAttribute('href')).toBe('css/sections.css?v=44');
 });
 
 it('gives the About copy eight desktop grid columns', () => {

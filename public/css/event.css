@@ -95,10 +95,7 @@
   [data-site] .partner-wide .partner-image { width: 220px; height: auto; }
 }
 
-/* Tablets: tall enough to keep the farmer's face and the punnets in the banner */
-@media (min-width: 641px) and (max-width: 1100px) {
-  [data-site].site img.hero-image-2 { height: 41vw !important; }
-}
-@media (min-width: 1101px) {
-  [data-site].site img.hero-image-2 { height: clamp(430px, 37vw, 540px); }
+/* Tablets: tall enough that the banner caption sits below the ship */
+@media (min-width: 641px) and (max-width: 900px) {
+  [data-site].site img.hero-image-2 { height: 300px !important; }
 }
