@@ -80,17 +80,18 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/base.css?v=38">
-<link rel="stylesheet" href="css/layout.css?v=41">
-<link rel="stylesheet" href="css/sections.css?v=41">
+<link rel="stylesheet" href="css/layout.css?v=42">
+<link rel="stylesheet" href="css/sections.css?v=42">
 <link rel="stylesheet" href="css/form.css?v=42">
-<link rel="stylesheet" href="css/refine.css?v=10">
-<link rel="stylesheet" href="css/mobile.css?v=9" media="(max-width: 640px)">
+<link rel="stylesheet" href="css/refine.css?v=11">
+<link rel="stylesheet" href="css/mobile.css?v=10" media="(max-width: 640px)">
 <link rel="stylesheet" href="css/footer.css?v=1">
+<link rel="stylesheet" href="css/sponsor.css?v=1">
 <link rel="stylesheet" href="css/motion.css?v=3">
 <script src="js/carousel.js" defer></script>
 <script src="js/mobile.js" type="module"></script>
 <script src="js/footer.js?v=1" type="module"></script>
-<script src="js/motion.js?v=5" type="module"></script>
+<script src="js/motion.js?v=6" type="module"></script>
 <script src="js/audience-toggle.js" type="module" defer></script>
 <script src="js/form-submit.js" type="module"></script>
 </head>
@@ -440,33 +441,72 @@
     <section id="sponsor" class="sponsor-section">
       <div class="sponsor-grid">
         <h2 class="sponsor-heading">Sponsorship<br>packages</h2>
-        <p class="objectives-text">Choose from four sponsorship tiers, with branding and complimentary delegate passes included in every package.</p>
+        <p class="objectives-text">Every package includes full event branding and complimentary delegate passes. Gold and above also join a panel.</p>
       </div>
-      <div class="sponsor-grid-2">
-        <div class="sponsor-content">
-          <div class="sponsor-content-2">Platinum</div>
-          <div class="sponsor-content-3">Rs. 20.00 Lakhs</div>
-          <ul class="sponsor-ul"><li>Official designation as Platinum Sponsor</li><li>Prominent branding across all event marketing &amp; communication collaterals</li><li>Special acknowledgment during Inaugural and Valedictory Ceremonies</li><li>Keynote address during Inaugural or Valedictory Session</li><li>Participation in one high-level panel discussion</li><li>Moderator role for one panel discussion</li><li>Back cover page of the official Event Souvenir</li><li>Logo placement on Main Stage Backdrop</li><li>Branding on event website, delegate kits, lanyards &amp; registration counter</li><li>Logo inclusion in all sponsor creatives and official press releases</li><li>Logo on knowledge paper</li><li>Complimentary delegate passes</li></ul>
+      <div class="tier-grid">
+        <div class="tier tier-platinum">
+          <h3 class="tier-name">Platinum</h3>
+          <p class="tier-price">₹20 lakh</p>
+          <p class="tier-inr">INR 2,000,000</p>
+          <ul class="tier-list">
+            <li>Full event branding</li>
+            <li>Complimentary delegate passes</li>
+            <li>Seat on one high-level panel</li>
+            <li>Moderator of one panel</li>
+            <li>Keynote at the inaugural or valedictory session</li>
+            <li>Back cover of the event souvenir</li>
+          </ul>
           <a href="#register" class="sponsor-enquire" data-sponsor-package="Platinum">Enquire about Platinum</a>
         </div>
-        <div class="sponsor-content-4">
-          <div class="sponsor-content-2">Diamond</div>
-          <div class="sponsor-content-3">Rs. 15.00 Lakhs</div>
-          <ul class="sponsor-ul"><li>Official designation as Diamond Sponsor</li><li>Prominent branding across all event marketing &amp; communication collaterals</li><li>Special acknowledgment during Inaugural and Valedictory Ceremonies</li><li>Keynote address during Inaugural or Valedictory Session</li><li>Participation in one high-level panel discussion</li><li>Moderator role for one panel discussion</li><li>Back cover page of the official Event Souvenir</li><li>Logo placement on Main Stage Backdrop</li><li>Branding on event website, delegate kits, lanyards &amp; registration counter</li><li>Logo inclusion in all sponsor creatives and official press releases</li><li>Logo on knowledge paper</li><li>Complimentary delegate passes</li></ul>
+        <div class="tier tier-diamond">
+          <h3 class="tier-name">Diamond</h3>
+          <p class="tier-price">₹15 lakh</p>
+          <p class="tier-inr">INR 1,500,000</p>
+          <ul class="tier-list">
+            <li>Full event branding</li>
+            <li>Complimentary delegate passes</li>
+            <li>Seat on one high-level panel</li>
+            <li>Moderator of one panel</li>
+            <li>Keynote at the inaugural or valedictory session</li>
+            <li>Back cover of the event souvenir</li>
+          </ul>
           <a href="#register" class="sponsor-enquire" data-sponsor-package="Diamond">Enquire about Diamond</a>
         </div>
-        <div class="sponsor-content-5">
-          <div class="sponsor-content-6">Gold</div>
-          <div class="sponsor-content-3">Rs. 10.00 Lakhs</div>
-          <ul class="sponsor-ul"><li>Official designation as Gold Sponsor</li><li>Prominent branding across all event marketing &amp; communication collaterals</li><li>Special acknowledgment during Inaugural and Valedictory Ceremonies</li><li>Participation in one high-level panel discussion</li><li>Moderator role for one panel discussion</li><li>Logo placement on Main Stage Backdrop</li><li>Branding on event website, delegate kits, lanyards &amp; registration counter</li><li>Logo inclusion in all sponsor creatives and official press releases</li><li>Logo on knowledge paper</li><li>Complimentary delegate passes</li></ul>
+        <div class="tier tier-gold">
+          <h3 class="tier-name">Gold</h3>
+          <p class="tier-price">₹10 lakh</p>
+          <p class="tier-inr">INR 1,000,000</p>
+          <ul class="tier-list">
+            <li>Full event branding</li>
+            <li>Complimentary delegate passes</li>
+            <li>Seat on one high-level panel</li>
+            <li>Moderator of one panel</li>
+          </ul>
           <a href="#register" class="sponsor-enquire" data-sponsor-package="Gold">Enquire about Gold</a>
         </div>
-        <div class="sponsor-content-7">
-          <div class="sponsor-content-6">Silver</div>
-          <div class="sponsor-content-3">Rs. 5.00 Lakhs</div>
-          <ul class="sponsor-ul"><li>Official designation as Silver Sponsor</li><li>Prominent branding across all event marketing &amp; communication collaterals</li><li>Special acknowledgment during Inaugural and Valedictory Ceremonies</li><li>Logo placement on Main Stage Backdrop</li><li>Branding on event website, delegate kits, lanyards &amp; registration counter</li><li>Logo inclusion in all sponsor creatives and official press releases</li><li>Logo on knowledge paper</li><li>Complimentary delegate passes</li></ul>
+        <div class="tier tier-silver">
+          <h3 class="tier-name">Silver</h3>
+          <p class="tier-price">₹5 lakh</p>
+          <p class="tier-inr">INR 500,000</p>
+          <ul class="tier-list">
+            <li>Full event branding</li>
+            <li>Complimentary delegate passes</li>
+          </ul>
           <a href="#register" class="sponsor-enquire" data-sponsor-package="Silver">Enquire about Silver</a>
         </div>
+      </div>
+      <div class="tier-shared">
+        <h3 class="tier-shared-title">Full event branding, in every package</h3>
+        <ul class="tier-shared-list">
+          <li><strong>Sponsor title</strong> <span>Official designation at your tier</span></li>
+          <li><strong>Main stage</strong> <span>Your logo on the backdrop</span></li>
+          <li><strong>Ceremonies</strong> <span>Acknowledgment at the inaugural and valedictory</span></li>
+          <li><strong>Marketing</strong> <span>Prominent branding across all event marketing and communication</span></li>
+          <li><strong>Website and venue</strong> <span>Branding on the site, delegate kits, lanyards and registration counter</span></li>
+          <li><strong>Press</strong> <span>Your logo in all sponsor creatives and official releases</span></li>
+          <li><strong>Knowledge paper</strong> <span>Your logo on the paper</span></li>
+          <li><strong>Delegate passes</strong> <span>Complimentary at every tier</span></li>
+        </ul>
       </div>
     </section>
 
@@ -537,7 +577,7 @@
         </div>
         <div class="faq-column">
           <details><summary>How do I register as a delegate?</summary><p>Select Delegate in the <a href="#register">registration form</a>, enter your details and submit. A confirmation is sent to your email address. Check your spam folder or contact the organising team if you need help.</p></details>
-          <details><summary>How much does sponsorship cost?</summary><p>There are four sponsorship packages: Platinum at Rs. 20 lakh, Diamond at Rs. 15 lakh, Gold at Rs. 10 lakh and Silver at Rs. 5 lakh. Every package includes branding and complimentary delegate passes. See the <a href="#sponsor">full list of benefits</a>.</p></details>
+          <details><summary>How much does sponsorship cost?</summary><p>There are four sponsorship packages: Platinum at ₹20 lakh, Diamond at ₹15 lakh, Gold at ₹10 lakh and Silver at ₹5 lakh. Every package includes branding and complimentary delegate passes. See the <a href="#sponsor">full list of benefits</a>.</p></details>
           <details><summary>How do sponsorship enquiries work?</summary><p>Select Sponsor in the <a href="#register">registration form</a>, choose your package of interest and add a message. The organising team will contact you to discuss partnership opportunities. Submitting an enquiry does not make a payment.</p></details>
           <details><summary>Who can help with fees and attendance questions?</summary><p>For delegate fees and attendance arrangements, contact the organising team at <a href="mailto:info@synergytechnofin.com">info@synergytechnofin.com</a> or <a href="tel:+911141669393">+91-11-41669393</a>.</p></details>
           <p class="faq-more">Another question? <a href="mailto:info@synergytechnofin.com">Email the organising team</a></p>

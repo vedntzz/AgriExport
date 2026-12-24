@@ -74,4 +74,4 @@ function bindSwipeProgress(row) {
 }
 
 bindDock();
-document.querySelectorAll('.objectives-grid-2, .gallery-grid-2, .sponsor-grid-2').forEach(bindSwipeProgress);
+document.querySelectorAll('.objectives-grid-2, .gallery-grid-2, .tier-grid').forEach(bindSwipeProgress);

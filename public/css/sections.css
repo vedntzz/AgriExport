@@ -125,14 +125,6 @@
 [data-site] .gallery-card-7:hover { transform: scale(1.05); }
 [data-site] .sponsor-section { padding: 78px 48px 80px; background: radial-gradient(800px 420px at 0% 10%, rgba(20,108,92,0.07), transparent 70%); }
 [data-site] .sponsor-heading { grid-column: span 6; margin: 0; font-family: 'Archivo', sans-serif; font-weight: 600; font-size: clamp(40px, 4.2vw, 62px); line-height: 0.92; letter-spacing: -0.03em; text-transform: uppercase; }
-[data-site] .sponsor-content { background: #D7E8E2; border-radius: 20px; box-shadow: inset 0 4px 0 #146C5C; padding: 28px 26px 32px; }
-[data-site] .sponsor-content-2 { font-family: 'Archivo', sans-serif; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; color: #146C5C; }
-[data-site] .sponsor-content-3 { font-family: 'Archivo', sans-serif; font-size: 44px; font-weight: 600; letter-spacing: -0.03em; margin: 6px 0 18px; }
-[data-site] .sponsor-ul { margin: 0; padding-left: 17px; display: flex; flex-direction: column; gap: 7px; font-size: 13.5px; line-height: 1.42; color: #3A3F3D; }
-[data-site] .sponsor-content-4 { background: #E1ECE8; border-radius: 20px; box-shadow: inset 0 3px 0 #146C5C; padding: 28px 26px 32px; }
-[data-site] .sponsor-content-5 { background: #EBEFED; border-radius: 20px; box-shadow: inset 0 2px 0 #146C5C; padding: 28px 26px 32px; }
-[data-site] .sponsor-content-6 { font-family: 'Archivo', sans-serif; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; color: #3A3F3D; }
-[data-site] .sponsor-content-7 { background: #F2F3F2; border-radius: 20px; padding: 28px 26px 32px; }
 [data-site] .partners-section { padding: 88px 48px 88px; }
 [data-site] .partners-content { font-family: 'Archivo', sans-serif; font-size: 26px; font-weight: 600; letter-spacing: -0.01em; text-transform: uppercase; }
 [data-site] .partners-content-2 { margin-top: 4px; font-size: 13.5px; color: #6E6E68; }

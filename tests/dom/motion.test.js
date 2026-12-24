@@ -26,7 +26,7 @@ it('loads the motion files last and keeps the page usable without them', () => {
   const document = new JSDOM(read('index.html')).window.document;
   const styles = [...document.querySelectorAll('link[rel="stylesheet"]')].map(link => link.getAttribute('href'));
   expect(styles.at(-1)).toBe('css/motion.css?v=3');
-  expect(document.querySelector('script[src="js/motion.js?v=5"]').type).toBe('module');
+  expect(document.querySelector('script[src="js/motion.js?v=6"]').type).toBe('module');
   expect(document.querySelector('.motion-wait')).toBeNull();
 });
 

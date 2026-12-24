@@ -11,8 +11,8 @@
 [data-site].site .hero-content-29 { color: #101010; }
 [data-site].site .register-label { color: #9ED9C6; }
 /* One size for small labels, one for running text, and no stray last words */
-[data-site].site :is(.hero-content-5, .hero-content-11, .hero-content-18, .objectives-label-2, .objectives-label-6, .sessions-label, .sessions-label-3, .sponsor-content-2, .sponsor-content-6) { font-size: 12px; font-weight: 600; letter-spacing: 0.05em; }
-[data-site].site :is(.objectives-text, .sessions-text, .speakers-text, .gallery-text, .sponsor-text, .organisers-text, .organisers-text-2, .about-block p, .about-block li, .sponsor-ul, .register-text, .faq-list p) { font-size: 16px; line-height: 1.55; }
+[data-site].site :is(.hero-content-5, .hero-content-11, .hero-content-18, .objectives-label-2, .objectives-label-6, .sessions-label, .sessions-label-3) { font-size: 12px; font-weight: 600; letter-spacing: 0.05em; }
+[data-site].site :is(.objectives-text, .sessions-text, .speakers-text, .gallery-text, .sponsor-text, .organisers-text, .organisers-text-2, .about-block p, .about-block li, .register-text, .faq-list p) { font-size: 16px; line-height: 1.55; }
 [data-site].site :is(h1, h2, h3, .hero-content-6, .hero-content-19, .hero-content-12, .about-lead) { text-wrap: balance; }
 [data-site].site :is(p, li) { text-wrap: pretty; }
 [data-site].site [id] { scroll-margin-top: 66px; }
@@ -94,23 +94,15 @@
 [data-site].site .hero-content-25 { line-height: 1.35; }
 
 /* Swipe rows: the next card always shows at the edge */
-[data-site].site :is(.objectives-grid-2, .gallery-grid-2, .sponsor-grid-2) { display: flex; gap: 12px; margin: 0 -20px; padding: 2px 20px 6px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding: 0 20px; scrollbar-width: none; }
-[data-site].site :is(.objectives-grid-2, .gallery-grid-2, .sponsor-grid-2)::-webkit-scrollbar { display: none; }
-[data-site].site :is(.objectives-grid-2, .gallery-grid-2, .sponsor-grid-2) > * { flex: 0 0 82%; box-sizing: border-box; scroll-snap-align: start; scroll-snap-stop: always; }
+[data-site].site :is(.objectives-grid-2, .gallery-grid-2) { display: flex; gap: 12px; margin: 0 -20px; padding: 2px 20px 6px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding: 0 20px; scrollbar-width: none; }
+[data-site].site :is(.objectives-grid-2, .gallery-grid-2)::-webkit-scrollbar { display: none; }
+[data-site].site :is(.objectives-grid-2, .gallery-grid-2) > * { flex: 0 0 82%; box-sizing: border-box; scroll-snap-align: start; scroll-snap-stop: always; }
 [data-site].site .swipe-progress:not([hidden]) { display: block; position: relative; height: 2px; margin-top: 18px; background: #D2D2CE; overflow: hidden; }
 [data-site].site .swipe-progress span { position: absolute; inset: 0 auto 0 0; width: var(--size, 20%); background: #146C5C; translate: calc(var(--at, 0) * (100% / var(--size-n, 0.2) - 100%)) 0; }
 [data-site].site .objectives-card > img { height: auto; aspect-ratio: 4 / 3; }
 [data-site].site .objectives-card:hover { background: #FFFFFF; color: #101010; transform: none; box-shadow: 0 0 0 1px rgba(16,16,16,0.06); }
 [data-site].site .objectives-content-2 { padding: 20px 20px 26px; gap: 14px; }
 [data-site].site .gallery-grid-2 > * { flex-basis: 86%; aspect-ratio: 4 / 3; }
-[data-site].site .sponsor-grid-2 > * { flex-basis: 85%; padding: 26px 22px 24px; }
-[data-site].site .sponsor-content-3 { font-size: clamp(26px, 8.2vw, 36px); white-space: nowrap; }
-[data-site].site .sponsor-content { background: #146C5C; color: #FFFFFF; }
-[data-site].site .sponsor-content .sponsor-content-2 { color: #9ED9C6; }
-[data-site].site .sponsor-content .sponsor-content-3 { color: #FFFFFF; border-color: rgba(255,255,255,0.24); }
-[data-site].site .sponsor-content .sponsor-ul { color: rgba(255,255,255,0.92); }
-[data-site].site .sponsor-content .sponsor-ul li::before { border-color: #9ED9C6; }
-[data-site].site .sponsor-content .sponsor-enquire { background: #FFFFFF; border-color: #FFFFFF; color: #101010; }
 [data-site].site .objectives-grid-3 { padding-top: 8px; }
 [data-site].site .objectives-text-2 { font-size: 22px; line-height: 1.4; }
 

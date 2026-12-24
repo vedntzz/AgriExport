@@ -36,7 +36,6 @@
 [data-site] .gallery-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; margin-bottom: 36px; }
 [data-site] .gallery-grid-2 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 240px; grid-auto-flow: dense; gap: 14px; }
 [data-site] .sponsor-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; margin-bottom: 34px; }
-[data-site] .sponsor-grid-2 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 [data-site] .partners-grid { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; align-items: center; padding: 24px 0; border-top: 1px solid #E4E4E0; }
 [data-site] .supporting-grid { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(200px, calc((100% - 64px) / 5)); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 4px 0 12px; }
 [data-site] .organisers-grid { grid-column: 5 / span 8; display: grid; grid-template-columns: 1fr 1fr; gap: 34px 40px; }
@@ -53,7 +52,7 @@
     [data-site] :is(.hero-grid, .hero-grid-2, .hero-grid-3, .hero-grid-5, .objectives-grid, .objectives-grid-3, .programme-section, .speakers-section, .audience-section, .gallery-grid, .sponsor-grid, .register-section) { grid-template-columns: minmax(0, 1fr) !important; gap: 20px !important; }
     [data-site] :is(.hero-grid, .hero-grid-2, .hero-grid-3, .hero-grid-5, .objectives-grid, .objectives-grid-3, .programme-section, .speakers-section, .audience-section, .gallery-grid, .sponsor-grid, .register-section) > * { grid-column: 1 / -1 !important; }
     [data-site] :is(.hero-grid-6, .hero-grid-8, .organisers-grid), [data-site] :is(.unused-template-selector) { grid-template-columns: minmax(0, 1fr) !important; }
-    [data-site] :is(.objectives-grid-2), [data-site] :is(.speakers-grid, .gallery-grid-2), [data-site] :is(.unused-template-selector), [data-site] :is(.sponsor-grid-2) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    [data-site] :is(.objectives-grid-2), [data-site] :is(.speakers-grid, .gallery-grid-2), [data-site] :is(.unused-template-selector) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
     [data-site] :is(.hero-grid-7), [data-site] :is(.partners-grid) { grid-template-columns: minmax(0, 1fr) !important; gap: 14px !important; }
     [data-site] :is(.unused-template-selector) { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
     [data-site] :is(.hero-content-30) { padding: 48px 20px !important; }
@@ -63,7 +62,7 @@
   @media (max-width: 900px) { [data-agenda] > div { grid-template-columns: 60px minmax(0, 1fr) !important; padding: 24px 16px !important; gap: 14px !important; } [data-agenda] > div > span { font-size: 40px !important; } [data-gallery] { grid-auto-rows: 200px !important; } }
   @media (max-width: 520px) {
     [data-gallery] { grid-template-columns: minmax(0, 1fr) !important; } [data-gallery] > * { grid-column: auto !important; grid-row: auto !important; }
-    [data-site] :is(.objectives-grid-2), [data-site] :is(.speakers-grid, .gallery-grid-2), [data-site] :is(.unused-template-selector), [data-site] :is(.sponsor-grid-2) { grid-template-columns: minmax(0, 1fr) !important; }
+    [data-site] :is(.objectives-grid-2), [data-site] :is(.speakers-grid, .gallery-grid-2), [data-site] :is(.unused-template-selector) { grid-template-columns: minmax(0, 1fr) !important; }
   }
 
 @media (max-width: 1280px) {
