@@ -137,7 +137,7 @@ const restoredImages = [
   ['.objectives-image', 'assets/export-container-ship.jpg'],
   ['.objectives-image-2', 'assets/produce-market.jpg'],
   ['.objectives-image-3', 'assets/fresh-vegetables.jpg'],
-  ['.objectives-image-4', 'assets/produce-processing.jpg'],
+  ['.objectives-image-4', 'assets/india-tomato-sorting.jpg'],
   ['.objectives-image-5', 'assets/punjab-farmland.jpg'],
   ['.objectives-image-6', 'assets/port-terminal.jpg'],
 ];
@@ -154,7 +154,7 @@ it('describes the final-design hero and agricultural photos accurately', () => {
   const document = pageDocument();
   expect(document.querySelector('.hero-image').alt).toBe('Crates of grapes, oranges and apples at a produce market');
   expect(document.querySelector('.hero-image-2').alt).toBe('Aerial view of a cargo boat loaded with watermelons');
-  expect(document.querySelector('.objectives-image-4').alt).toBe('Quality sorting of produce on a processing line');
+  expect(document.querySelector('.objectives-image-4').alt).toBe('Women in hairnets and gloves sorting cherry tomatoes at a packhouse');
 });
 
 function mobileDocument() {
