@@ -40,9 +40,6 @@
   [data-site] :is(.why-register, .sponsor-enquire, .register-card):active { scale: 0.98; }
   [data-site] .hero-content-14:hover .hero-content-15 { animation-play-state: paused; }
   @media (hover: hover) {
-    [data-site] [data-agenda] .sessions-subheading { transition: translate 0.45s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s ease; }
-    [data-site] [data-agenda] > div:hover .sessions-subheading { translate: 8px 0; color: #146C5C; }
-    [data-site] [data-agenda] > :nth-child(odd):hover .sessions-subheading { color: #BC0A08; }
   }
   [data-site] .objectives-card > img { clip-path: inset(0); transition: scale 0.8s cubic-bezier(0.16, 1, 0.3, 1), clip-path 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
   [data-site] .objectives-card:hover > img { scale: 1.05; clip-path: inset(2.38%); }

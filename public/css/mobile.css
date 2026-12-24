@@ -5,14 +5,13 @@
  */
 [data-site].site { --gutter: 20px; --section: 76px; --radius-card: 12px; --radius-control: 10px; }
 /* Red is kept for registering. Everything else that needs an accent is green */
-[data-site].site :is(.objectives-label, .sessions-label) { color: #146C5C; }
+[data-site].site :is(.objectives-label) { color: #146C5C; }
 [data-site].site .objectives-label-5 { display: none; }
-[data-site].site .objectives-label-4 { background: #146C5C; }
 [data-site].site .hero-content-29 { color: #101010; }
 [data-site].site .register-label { color: #9ED9C6; }
 /* One size for small labels, one for running text, and no stray last words */
-[data-site].site :is(.hero-content-5, .hero-content-11, .hero-content-18, .objectives-label-2, .objectives-label-6, .sessions-label, .sessions-label-3) { font-size: 12px; font-weight: 600; letter-spacing: 0.05em; }
-[data-site].site :is(.objectives-text, .sessions-text, .speakers-text, .gallery-text, .sponsor-text, .organisers-text, .organisers-text-2, .about-block p, .about-block li, .register-text, .faq-list p) { font-size: 16px; line-height: 1.55; }
+[data-site].site :is(.hero-content-5, .hero-content-11, .hero-content-18, .objectives-label-6) { font-size: 12px; font-weight: 600; letter-spacing: 0.05em; }
+[data-site].site :is(.objectives-text, .sessions-text, .speakers-text, .gallery-text, .sponsor-text, .register-text, .faq-list p) { font-size: 16px; line-height: 1.55; }
 [data-site].site :is(h1, h2, h3, .hero-content-6, .hero-content-19, .hero-content-12, .about-lead) { text-wrap: balance; }
 [data-site].site :is(p, li) { text-wrap: pretty; }
 [data-site].site [id] { scroll-margin-top: 66px; }
@@ -109,21 +108,8 @@
 /* About */
 [data-site].site .about-photo { width: calc(100% + 40px); height: auto; aspect-ratio: 4 / 3; margin: 0 -20px; border-radius: 0; }
 [data-site].site .about-lead { font-size: 22px; line-height: 1.4; letter-spacing: -0.015em; }
-[data-site].site .about-blocks { gap: 36px; }
-[data-site].site .about-block p { margin-bottom: 14px; }
-[data-site].site .about-block li { padding: 11px 0; }
-[data-site].site .about-block:nth-child(3n+1) ul, [data-site].site .about-block:nth-child(3n) ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
 
 /* Programme */
-[data-site].site [data-agenda] > div { grid-template-columns: 44px minmax(0, 1fr) !important; gap: 12px !important; padding: 28px 0 !important; }
-[data-site].site [data-agenda] > div > span { color: #146C5C; font-size: 20px !important; line-height: 1.3; letter-spacing: -0.02em; }
-[data-site].site .sessions-content-4 { gap: 8px; }
-[data-site].site .sessions-label-3 { order: 1; color: #5E5E58; font-family: 'Archivo', sans-serif; font-size: 15px; font-weight: 400; letter-spacing: 0; line-height: 1.45; text-transform: none; }
-[data-site].site .sessions-subheading { font: 600 22px/1.2 'Archivo', sans-serif; letter-spacing: -0.02em; }
-[data-site].site :is(.sessions-text-2, .sessions-content-5) { order: 2; margin-top: 8px; font-size: 16px; }
-[data-site].site .sessions-content-5 { gap: 8px; }
-[data-site].site .sessions-label-5 { font-size: 16px; }
-[data-site].site .sessions-grid-2:nth-child(odd) .sessions-label-5::before { background: #146C5C; }
 
 /* Panels run edge to edge, so nothing floats in thin white strips */
 [data-site].site :is(#speakers, .audience-section, .register-section) { margin-left: 0; margin-right: 0; border-radius: 0; padding-left: 20px !important; padding-right: 20px !important; }
@@ -132,16 +118,10 @@
 [data-site].site .hero-grid-7 { display: flex !important; flex-direction: column; gap: 0 !important; padding: var(--section) 20px 0; }
 [data-site].site .hero-content-30 { display: contents; }
 [data-site].site .hero-content-30 .who-heading { margin: 0; color: #101010; }
-[data-site].site .hero-grid-8 { order: 1; padding: 0 !important; gap: 0; margin: 28px 0; border-top: 2px solid #146C5C; }
-[data-site].site .hero-grid-8 > div { padding: 16px 0; border-top: 0; border-bottom: 1px solid #D2D2CE; }
 [data-site].site .why-register { order: 2; width: 100%; background: #BC0A08; color: #FFFFFF; }
 [data-site].site .speaker-announcement a { width: 100%; }
 
 /* Partners */
-[data-site].site .partner-logo { height: 116px; }
-[data-site].site .organisers-contact { gap: 8px; padding: 22px 20px 12px; background: #F4F6F5; color: #101010; }
-[data-site].site .organisers-contact .organisers-text-2 { gap: 0; }
-[data-site].site .organisers-contact a { display: flex; align-items: center; min-height: 48px; border-top: 1px solid #D2D2CE; color: #146C5C; }
 
 /* Registration: the form comes straight after the heading */
 [data-site].site #register { margin-top: 0; padding-top: 64px !important; padding-bottom: 48px !important; }

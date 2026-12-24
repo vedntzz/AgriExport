@@ -80,18 +80,20 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/base.css?v=38">
-<link rel="stylesheet" href="css/layout.css?v=42">
-<link rel="stylesheet" href="css/sections.css?v=42">
+<link rel="stylesheet" href="css/layout.css?v=43">
+<link rel="stylesheet" href="css/sections.css?v=43">
 <link rel="stylesheet" href="css/form.css?v=42">
-<link rel="stylesheet" href="css/refine.css?v=11">
-<link rel="stylesheet" href="css/mobile.css?v=10" media="(max-width: 640px)">
+<link rel="stylesheet" href="css/refine.css?v=12">
+<link rel="stylesheet" href="css/mobile.css?v=11" media="(max-width: 640px)">
 <link rel="stylesheet" href="css/footer.css?v=1">
+<link rel="stylesheet" href="css/event.css?v=1">
 <link rel="stylesheet" href="css/sponsor.css?v=1">
-<link rel="stylesheet" href="css/motion.css?v=3">
+<link rel="stylesheet" href="css/motion.css?v=4">
 <script src="js/carousel.js" defer></script>
 <script src="js/mobile.js" type="module"></script>
+<script src="js/programme.js?v=1" type="module"></script>
 <script src="js/footer.js?v=1" type="module"></script>
-<script src="js/motion.js?v=6" type="module"></script>
+<script src="js/motion.js?v=7" type="module"></script>
 <script src="js/audience-toggle.js" type="module" defer></script>
 <script src="js/form-submit.js" type="module"></script>
 </head>
@@ -158,7 +160,7 @@
       </div>
       <div class="hero-grid-3">
         <div class="hero-content-7">
-          <div class="hero-content-8">The dossier</div>
+          <div class="hero-content-8">At a glance</div>
         </div>
         <div class="hero-content-10">
           <div class="hero-content-11">When</div>
@@ -218,10 +220,10 @@
         <p class="about-lead">AgriXport India 2027 is a two-day conference on India's agricultural exports, held on 26–27 February 2027 in Pune, Maharashtra.</p>
       </div>
       <img src="assets/indian-produce-wide.jpg" srcset="assets/indian-produce-wide-900.webp 900w, assets/indian-produce-wide.jpg 1400w" sizes="(max-width: 640px) 300px, (max-width: 900px) 100vw, 45vw" alt="Mangoes, chillies, bitter gourd, okra and other fresh produce" class="about-photo" width="1400" height="900" loading="lazy" decoding="async">
-      <div class="about-blocks">
-        <div class="about-block"><h3>Who it brings together</h3><p>To shape the future of India's agricultural exports:</p><ul><li>Policymakers and industry leaders</li><li>Exporters</li><li>International buyers</li><li>Technology providers</li><li>Financial institutions</li><li>Certification and quality assurance bodies</li></ul></div>
-        <div class="about-block"><h3>What it will explore</h3><p>As global markets place increasing emphasis on food safety, quality assurance, traceability and sustainability, how India can:</p><ul><li>Strengthen its export competitiveness</li><li>Build trusted value chains</li><li>Position itself as a preferred sourcing destination for agricultural products</li></ul></div>
-        <div class="about-block"><h3>What it will advance</h3><p>The event will facilitate dialogue, knowledge exchange and collaboration on the key enablers of export growth:</p><ul><li>Market access</li><li>Technology and infrastructure</li><li>Quality systems</li><li>Policy support</li><li>Institutional capability</li></ul></div>
+      <div class="about-points">
+        <div class="about-point"><h3>Who it brings together</h3><p>Policymakers and industry leaders, exporters, international buyers, technology providers, financial institutions, and certification and quality assurance bodies.</p></div>
+        <div class="about-point"><h3>What it will explore</h3><p>As global markets place increasing emphasis on food safety, quality assurance, traceability and sustainability, how India can compete, build trusted value chains and become a preferred source.</p></div>
+        <div class="about-point"><h3>What it will advance</h3><p>The event will facilitate dialogue, knowledge exchange and collaboration on market access, technology and infrastructure, quality systems, policy support and institutional capability.</p></div>
       </div>
     </section>
 
@@ -235,43 +237,37 @@
         <div class="objectives-card">
           <img src="assets/export-container-ship.jpg" srcset="assets/export-container-ship-900.webp 900w, assets/export-container-ship.jpg 1280w" sizes="(max-width: 640px) 300px, 50vw" alt="Container ship carrying export cargo" class="objectives-image" width="1280" height="1600" loading="lazy" decoding="async">
           <div class="objectives-content-2">
-          <div class="objectives-content-3"><span class="objectives-label-2">Focus 01</span><span class="objectives-label-3"></span></div>
-          <h3 class="objectives-subheading">Global Trade Shifts &amp; Emerging Export Opportunities</h3>
+          <h3 class="objectives-subheading">Global trade shifts and emerging export opportunities</h3>
           </div>
         </div>
         <div class="objectives-card">
           <img src="assets/produce-market.jpg" srcset="assets/produce-market-900.webp 900w, assets/produce-market.jpg 1325w" sizes="(max-width: 640px) 300px, 50vw" alt="Crates of grapes, oranges and apples at a produce market" class="objectives-image-2" width="1325" height="1600" loading="lazy" decoding="async">
           <div class="objectives-content-2">
-          <div class="objectives-content-3"><span class="objectives-label-2">Focus 02</span><span class="objectives-label-4"></span></div>
-          <h3 class="objectives-subheading">Buyer Expectations and Market Access</h3>
+          <h3 class="objectives-subheading">Buyer expectations and market access</h3>
           </div>
         </div>
         <div class="objectives-card">
           <img src="assets/fresh-vegetables.jpg" srcset="assets/fresh-vegetables-900.webp 900w, assets/fresh-vegetables.jpg 1600w" sizes="(max-width: 640px) 300px, 50vw" alt="Fresh tomatoes, chillies and garlic" class="objectives-image-3" width="1600" height="963" loading="lazy" decoding="async">
           <div class="objectives-content-2">
-          <div class="objectives-content-3"><span class="objectives-label-2">Focus 03</span><span class="objectives-label-3"></span></div>
-          <h3 class="objectives-subheading">Quality, Safety and Traceability</h3>
+          <h3 class="objectives-subheading">Quality, safety and traceability</h3>
           </div>
         </div>
         <div class="objectives-card">
           <img src="assets/produce-processing.jpg" srcset="assets/produce-processing-900.webp 900w, assets/produce-processing.jpg 1600w" sizes="(max-width: 640px) 300px, 50vw" alt="Quality sorting of produce on a processing line" class="objectives-image-4" width="1600" height="900" loading="lazy" decoding="async">
           <div class="objectives-content-2">
-          <div class="objectives-content-3"><span class="objectives-label-2">Focus 04</span><span class="objectives-label-4"></span></div>
-          <h3 class="objectives-subheading">Certification and Export Readiness</h3>
+          <h3 class="objectives-subheading">Certification and export readiness</h3>
           </div>
         </div>
         <div class="objectives-card">
           <img src="assets/punjab-farmland.jpg" srcset="assets/punjab-farmland-900.webp 900w, assets/punjab-farmland.jpg 1600w" sizes="(max-width: 640px) 300px, 50vw" alt="Aerial view of farmland in Punjab" class="objectives-image-5" width="1600" height="900" loading="lazy" decoding="async">
           <div class="objectives-content-2">
-          <div class="objectives-content-3"><span class="objectives-label-2">Focus 05</span><span class="objectives-label-3"></span></div>
-          <h3 class="objectives-subheading">Technology &amp; Digital Innovation</h3>
+          <h3 class="objectives-subheading">Technology and digital innovation</h3>
           </div>
         </div>
         <div class="objectives-card">
           <img src="assets/port-terminal.jpg" alt="Container ship loading at a port terminal" class="objectives-image-6" width="761" height="390" loading="lazy" decoding="async">
           <div class="objectives-content-2">
-          <div class="objectives-content-3"><span class="objectives-label-2">Focus 06</span><span class="objectives-label-4"></span></div>
-          <h3 class="objectives-subheading">Supply Chain Integrity &amp; Export Infrastructure</h3>
+          <h3 class="objectives-subheading">Supply chain integrity and export infrastructure</h3>
           </div>
         </div>
         </div>
@@ -284,62 +280,53 @@
 
     <!-- programme as agenda -->
     <section id="programme" class="programme-section">
-      <div class="sessions-content">
-        <div class="sessions-content-2">
-          <span class="sessions-label">Six sessions</span>
-          <h2 class="sessions-heading">Programme<br>highlights</h2>
-          <p class="sessions-text">A focussed and engaging programme designed to explore opportunities, share insights and shape the future of India's agricultural exports.</p>
-        </div>
+      <div class="programme-intro">
+        <h2 class="sessions-heading">Programme<br>highlights</h2>
+        <p class="sessions-text">Six sessions on what it takes for buyers around the world to trust Indian produce.</p>
       </div>
-      <div data-agenda="" class="sessions-content-3">
-          <div class="sessions-grid">
-            <span class="sessions-label-2">01</span>
-            <div class="sessions-content-4">
-              <span class="sessions-label-3">India's Export Ambition</span>
-              <h3 class="sessions-subheading">Inaugural Session</h3>
-              <p class="sessions-text-2">Exploring India's export vision, emerging opportunities and the strategic interventions needed to strengthen India's position in global agricultural markets.</p>
-            </div>
+      <div class="session-picker">
+        <details class="session" name="session" open>
+          <summary><span class="session-number">1</span><h3>Inaugural session</h3></summary>
+          <div class="session-panel">
+            <p class="session-theme">India's export ambition</p>
+            <p class="session-summary">Exploring India's export vision, emerging opportunities and the strategic interventions needed to strengthen India's position in global agricultural markets.</p>
           </div>
-          <div class="sessions-grid-2">
-            <span class="sessions-label-4">02</span>
-            <div class="sessions-content-4">
-              <span class="sessions-label-3">Building Trust as a Gateway to Global Markets</span>
-              <h3 class="sessions-subheading">The Global Trust Imperative</h3>
-              <div class="sessions-content-5"><span class="sessions-label-5">Evolving buyer expectations</span><span class="sessions-label-5">Food safety and quality requirements</span><span class="sessions-label-5">Traceability and transparency</span><span class="sessions-label-5">Building buyer confidence</span></div>
-            </div>
+        </details>
+        <details class="session" name="session">
+          <summary><span class="session-number">2</span><h3>The global trust imperative</h3></summary>
+          <div class="session-panel">
+            <p class="session-theme">Building trust as a gateway to global markets</p>
+            <ul class="session-topics"><li>Evolving buyer expectations</li><li>Food safety and quality requirements</li><li>Traceability and transparency</li><li>Building buyer confidence</li></ul>
           </div>
-          <div class="sessions-grid-2">
-            <span class="sessions-label-2">03</span>
-            <div class="sessions-content-4">
-              <span class="sessions-label-3">From Audit Compliance to Capability Building</span>
-              <h3 class="sessions-subheading">Certification, Quality &amp; Assurance</h3>
-              <div class="sessions-content-5"><span class="sessions-label-5">Certification systems and adoption challenges</span><span class="sessions-label-5">Farmer readiness and capacity building</span><span class="sessions-label-5">Training, extension and digital support</span><span class="sessions-label-5">Continuous assurance and improvement</span><span class="sessions-label-5">GlobalG.A.P. Certification systems</span></div>
-            </div>
+        </details>
+        <details class="session" name="session">
+          <summary><span class="session-number">3</span><h3>Certification, quality and assurance</h3></summary>
+          <div class="session-panel">
+            <p class="session-theme">From audit compliance to capability building</p>
+            <ul class="session-topics"><li>Certification systems and adoption challenges</li><li>Farmer readiness and capacity building</li><li>Training, extension and digital support</li><li>Continuous assurance and improvement</li><li>GlobalG.A.P. Certification systems</li></ul>
           </div>
-          <div class="sessions-grid-2">
-            <span class="sessions-label-4">04</span>
-            <div class="sessions-content-4">
-              <span class="sessions-label-3">Enabling Compliance &amp; Traceability at Scale</span>
-              <h3 class="sessions-subheading">Technology for Trust</h3>
-              <div class="sessions-content-5"><span class="sessions-label-5">Artificial intelligence &amp; analytics</span><span class="sessions-label-5">Digital traceability solutions</span><span class="sessions-label-5">AgriStack and digital public infrastructure</span><span class="sessions-label-5">National-scale digital trust infrastructure</span></div>
-            </div>
+        </details>
+        <details class="session" name="session">
+          <summary><span class="session-number">4</span><h3>Technology for trust</h3></summary>
+          <div class="session-panel">
+            <p class="session-theme">Enabling compliance and traceability at scale</p>
+            <ul class="session-topics"><li>Artificial intelligence and analytics</li><li>Digital traceability solutions</li><li>AgriStack and digital public infrastructure</li><li>National-scale digital trust infrastructure</li></ul>
           </div>
-          <div class="sessions-grid-2">
-            <span class="sessions-label-2">05</span>
-            <div class="sessions-content-4">
-              <span class="sessions-label-3">Preserving Trust Across the Value Chain</span>
-              <h3 class="sessions-subheading">Supply Chain Integrity</h3>
-              <div class="sessions-content-5"><span class="sessions-label-5">Export infrastructure and connectivity</span><span class="sessions-label-5">Post-harvest systems and logistics</span><span class="sessions-label-5">Traceability across value chains</span><span class="sessions-label-5">Infrastructure investments</span></div>
-            </div>
+        </details>
+        <details class="session" name="session">
+          <summary><span class="session-number">5</span><h3>Supply chain integrity</h3></summary>
+          <div class="session-panel">
+            <p class="session-theme">Preserving trust across the value chain</p>
+            <ul class="session-topics"><li>Export infrastructure and connectivity</li><li>Post-harvest systems and logistics</li><li>Traceability across value chains</li><li>Infrastructure investments</li></ul>
           </div>
-          <div class="sessions-grid-2">
-            <span class="sessions-label-4">06</span>
-            <div class="sessions-content-4">
-              <span class="sessions-label-3">Creating the Enabling Environment</span>
-              <h3 class="sessions-subheading">Policy &amp; Institutional Capability</h3>
-              <div class="sessions-content-5"><span class="sessions-label-5">Export-readiness and policy support</span><span class="sessions-label-5">Institutional capacity building</span><span class="sessions-label-5">Public–private partnerships</span><span class="sessions-label-5">Financing export growth</span></div>
-            </div>
+        </details>
+        <details class="session" name="session">
+          <summary><span class="session-number">6</span><h3>Policy and institutional capability</h3></summary>
+          <div class="session-panel">
+            <p class="session-theme">Creating the enabling environment</p>
+            <ul class="session-topics"><li>Export-readiness and policy support</li><li>Institutional capacity building</li><li>Public–private partnerships</li><li>Financing export growth</li></ul>
           </div>
+        </details>
       </div>
     </section>
 
@@ -362,24 +349,13 @@
       <div class="speakers-content">
         <h2 class="who-heading">Who you'll <br>meet</h2>
       </div>
-      <div class="who-content">
-        <div class="who-content-2">Delegates</div>
-        <div class="who-content-3">
-          <span class="who-label">Major importers of agricultural and processed food from India</span>
-          <span class="who-label">International buyers from the EU and Gulf</span>
-          <span class="who-label">Certification bodies and agencies</span>
-          <span class="who-label">Technology providers</span>
-          <span class="who-label">Logistics companies</span>
-          <span class="who-label">Packaging companies</span>
-        </div>
+      <div class="meet-row">
+        <h3 class="meet-label">Delegates</h3>
+        <ul class="meet-list"><li>Importers of Indian food and produce</li><li>international buyers from the EU and Gulf</li><li>certification bodies</li><li>technology providers</li><li>logistics companies</li><li>packaging companies</li></ul>
       </div>
-      <div class="who-content-4">
-        <div class="who-content-2">Key institutions</div>
-        <div class="who-content-3">
-          <span class="who-label">State Agriculture Marketing Boards</span>
-          <span class="who-label">Industry Body / Association / Chamber</span>
-          <span class="who-label">Embassies and High Commissions</span>
-        </div>
+      <div class="meet-row">
+        <h3 class="meet-label">Institutions</h3>
+        <ul class="meet-list"><li>State agriculture marketing boards</li><li>industry bodies and chambers</li><li>embassies and high commissions</li></ul>
       </div>
     </section>
 
@@ -389,14 +365,14 @@
         <h2 class="who-heading">Why<br>attend?</h2>
         <a href="#register" class="why-register">Register as a delegate</a>
       </div>
-      <div class="hero-grid-8">
-        <div class="hero-content-31"><p class="hero-text-2">Gain insights into emerging global export opportunities and buyer expectations</p></div>
-        <div class="hero-content-31"><p class="hero-text-2">Connect with policymakers, exporters, buyers and industry experts</p></div>
-        <div class="hero-content-32"><p class="hero-text-2">Discover technologies driving quality, traceability and export readiness</p></div>
-        <div class="hero-content-32"><p class="hero-text-2">Learn practical approaches to farmer-level capability building</p></div>
-        <div class="hero-content-32"><p class="hero-text-2">Connect with key stakeholders across the agricultural export ecosystem</p></div>
-        <div class="hero-content-32"><p class="hero-text-2">Contribute to India's roadmap for becoming a globally trusted supplier</p></div>
-      </div>
+      <ul class="reason-grid">
+        <li><strong>Insight</strong> <span>Emerging global export opportunities and buyer expectations</span></li>
+        <li><strong>People</strong> <span>Policymakers, exporters, buyers and industry experts in one place</span></li>
+        <li><strong>Technology</strong> <span>Tools driving quality, traceability and export readiness</span></li>
+        <li><strong>Practice</strong> <span>Practical approaches to farmer-level capability building</span></li>
+        <li><strong>Network</strong> <span>Key stakeholders across the agricultural export ecosystem</span></li>
+        <li><strong>Influence</strong> <span>A say in India's roadmap to becoming a globally trusted supplier</span></li>
+      </ul>
     </section>
 
     <!-- previous edition -->
@@ -545,20 +521,35 @@
 
     <!-- organisers -->
     <section id="organisers" class="speakers-section">
-      <h2 class="organisers-heading">Organising<br>partners</h2>
-      <div class="organisers-grid">
-        <div class="organisers-content"><div class="partner-logo"><img src="assets/logo/synergy-technofin.png" alt="Synergy Technofin logo" width="404" height="144" loading="lazy" decoding="async"></div><div class="partner-copy"><h3 class="organisers-subheading"><a href="https://www.synergytechnofin.com" target="_blank" rel="noopener" class="hero-link-3">Synergy Technofin</a></h3><p class="organisers-text">Synergy Technofin is a leading agribusiness consulting firm, offering end-to-end advisory and implementation solutions. With 16+ years of experience, we specialize in technical agribusiness advisories, agri value chain analysis, market mapping, farmer engagement, business assessment, and India entry strategies, with over 250 completed advisory assignments and overseas representation. Our approach is based on the 5F Concept—Farmers, Farms, Farming, Farm Business, and Farm Tech. Our transformational approach drives innovation, growth, and business effectiveness across all aspects of agribusiness.</p></div></div>
-        <div class="organisers-content"><div class="partner-logo"><img src="assets/logo/qlbs.png" alt="QLBS logo" width="425" height="209" loading="lazy" decoding="async"></div><div class="partner-copy"><h3 class="organisers-subheading">QuantumLeap (QLBS)</h3><p class="organisers-text">QuantumLeap is a universal audit and assessment platform built specifically to digitise compliance processes. It has been in continuous development for over 20 years. Its core design principle is that any regulation, standard or best-practice framework can be loaded into it as an assessment scheme, without rebuilding the platform.</p></div></div>
-        <div class="organisers-contact"><h3 class="organisers-subheading">Contact</h3><p class="organisers-text-2"><a href="tel:+911141669393">+91-11-41669393</a> <a href="mailto:info@synergytechnofin.com">info@synergytechnofin.com</a> <a href="https://www.synergytechnofin.com" target="_blank" rel="noopener">www.synergytechnofin.com</a></p></div>
+      <h2 class="organisers-heading">Organising <br>partners</h2>
+      <div class="partner-grid">
+        <article class="partner">
+          <img src="assets/logo/synergy-technofin.png" alt="Synergy Technofin logo" class="partner-image" width="404" height="144" loading="lazy" decoding="async">
+          <h3><a href="https://www.synergytechnofin.com" target="_blank" rel="noopener">Synergy Technofin</a></h3>
+          <p class="partner-summary">An agribusiness consulting firm that takes clients from advice to implementation, including entry into India.</p>
+          <p class="partner-facts"><span><strong>16+</strong> years of experience</span> <span><strong>250+</strong> advisory assignments</span></p>
+          <details class="partner-more"><summary>Full profile</summary><p>Synergy Technofin is a leading agribusiness consulting firm, offering end-to-end advisory and implementation solutions. With 16+ years of experience, we specialize in technical agribusiness advisories, agri value chain analysis, market mapping, farmer engagement, business assessment, and India entry strategies, with over 250 completed advisory assignments and overseas representation. Our approach is based on the 5F Concept—Farmers, Farms, Farming, Farm Business, and Farm Tech. Our transformational approach drives innovation, growth, and business effectiveness across all aspects of agribusiness.</p></details>
+        </article>
+        <article class="partner">
+          <img src="assets/logo/qlbs.png" alt="QLBS logo" class="partner-image" width="425" height="209" loading="lazy" decoding="async">
+          <h3>QuantumLeap (QLBS)</h3>
+          <p class="partner-summary">An audit and assessment platform that turns any regulation, standard or best practice into a digital assessment.</p>
+          <p class="partner-facts"><span><strong>20+</strong> years in development</span></p>
+          <details class="partner-more"><summary>Full profile</summary><p>QuantumLeap is a universal audit and assessment platform built specifically to digitise compliance processes. It has been in continuous development for over 20 years. Its core design principle is that any regulation, standard or best-practice framework can be loaded into it as an assessment scheme, without rebuilding the platform.</p></details>
+        </article>
       </div>
     </section>
 
     <!-- associate partner -->
     <section id="associate-partner" class="speakers-section">
       <h2 class="organisers-heading">Associate partner</h2>
-      <div class="organisers-grid">
-        <div class="organisers-content-2"><div class="partner-logo"><img src="assets/logo/map-my-crop.png" alt="Map My Crop logo" width="829" height="181" loading="lazy" decoding="async"></div><div class="partner-copy"><h3 class="organisers-subheading">Map My Crop</h3><p class="organisers-text">Map My Crop is a satellite AI-driven agriculture technology company helping organizations improve crop monitoring, traceability, sustainability and decision-making through advanced geospatial intelligence and data analytics.</p></div></div>
-      </div>
+      <article class="partner partner-wide">
+        <img src="assets/logo/map-my-crop.png" alt="Map My Crop logo" class="partner-image" width="829" height="181" loading="lazy" decoding="async">
+        <div>
+          <h3>Map My Crop</h3>
+          <p class="partner-summary">Map My Crop is a satellite AI-driven agriculture technology company helping organizations improve crop monitoring, traceability, sustainability and decision-making through advanced geospatial intelligence and data analytics.</p>
+        </div>
+      </article>
     </section>
 
     <!-- visitor questions -->
