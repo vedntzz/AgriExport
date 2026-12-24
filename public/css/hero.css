@@ -1,0 +1,26 @@
+/* Main photo: each photo fades in on top of the one before it, which stays solid underneath */
+[data-site] .hero-content-3 { isolation: isolate; }
+[data-site] .hero-slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; z-index: -2; opacity: 0; visibility: hidden; transition: opacity 0s linear 1.4s, visibility 0s linear 1.4s; }
+[data-site] .hero-slide.is-current { z-index: -1; opacity: 1; visibility: visible; transition: opacity 1.4s ease; }
+[data-site] .hero-controls { position: absolute; z-index: 2; top: 16px; right: 16px; display: flex; align-items: center; padding: 0 4px 0 10px; border-radius: var(--radius-control); background: rgba(16,16,16,0.62); }
+[data-site] .hero-controls button { box-sizing: border-box; height: 44px; margin: 0; padding: 0 4px; border: 0; background: none; color: #FFFFFF; cursor: pointer; }
+[data-site] .hero-controls button:focus-visible { outline: 2px solid #FFFFFF; outline-offset: -4px; border-radius: 6px; }
+[data-site] .hero-dot-line { display: block; width: 24px; height: 3px; border-radius: 2px; background: rgba(255,255,255,0.38); overflow: hidden; }
+[data-site] .hero-dot-line::after { content: ''; display: block; height: 100%; background: #FFFFFF; transform: scaleX(0); transform-origin: left; }
+[data-site] .hero-dot[aria-current] .hero-dot-line::after { transform: none; }
+[data-site] .hero-toggle { width: 40px; display: grid; place-items: center; }
+[data-site] .hero-toggle svg { width: 14px; height: 14px; fill: currentColor; }
+[data-site] .hero-toggle .hero-play, [data-site] .hero-controls.is-paused .hero-pause { display: none; }
+[data-site] .hero-controls.is-paused .hero-play { display: block; }
+
+/* The line under the current photo fills up; when it is full, hero.js shows the next photo */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes hero-fill { from { transform: scaleX(0); } }
+  [data-site] .hero-dot[aria-current] .hero-dot-line::after { animation: hero-fill 6s linear both; }
+  [data-site] .hero-controls.is-paused .hero-dot .hero-dot-line::after { animation: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-site] .hero-slide, [data-site] .hero-slide.is-current { transition: none; }
+  [data-site] .hero-toggle { display: none; }
+  [data-site] .hero-controls { padding-right: 10px; }
+}

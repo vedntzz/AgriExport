@@ -132,7 +132,7 @@ it('shows the 2027 copyright year instead of 2026', () => {
 const restoredImages = [
   ['.header-image', 'assets/logo/logo-mark.png'],
   ['.footer-image', 'assets/logo/logo-wide.png'],
-  ['.hero-image', 'assets/produce-market.jpg'],
+  ['.hero-image', 'assets/hero-table-grapes.jpg'],
   ['.hero-image-2', 'assets/cargo-ship-overhead.jpg'],
   ['.objectives-image', 'assets/export-container-ship.jpg'],
   ['.objectives-image-2', 'assets/produce-market.jpg'],
@@ -152,7 +152,7 @@ it.each(restoredImages)('loads the final-design photo or logo for %s', (selector
 
 it('describes the final-design hero and agricultural photos accurately', () => {
   const document = pageDocument();
-  expect(document.querySelector('.hero-image').alt).toBe('Crates of grapes, oranges and apples at a produce market');
+  expect(document.querySelector('.hero-image').alt).toBe('Bunch of green table grapes on the vine');
   expect(document.querySelector('.hero-image-2').alt).toBe('Cargo ship at sea, seen from directly above');
   expect(document.querySelector('.objectives-image-4').alt).toBe('Women in hairnets and gloves sorting cherry tomatoes at a packhouse');
 });
@@ -536,7 +536,7 @@ it('reserves space for every image and lazy-loads those below the header and her
   const images = [...pageDocument().querySelectorAll('img')];
   expect(images.every(image => image.hasAttribute('width') && image.hasAttribute('height'))).toBe(true);
   const eager = images.filter(image => image.getAttribute('loading') !== 'lazy').map(image => image.className);
-  expect(eager).toEqual(['header-image', 'hero-image']);
+  expect(eager).toEqual(['header-image', 'hero-image hero-slide is-current']);
 });
 
 it('gives visitors phone, email, LinkedIn, brochure and FAQ links in the footer', () => {
