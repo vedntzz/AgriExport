@@ -133,7 +133,7 @@ const restoredImages = [
   ['.header-image', 'assets/logo/logo-mark.png'],
   ['.footer-image', 'assets/logo/logo-wide.png'],
   ['.hero-image', 'assets/produce-market.jpg'],
-  ['.hero-image-2', 'assets/watermelon-cargo.jpg'],
+  ['.hero-image-2', 'assets/nagpur-strawberry-farmer.jpg'],
   ['.objectives-image', 'assets/export-container-ship.jpg'],
   ['.objectives-image-2', 'assets/produce-market.jpg'],
   ['.objectives-image-3', 'assets/pomegranate-traceability.jpg'],
@@ -153,7 +153,7 @@ it.each(restoredImages)('loads the final-design photo or logo for %s', (selector
 it('describes the final-design hero and agricultural photos accurately', () => {
   const document = pageDocument();
   expect(document.querySelector('.hero-image').alt).toBe('Crates of grapes, oranges and apples at a produce market');
-  expect(document.querySelector('.hero-image-2').alt).toBe('Aerial view of a cargo boat loaded with watermelons');
+  expect(document.querySelector('.hero-image-2').alt).toBe('Farmer in Nagpur, India, holding two punnets of fresh strawberries');
   expect(document.querySelector('.objectives-image-4').alt).toBe('Women in hairnets and gloves sorting cherry tomatoes at a packhouse');
 });
 

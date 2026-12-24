@@ -23,7 +23,7 @@
 
   /* The wide photo drifts inside its frame as the page scrolls */
   @supports (animation-timeline: view()) {
-    @keyframes motion-drift { from { object-position: center 35%; } to { object-position: center 65%; } }
+    @keyframes motion-drift { from { object-position: center 47%; } to { object-position: center 51%; } }
     [data-site] .hero-image-2 { animation: motion-drift linear both; animation-timeline: view(); }
 
     /* The globe turns a few degrees as the Speakers panel passes */
