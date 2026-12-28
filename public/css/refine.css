@@ -53,6 +53,7 @@
 [data-site] .header-image { height: 68px; }
 [data-site] .header-links { gap: 4px 12px; }
 [data-site] .header-link-3 { padding: 8px 6px; border-bottom-width: 1px; }
+@media (min-width: 1281px) and (max-width: 1340px) { [data-site] .header-navigation { column-gap: 20px; } [data-site] .header-links { column-gap: 4px; } }
 
 /* One button shape everywhere */
 [data-site] :is(.header-link-4, .header-link-5, .hero-link, .hero-link-2, .register-card) { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 50px; padding: 0 26px; border-radius: var(--radius-control); font-size: 15px; line-height: 1.2; }

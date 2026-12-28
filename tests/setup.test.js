@@ -49,7 +49,7 @@ it('publishes crawler rules with the working sitemap and excludes API routes', (
 it('lists only the canonical homepage in the sitemap', () => {
   const sitemap = readProjectFile('public/sitemap.xml');
   expect(sitemap).toContain('xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"');
-  expect([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1])).toEqual(['https://www.agrixportindia.com/']);
+  expect([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1])).toEqual(['https://www.agrixportindia.com/', 'https://www.agrixportindia.com/blog', 'https://www.agrixportindia.com/blog/india-100-billion-agri-exports-2030']);
   expect(sitemap).not.toMatch(/admin|api|#register/);
 });
 

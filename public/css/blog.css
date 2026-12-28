@@ -1,0 +1,56 @@
+/* Blog list and articles. Loaded after refine.css, whose gutter, radii and buttons it reuses */
+[data-site].blog .header-link-3[aria-current] { color: #146C5C; border-bottom-color: #146C5C; }
+
+[data-site] .post { padding: 72px var(--gutter) 40px; }
+[data-site] :is(.post-head, .post-body, .post-foot) { max-width: 700px; margin: 0 auto; }
+[data-site] .post-back { font-size: 16px; font-weight: 600; }
+[data-site] .post-back::before { content: '←'; margin-right: 8px; }
+[data-site] .post-title { margin: 20px 0 24px; font-size: clamp(34px, 3.8vw, 52px); font-weight: 600; line-height: 1.08; letter-spacing: -0.034em; text-wrap: balance; }
+[data-site] .post-meta { display: flex; flex-wrap: wrap; gap: 2px 18px; margin: 0; font-size: 16px; line-height: 1.5; color: #45454A; }
+[data-site] .post-author { font-weight: 600; color: #101010; }
+[data-site] .post-photo { max-width: 1040px; margin: 44px auto 52px; }
+[data-site] .post-photo img { display: block; width: 100%; height: auto; border-radius: var(--radius-panel); }
+
+[data-site] .post-body { font-size: 19px; line-height: 1.68; color: #232326; }
+[data-site] .post-body p { margin: 0 0 1.35em; text-wrap: pretty; }
+[data-site] .post-body h2 { margin: 1.9em 0 0.8em; font-size: clamp(25px, 2.2vw, 30px); font-weight: 600; line-height: 1.22; letter-spacing: -0.024em; color: #101010; text-wrap: balance; }
+[data-site] .post-body ul { margin: 0; padding-left: 22px; }
+[data-site] .post-body li { margin-bottom: 1em; padding-left: 6px; text-wrap: pretty; }
+[data-site] .post-body li::marker { color: #146C5C; }
+[data-site] .post-body strong { font-weight: 600; color: #101010; }
+
+[data-site] .post-foot { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 28px; margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.5; color: #45454A; }
+[data-site] .post-source { margin: 0; }
+[data-site] .post-source a { text-decoration: underline; text-underline-offset: 3px; }
+[data-site] .post-share { font-weight: 600; }
+
+[data-site] .blog-list { padding: 72px var(--gutter) 40px; }
+[data-site] .blog-heading { margin: 0 0 36px; font-size: clamp(44px, 4.8vw, 70px); font-weight: 600; line-height: 1.02; letter-spacing: -0.04em; }
+[data-site] .blog-lead { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: center; }
+[data-site] .blog-lead-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: right center; border-radius: var(--radius-panel); }
+[data-site] .blog-lead-text h2 { margin: 0 0 18px; font-size: clamp(28px, 2.9vw, 42px); font-weight: 600; line-height: 1.12; letter-spacing: -0.032em; text-wrap: balance; }
+[data-site] .blog-lead-text h2 a { color: #101010; }
+[data-site] .blog-lead-text h2 a:hover { color: #146C5C; }
+[data-site] .blog-lead-text > p:not(.post-meta) { margin: 0 0 22px; font-size: 18px; line-height: 1.6; color: #45454A; text-wrap: pretty; }
+
+[data-site] :is(.post, .blog-list) a:focus-visible { outline: 2px solid #146C5C; outline-offset: 4px; }
+
+@media (max-width: 900px) {
+  [data-site].blog .header-content-3 .header-link-4 { display: none; }
+  [data-site] :is(.post, .blog-list) { padding-top: 40px; }
+  [data-site] .blog-lead { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+}
+
+/* Phones: logo and Register only, as the home page's section dock is not on these pages */
+@media (max-width: 640px) {
+  [data-site].site.blog { font-family: 'Archivo', sans-serif; --radius-control: 10px; }
+  [data-site].blog .header-content { position: sticky; top: 0; }
+  [data-site].blog :is(.header-content-2, .header-links) { display: none; }
+  [data-site].site.blog .header-navigation { flex-wrap: nowrap; padding: 10px 20px !important; border-bottom: 0; }
+  [data-site].blog .header-content-3 { margin-left: auto; }
+  [data-site] :is(.post, .blog-list) { padding-top: 28px; }
+  [data-site] .post-photo { margin: 30px -20px 34px; }
+  [data-site] .post-photo img { aspect-ratio: 3 / 2; object-fit: cover; object-position: right center; border-radius: 0; }
+  [data-site] .post-body { font-size: 18px; line-height: 1.62; }
+  [data-site] .blog-lead-photo img { border-radius: 12px; }
+}

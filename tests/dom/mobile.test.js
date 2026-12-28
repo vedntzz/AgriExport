@@ -32,9 +32,9 @@ it('loads the phone styles for phones only', () => {
 it('links the dock to sections that exist', () => {
   expect(dock().hidden).toBe(false);
   const targets = [...dock().querySelectorAll('a')].map(link => link.getAttribute('href'));
-  expect(targets).toHaveLength(10);
+  expect(targets).toHaveLength(11);
   expect(targets.at(-1)).toBe('#register');
-  expect(targets.every(target => document.querySelector(target))).toBe(true);
+  expect(targets.filter(target => target.startsWith('#')).every(target => document.querySelector(target))).toBe(true);
 });
 
 it('brings the dock in after the opening text and buttons scroll away', () => {
