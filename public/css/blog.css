@@ -12,7 +12,7 @@
 [data-site] .post-back::before { content: '←'; margin-right: 8px; }
 [data-site] .post-hero a:focus-visible { outline-color: #9ED9C6; }
 [data-site] .post-title { margin: auto 0; padding: 32px 0; font-size: clamp(38px, 4.5vw, 66px); font-weight: 600; line-height: 1.04; letter-spacing: -0.038em; text-wrap: balance; }
-[data-site] .post-meta { display: flex; flex-wrap: wrap; gap: 2px 20px; margin: 0; font-size: 17px; line-height: 1.5; color: #C9E6DD; }
+[data-site] .post-meta { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 0; font-size: 17px; line-height: 1.5; color: #C9E6DD; }
 [data-site] .post-author { font-weight: 600; color: #FFFFFF; }
 
 /* Reading rows: headings on the left, text on the right */
