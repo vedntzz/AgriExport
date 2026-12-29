@@ -2,13 +2,13 @@ import { existsSync, readFileSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
 import { expect, it } from 'vitest';
 
-const slug = 'india-100-billion-agri-exports-2030';
+const slugs = ['india-100-billion-agri-exports-2030', 'india-agri-exports-decade-of-growth'];
 const publicFile = (path) => new URL(`../../public/${path}`, import.meta.url);
 const load = (path) => new JSDOM(readFileSync(publicFile(path), 'utf8')).window.document;
 
 const pages = [
   ['blog/index.html', 'https://www.agrixportindia.com/blog'],
-  [`blog/${slug}/index.html`, `https://www.agrixportindia.com/blog/${slug}`],
+  ...slugs.map((slug) => [`blog/${slug}/index.html`, `https://www.agrixportindia.com/blog/${slug}`]),
 ];
 
 it.each(pages)('gives %s one canonical address that the sitemap lists', (path, address) => {
@@ -32,7 +32,7 @@ it.each(pages)('uses addresses that work from a subfolder on %s', (path) => {
   }
 });
 
-it('matches the article data for search engines to the visible headline and author', () => {
+it.each(slugs)('matches the article data of %s to the visible headline and author', (slug) => {
   const document = load(`blog/${slug}/index.html`);
   const data = JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent);
   const post = data['@graph'].find((item) => item['@type'] === 'BlogPosting');

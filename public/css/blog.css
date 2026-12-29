@@ -31,9 +31,9 @@
 [data-site] .export-year { grid-column: 1 / span 4; font-size: 16px; line-height: 1.35; color: #45454A; }
 [data-site] .export-year strong { display: block; font-size: clamp(24px, 2.2vw, 32px); font-weight: 600; line-height: 1.15; letter-spacing: -0.03em; color: #101010; }
 [data-site] .export-track { grid-column: 5 / span 8; display: flex; height: 84px; border-radius: 10px; overflow: hidden; }
-[data-site] .export-now { width: 54.7%; background: #146C5C; }
+[data-site] .export-now { width: var(--now, 54.7%); background: #146C5C; }
 [data-site] .export-bar:first-child .export-now { border-radius: 10px; }
-[data-site] .export-add { display: flex; align-items: center; box-sizing: border-box; width: 45.3%; padding: 0 20px; background: #9ED9C6; font-size: 18px; font-weight: 600; line-height: 1.2; color: #101010; }
+[data-site] .export-add { display: flex; align-items: center; box-sizing: border-box; width: calc(100% - var(--now, 54.7%)); padding: 0 20px; background: #9ED9C6; font-size: 18px; font-weight: 600; line-height: 1.2; color: #101010; }
 
 [data-site] .post-wide { display: block; width: 100%; height: clamp(320px, 36vw, 520px); object-fit: cover; border-radius: var(--radius-panel); }
 
@@ -48,6 +48,9 @@
 
 [data-site] .post-panel { padding: 72px 56px; border-radius: var(--radius-panel); background: #E1ECE8; }
 
+/* Several headed sections in a row read as one article, not separate screens */
+[data-site] section.post-row:not(.post-panel) + section.post-row:not(.post-panel) { padding-top: 0; }
+
 /* Lines the panel's text up with the rows above it, past the panel's own padding */
 @media (min-width: 901px) { [data-site] .post-panel > .post-main { margin-left: -18.7px; } [data-site] .post-panel > h2 { padding-right: 32px; } }
 
@@ -61,6 +64,7 @@
 [data-site] .blog-list { padding-top: 56px; }
 [data-site] .blog-heading { margin: 0 0 32px; font-size: clamp(44px, 4.8vw, 70px); font-weight: 600; line-height: 1.02; letter-spacing: -0.04em; }
 [data-site] .blog-lead { min-height: 540px; }
+[data-site] .blog-lead + .blog-lead { margin-top: 24px; }
 [data-site] .blog-lead .post-title { margin: 0 0 24px; padding: 0; font-size: clamp(32px, 3.6vw, 52px); }
 [data-site] .blog-lead .post-title a { color: #FFFFFF; }
 [data-site] .blog-lead .post-title a::after { content: ''; position: absolute; inset: 0; z-index: 1; }
