@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
 import { expect, it } from 'vitest';
 
-const slugs = ['india-100-billion-agri-exports-2030', 'india-agri-exports-decade-of-growth'];
+const slugs = ['india-100-billion-agri-exports-2030', 'india-agri-exports-decade-of-growth', 'india-ftas-and-agriculture'];
 const publicFile = (path) => new URL(`../../public/${path}`, import.meta.url);
 const load = (path) => new JSDOM(readFileSync(publicFile(path), 'utf8')).window.document;
 
